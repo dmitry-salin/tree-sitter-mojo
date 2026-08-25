@@ -3959,8 +3959,17 @@
     "_parameter_member": {
       "type": "ALIAS",
       "content": {
-        "type": "SYMBOL",
-        "name": "member_access"
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "member_access"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_inferred_member_access"
+          }
+        ]
       },
       "named": true,
       "value": "parameter_member"
@@ -6479,6 +6488,15 @@
           "name": "member_access"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_inferred_member_access"
+          },
+          "named": true,
+          "value": "member_access"
+        },
+        {
           "type": "SYMBOL",
           "name": "_primary"
         },
@@ -7008,33 +7026,37 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_primary"
+                  "name": "transfer_operator"
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "transfer_operator"
+                  "name": "_primary"
                 }
               ]
             }
           },
           {
-            "type": "REPEAT1",
+            "type": "SYMBOL",
+            "name": "_inferred_member_access"
+          }
+        ]
+      }
+    },
+    "_inferred_member_access": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "member",
             "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "."
-                },
-                {
-                  "type": "FIELD",
-                  "name": "member",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_member"
-                  }
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_member"
             }
           }
         ]
@@ -8241,16 +8263,6 @@
       {
         "type": "SYMBOL",
         "name": "ternary_conditional"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "function_type_parameter"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
       }
     ],
     [

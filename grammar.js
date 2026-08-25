@@ -110,7 +110,6 @@ export default grammar({
   precedences: $ => [
     [$.with_item, $._collection_element],
     [$.if_clause, $.ternary_conditional],
-    [$.function_type_parameter, $.primary_expression],
     [$._parameterized_ref_conv, $._ref_conv],
     [$.variadic_parameter, $.list_splat_pattern],
     [$.parameter, $.list_splat_pattern],
@@ -809,7 +808,11 @@ export default grammar({
     _non_composite_parameter: $ =>
       choice($.parameter, alias($.subscript, $.generic_parameter)),
 
-    _parameter_member: $ => alias($.member_access, $.parameter_member),
+    _parameter_member: $ =>
+      alias(
+        choice($.member_access, $._inferred_member_access),
+        $.parameter_member,
+      ),
 
     _comptime_rhs: $ =>
       choice(
@@ -1244,6 +1247,7 @@ export default grammar({
         $.transfer_operator,
         $.binary_operator,
         $.member_access,
+        alias($._inferred_member_access, $.member_access),
         $._primary,
         $.concatenated_string,
       ),
@@ -1298,10 +1302,12 @@ export default grammar({
       prec(
         'call',
         seq(
-          field('value', choice($._primary, $.transfer_operator)),
-          repeat1(seq('.', field('member', $._member))),
+          field('value', choice($.transfer_operator, $._primary)),
+          $._inferred_member_access,
         ),
       ),
+
+    _inferred_member_access: $ => repeat1(seq('.', field('member', $._member))),
 
     _member: $ =>
       choice(

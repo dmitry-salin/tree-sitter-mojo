@@ -35,7 +35,7 @@ Error detected at globally reserved keyword
 ================================================================================
 
 def test_comprehension():
-    [x for.    # Should error here, and not use def as a method call
+    [x for    # Should error here, and not use def as a method call
 
     def valid_func():    # Should parse as valid function
         pass
