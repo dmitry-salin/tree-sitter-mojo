@@ -471,21 +471,27 @@ Bitwise operators
 ================================================================================
 
 a << b | c >> d & e ^ f
+r ^ c ^ k
 
 --------------------------------------------------------------------------------
 
 (module
   (binary_operator
-    (binary_operator
-      (identifier)
-      (identifier))
-    (binary_operator
-      (binary_operator
-        (binary_operator
-          (identifier)
-          (identifier))
-        (identifier))
-      (identifier))))
+    left: (binary_operator
+      left: (identifier)
+      right: (identifier))
+    right: (binary_operator
+      left: (binary_operator
+        left: (binary_operator
+          left: (identifier)
+          right: (identifier))
+        right: (identifier))
+      right: (identifier)))
+  (binary_operator
+    left: (binary_operator
+      left: (identifier)
+      right: (identifier))
+    right: (identifier)))
 
 ================================================================================
 Boolean operators

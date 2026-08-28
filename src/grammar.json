@@ -6562,21 +6562,29 @@
       }
     },
     "transfer_operator": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "argument",
-          "content": {
-            "type": "SYMBOL",
-            "name": "primary_expression"
+      "type": "PREC_LEFT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "argument",
+            "content": {
+              "type": "SYMBOL",
+              "name": "primary_expression"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "operator",
+            "content": {
+              "type": "STRING",
+              "value": "^"
+            }
           }
-        },
-        {
-          "type": "STRING",
-          "value": "^"
-        }
-      ]
+        ]
+      }
     },
     "binary_operator": {
       "type": "CHOICE",
@@ -8527,10 +8535,6 @@
       {
         "type": "STRING",
         "value": "bitwise_xor"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "transfer_operator"
       },
       {
         "type": "STRING",

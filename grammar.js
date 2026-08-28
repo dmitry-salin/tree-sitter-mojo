@@ -144,7 +144,6 @@ export default grammar({
       'bitwise_shift',
       'bitwise_and',
       'bitwise_xor',
-      $.transfer_operator,
       'bitwise_or',
       'comparisons',
       $.not_operator,
@@ -1263,7 +1262,10 @@ export default grammar({
         ),
       ),
 
-    transfer_operator: $ => seq(field('argument', $.primary_expression), '^'),
+    transfer_operator: $ =>
+      prec.left(
+        seq(field('argument', $.primary_expression), field('operator', '^')),
+      ),
 
     binary_operator: $ => {
       const table = [
