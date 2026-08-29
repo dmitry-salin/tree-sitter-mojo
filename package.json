@@ -51,7 +51,7 @@
     "globals": "^17.9.0",
     "prebuildify": "^6.0.1",
     "tree-sitter": "^0.25.1",
-    "tree-sitter-cli": "^0.26.12"
+    "tree-sitter-cli": "^0.26.13"
   },
   "scripts": {
     "check": "concurrently npm:check:*",
@@ -69,6 +69,6 @@
   "allowScripts": {
     "clang-format-node@3.0.7": true,
     "tree-sitter@0.25.1": true,
-    "tree-sitter-cli@0.26.12": true
+    "tree-sitter-cli@0.26.13": true
   }
 }

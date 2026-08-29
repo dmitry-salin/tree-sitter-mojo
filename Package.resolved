@@ -15,8 +15,8 @@
         "repositoryURL": "https://github.com/tree-sitter/tree-sitter",
         "state": {
           "branch": null,
-          "revision": "808e4b1fc06e269a107c4bd8bd936cc6fde18b00",
-          "version": "0.26.12"
+          "revision": "d97971e24500218865c05ed1febdee2acf41bae1",
+          "version": "0.26.13"
         }
       }
     ]
