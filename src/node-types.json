@@ -1546,6 +1546,10 @@
           {
             "type": "parameter_union",
             "named": true
+          },
+          {
+            "type": "parenthesized_function_type",
+            "named": true
           }
         ]
       }
@@ -4392,6 +4396,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_function_type",
+            "named": true
+          },
+          {
             "type": "slice",
             "named": true
           }
@@ -4498,6 +4506,10 @@
         },
         {
           "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parenthesized_function_type",
           "named": true
         }
       ]

@@ -178,6 +178,7 @@ export default grammar({
     $._suite,
     $._ref_capture,
     $._owned_capture,
+    $._function_type,
     $._convention,
     $._any_parameter_decl,
     $._lambda_parameter,
@@ -594,6 +595,8 @@ export default grammar({
 
     parenthesized_function_type: $ => seq('(', $.function_type, ')'),
 
+    _function_type: $ => choice($.function_type, $.parenthesized_function_type),
+
     function_type_parameters: $ =>
       seq('(', optional(trailingCommaSep1($._function_type_parameter)), ')'),
 
@@ -788,13 +791,13 @@ export default grammar({
       seq($._composable_parameter, repeat1(seq('&', $._composable_parameter))),
 
     _composable_parameter: $ =>
-      choice($.function_type, $._non_composite_parameter),
+      choice($._function_type, $._non_composite_parameter),
 
     named_parameter: $ =>
       seq(
         $._parameter_decl,
         '=',
-        field('value', choice($.function_type, $._parameter_rhs)),
+        field('value', choice($._function_type, $._parameter_rhs)),
       ),
 
     variadic_parameter: $ =>
@@ -815,7 +818,7 @@ export default grammar({
 
     _comptime_rhs: $ =>
       choice(
-        $.function_type,
+        $._function_type,
         $.mlir_attr,
         $.mlir_type,
         $.parameter_union,
@@ -837,8 +840,7 @@ export default grammar({
 
     _return_parameter: $ =>
       choice(
-        $.function_type,
-        $.parenthesized_function_type,
+        $._function_type,
         $.mlir_type,
         $.parameter_union,
         $._standalone_parameter,

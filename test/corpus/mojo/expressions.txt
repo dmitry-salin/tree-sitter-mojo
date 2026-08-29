@@ -483,8 +483,6 @@ def bench_math2[math_f2p: def(Int, Int, /) -> Int](mut b: Bencher) raises:
 def _coro_get_resume_fn(handle: AnyCoroutine) -> def(AnyCoroutine) -> None:
     return op[_type=def(AnyCoroutine) -> None](handle)
 
-comptime Dynamic1DTileUnitFunc = def(Int, Int) -> None
-
 def call[
     name: StaticString,
     return_type: RegisterPassable = NoneType,
@@ -499,6 +497,12 @@ def drop_while[
     predicate: def(IterableType.IteratorOwnedType.Element) thin -> Bool,
 ](var iterable: IterableType):
     pass
+
+comptime Dynamic1DTileUnitFunc = def(Int, Int) -> None
+
+comptime _fn_trait[dtype: DType] = ImplicitlyCopyable & Deinitable & (
+    def[w: Int]() -> SIMD[dtype, w]
+)
 
 --------------------------------------------------------------------------------
 
@@ -901,16 +905,6 @@ def drop_while[
                   return_type: (none)))))
           arguments: (arguments
             (identifier))))))
-  (comptime_statement
-    left: (comptime_parameter
-      name: (identifier))
-    right: (function_type
-      arguments: (function_type_parameters
-        (parameter
-          (identifier))
-        (parameter
-          (identifier)))
-      return_type: (none)))
   (function_declaration
     (function_signature
       name: (identifier)
@@ -998,7 +992,45 @@ def drop_while[
           constraint: (parameter
             (identifier)))))
     body: (block
-      (pass_statement))))
+      (pass_statement)))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (function_type
+      arguments: (function_type_parameters
+        (parameter
+          (identifier))
+        (parameter
+          (identifier)))
+      return_type: (none)))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    right: (parameter_composition
+      (parameter
+        (identifier))
+      (parameter
+        (identifier))
+      (parenthesized_function_type
+        (function_type
+          parameters: (parameters_declaration
+            (constrained_parameter_decl
+              name: (identifier)
+              constraint: (parameter
+                (identifier))))
+          arguments: (function_type_parameters)
+          return_type: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (parameter
+                (identifier))
+              (parameter
+                (identifier)))))))))
 
 ================================================================================
 Function: type expressions with trailing where clauses
