@@ -1182,7 +1182,6 @@ export default grammar({
 
     walrus_operator: $ =>
       seq(
-        optional($._declaration_convention),
         field('name', $._identifier),
         field('operator', ':='),
         field('value', $.expression),

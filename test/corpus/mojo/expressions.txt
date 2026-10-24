@@ -157,7 +157,8 @@ Operator: walrus
 ================================================================================
 
 def main():
-    if var x := True:
+    var x: Bool
+    if x := True:
         print(x)
     print(x)
 
@@ -169,6 +170,11 @@ def main():
       name: (identifier)
       arguments: (callable_parameters))
     body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))
       (if_statement
         condition: (walrus_operator
           name: (identifier)
