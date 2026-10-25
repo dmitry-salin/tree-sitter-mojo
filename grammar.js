@@ -519,11 +519,18 @@ export default grammar({
 
     _decorator_target: $ =>
       choice(
-        seq($.comptime_statement, $._newline),
+        seq(
+          choice(
+            $.module_import_statement,
+            $.selective_import_statement,
+            $.comptime_statement,
+            $.assignment,
+          ),
+          $._newline,
+        ),
         $.function_declaration,
         $.struct_declaration,
         $.trait_declaration,
-        seq($.assignment, $._newline),
       ),
 
     decorator: $ => seq('@', $.expression, $._newline),

@@ -2023,6 +2023,14 @@
             "named": true
           },
           {
+            "type": "module_import_statement",
+            "named": true
+          },
+          {
+            "type": "selective_import_statement",
+            "named": true
+          },
+          {
             "type": "struct_declaration",
             "named": true
           },

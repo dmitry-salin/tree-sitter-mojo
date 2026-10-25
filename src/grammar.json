@@ -2070,8 +2070,25 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "comptime_statement"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "module_import_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "selective_import_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "comptime_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "assignment"
+                }
+              ]
             },
             {
               "type": "SYMBOL",
@@ -2090,19 +2107,6 @@
         {
           "type": "SYMBOL",
           "name": "trait_declaration"
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "assignment"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_newline"
-            }
-          ]
         }
       ]
     },

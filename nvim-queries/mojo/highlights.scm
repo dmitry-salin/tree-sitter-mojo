@@ -497,6 +497,7 @@
 (
   (decorator (identifier) @attribute.builtin)
   (#any-of? @attribute.builtin
+    "__doc_inline"
     "always_inline"
     "doc_hidden"
     "export"

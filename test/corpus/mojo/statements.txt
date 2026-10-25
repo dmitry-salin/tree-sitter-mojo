@@ -20,6 +20,37 @@ from `package.with.dots`.subpackage.`module.with.dots` import foo
         (identifier)))))
 
 ================================================================================
+Import: decorators
+================================================================================
+
+@__doc_inline
+from .src import INLINED_ALIAS, inlined_func, InlinedStruct, HiddenStruct
+
+--------------------------------------------------------------------------------
+
+(module
+  (decorated_declaration
+    (decorator
+      (identifier))
+    declaration: (selective_import_statement
+      module: (relative_import
+        (import_prefix)
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier))))))
+
+================================================================================
 Comptime: where clause
 ================================================================================
 
