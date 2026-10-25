@@ -508,6 +508,8 @@ with {variable}
 """
 t"Use {{braces}} to escape"
 t"Result: {a + b}"
+t"Hello, {t"dear {name}"}!"
+t"1 + 1 = {1 + 1}"
 
 --------------------------------------------------------------------------------
 
@@ -516,35 +518,35 @@ t"Result: {a + b}"
     (string_start)
     (string_content)
     (interpolation
-      (identifier))
+      expression: (identifier))
     (string_content)
     (interpolation
-      (identifier))
+      expression: (identifier))
     (string_content)
     (string_end))
   (string
     (string_start)
     (string_content)
     (interpolation
-      (identifier)
-      (format_specifier))
+      expression: (identifier)
+      format_specifier: (format_specifier))
     (string_content)
     (interpolation
-      (identifier)
-      (format_specifier))
+      expression: (identifier)
+      format_specifier: (format_specifier))
     (string_end))
   (string
     (string_start)
     (string_content)
     (interpolation
-      (identifier))
+      expression: (identifier))
     (string_content)
     (string_end))
   (string
     (string_start)
     (string_content)
     (interpolation
-      (identifier))
+      expression: (identifier))
     (string_content)
     (string_end))
   (string
@@ -557,9 +559,29 @@ t"Result: {a + b}"
     (string_start)
     (string_content)
     (interpolation
-      (binary_operator
-        (identifier)
-        (identifier)))
+      expression: (binary_operator
+        left: (identifier)
+        right: (identifier)))
+    (string_end))
+  (string
+    (string_start)
+    (string_content)
+    (interpolation
+      expression: (string
+        (string_start)
+        (string_content)
+        (interpolation
+          expression: (identifier))
+        (string_end)))
+    (string_content)
+    (string_end))
+  (string
+    (string_start)
+    (string_content)
+    (interpolation
+      expression: (binary_operator
+        left: (integer)
+        right: (integer)))
     (string_end)))
 
 ================================================================================
