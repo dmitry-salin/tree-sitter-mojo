@@ -514,7 +514,8 @@
     "always_inline"
     "deprecated"
     "explicit_destroy"
-    "export")
+    "export"
+    "inline")
 )
 
 (
