@@ -111,6 +111,63 @@ comptime byte_length[idx: Int] where idx > 0 = BenchConfig.VERBOSE_TIMING_LABELS
         arguments: (arguments)))))
 
 ================================================================================
+Comptime: where clause with a message
+================================================================================
+
+comptime Kernel = def[w: Int]() thin -> None where w > 0 else (
+    "width must be positive"
+)
+
+comptime AliasMsg[T: AnyType] where conforms_to(T, Extra) else "T must be extra" = T
+
+--------------------------------------------------------------------------------
+
+(module
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (function_type
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (function_type_parameters)
+      effects: (function_effects
+        (thin))
+      return_type: (none)
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end))))))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      (where_clause
+        (call
+          function: (identifier)
+          arguments: (arguments
+            (identifier)
+            (identifier)))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    right: (parameter
+      (identifier))))
+
+================================================================================
 Comptime: escaped identifier
 ================================================================================
 
@@ -1180,11 +1237,41 @@ def reshape[
       (pass_statement))))
 
 ================================================================================
-Function: where clause with custom message
+Function: where clause with a message
 ================================================================================
 
 def foo[sc: Int]() where (sc > 1, "scaling factor must be greater than 1"):
     ...
+
+def fn_msg[sc: Int]() where sc > 1 else "scaling factor must be greater than 1":
+    pass
+
+def multi_clause[a: Int, b: Int]() where a > 0 else "a positive" where (
+    b > 0
+) else "b positive":
+    pass
+
+def mixed_spellings[a: Int, b: Int]() where (a > 0, "paren form") where (
+    b > 0
+) else "else form":
+    pass
+
+def paren_cond[x: Int]() where (x > 0 and x < 10) else "x must be a single digit":
+    pass
+
+def concat_msg[x: Int]() where x > 0 else "part one " "part two":
+    pass
+
+def wrapped_msg[w: Int]() where w > 0 else (
+    "the width must be positive "
+    "and no wider than a warp"
+):
+    pass
+
+def ternary_cond_msg[A: Int, B: Int, C: Int]() where (C <= B) if (
+    A <= B
+) else (C <= Int(0)) else "C is bounded by B, or by zero":
+    pass
 
 --------------------------------------------------------------------------------
 
@@ -1208,7 +1295,211 @@ def foo[sc: Int]() where (sc > 1, "scaling factor must be greater than 1"):
             (string_content)
             (string_end)))))
     body: (block
-      (ellipsis))))
+      (ellipsis)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end))))
+      (where_clause
+        (parenthesized_expression
+          (comparison_operator
+            (identifier)
+            (integer)))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (tuple
+          (comparison_operator
+            (identifier)
+            (integer))
+          (string
+            (string_start)
+            (string_content)
+            (string_end))))
+      (where_clause
+        (parenthesized_expression
+          (comparison_operator
+            (identifier)
+            (integer)))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (parenthesized_expression
+          (boolean_operator
+            left: (comparison_operator
+              (identifier)
+              (integer))
+            right: (comparison_operator
+              (identifier)
+              (integer))))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer))
+        (where_else_clause
+          (concatenated_string
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer))
+        (where_else_clause
+          (concatenated_string
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters)
+      (where_clause
+        (ternary_conditional
+          (parenthesized_expression
+            (comparison_operator
+              (identifier)
+              (identifier)))
+          (parenthesized_expression
+            (comparison_operator
+              (identifier)
+              (identifier)))
+          (parenthesized_expression
+            (comparison_operator
+              (identifier)
+              (call
+                function: (identifier)
+                arguments: (arguments
+                  (integer))))))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (pass_statement))))
 
 ================================================================================
 Function: escaped identifier as a name
@@ -1686,6 +1977,96 @@ struct Matrix[m: Int, n: Int] where m > 0 where n > 0:
         (comparison_operator
           (identifier)
           (integer))))
+    body: (block
+      (pass_statement))))
+
+================================================================================
+Struct: where clause with a message
+================================================================================
+
+struct StructMsg[N: Int] where N > 0 else "N must be positive":
+    pass
+
+struct CondConfMsg[T: Base](
+    Extra where conforms_to(T, Extra) else "wrapped type must be extra",
+):
+    pass
+
+struct CondConfMsgThenEntry[T: Base](
+    Extra where conforms_to(T, Extra) else "must be extra when wrapped", Base,
+):
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (pass_statement)))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      conformance: (conformance
+        (parameter
+          (identifier))
+        (where_clause
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (identifier)
+              (identifier)))
+          (where_else_clause
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))))
+    body: (block
+      (pass_statement)))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      conformance: (conformance
+        (parameter
+          (identifier))
+        (where_clause
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (identifier)
+              (identifier)))
+          (where_else_clause
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))
+        (parameter
+          (identifier))))
     body: (block
       (pass_statement))))
 

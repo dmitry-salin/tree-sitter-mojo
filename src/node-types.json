@@ -5719,7 +5719,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -5728,6 +5728,29 @@
         },
         {
           "type": "mlir_attr",
+          "named": true
+        },
+        {
+          "type": "where_else_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "where_else_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "concatenated_string",
+          "named": true
+        },
+        {
+          "type": "string",
           "named": true
         }
       ]

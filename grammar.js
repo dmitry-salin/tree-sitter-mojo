@@ -705,7 +705,19 @@ export default grammar({
     // Where clause
 
     _where_clauses: $ => repeat1($.where_clause),
-    where_clause: $ => seq('where', choice($.mlir_attr, $.expression)),
+    where_clause: $ =>
+      seq(
+        'where',
+        choice($.mlir_attr, $.expression),
+        optional($.where_else_clause),
+      ),
+
+    where_else_clause: $ =>
+      seq(
+        'else',
+        choice($._where_else_message, seq('(', $._where_else_message, ')')),
+      ),
+    _where_else_message: $ => choice($.string, $.concatenated_string),
 
     // -----------------------------------------------------------------------
     // MLIR
