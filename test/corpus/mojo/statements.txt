@@ -2071,6 +2071,157 @@ struct CondConfMsgThenEntry[T: Base](
       (pass_statement))))
 
 ================================================================================
+Struct: not conformance
+================================================================================
+
+struct NotCopyableKeepsMovable(not Copyable):
+    pass
+
+struct NotMixedInner[value: Int](
+    Deinitable where value >= 0, not Movable,
+):
+    pass
+
+struct NotComposition(not (Base & Other)):
+    var x: Int
+
+struct NotDerivedKeepsAncestor(not Refines, Base):
+    var x: Int
+
+struct NotSpellingWithReason(not Movable else "a Handle is pinned to its port"):
+    var x: Int
+
+struct NotWrappedReason(
+    not Movable else (
+        "a Handle is pinned to the port it was opened on "
+        "and cannot be moved between them"
+    )
+):
+    var x: Int
+
+struct NotCompositionWithReason(not (Base & Other) else "not a plain payload"):
+    var x: Int
+
+--------------------------------------------------------------------------------
+
+(module
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (not_operator
+          argument: (identifier))))
+    body: (block
+      (pass_statement)))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      conformance: (conformance
+        (parameter
+          (identifier))
+        (where_clause
+          (comparison_operator
+            (identifier)
+            (integer)))
+        (not_operator
+          argument: (identifier))))
+    body: (block
+      (pass_statement)))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (not_operator
+          argument: (parenthesized_expression
+            (binary_operator
+              left: (identifier)
+              right: (identifier))))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (not_operator
+          argument: (identifier))
+        (parameter
+          (identifier))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (not_operator
+          argument: (identifier))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (not_operator
+          argument: (identifier))
+        (where_else_clause
+          (concatenated_string
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (not_operator
+          argument: (parenthesized_expression
+            (binary_operator
+              left: (identifier)
+              right: (identifier))))
+        (where_else_clause
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier)))))))
+
+================================================================================
 Struct: extension
 ================================================================================
 

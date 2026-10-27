@@ -391,6 +391,7 @@
   (parameter (identifier) @type)
   (named_parameter
     name: (identifier) @type)
+  (conformance (_ (identifier) @type))
 ](#lua-match? @type "^_*[A-Z][A-Za-z0-9_]*$"))
 
 ; ---------------------------------------------------------------------------- 

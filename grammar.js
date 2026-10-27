@@ -696,7 +696,10 @@ export default grammar({
       seq('(', optional(trailingCommaSep1($._conformance_expression)), ')'),
 
     _conformance_expression: $ =>
-      seq($.conformance_parameter, optional($._where_clauses)),
+      seq(
+        $.conformance_parameter,
+        optional(choice($._where_clauses, $.where_else_clause)),
+      ),
 
     conformance_parameter: $ =>
       choice($.named_parameter, $.variadic_parameter, $._standalone_parameter),
@@ -706,10 +709,12 @@ export default grammar({
 
     _where_clauses: $ => repeat1($.where_clause),
     where_clause: $ =>
-      seq(
-        'where',
-        choice($.mlir_attr, $.expression),
-        optional($.where_else_clause),
+      prec.right(
+        seq(
+          'where',
+          choice($.mlir_attr, $.expression),
+          optional($.where_else_clause),
+        ),
       ),
 
     where_else_clause: $ =>

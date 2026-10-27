@@ -1628,6 +1628,10 @@
         {
           "type": "where_clause",
           "named": true
+        },
+        {
+          "type": "where_else_clause",
+          "named": true
         }
       ]
     }
