@@ -1043,7 +1043,8 @@ export default grammar({
 
     list_pattern: $ => seq('[', optional($._patterns), ']'),
     tuple_pattern: $ => seq('(', optional($._patterns), ')'),
-    _patterns: $ => trailingCommaSep($.pattern),
+    _patterns: $ =>
+      trailingCommaSep(seq(optional($._declaration_convention), $.pattern)),
 
     list_splat_pattern: $ => seq('*', $.pattern),
 

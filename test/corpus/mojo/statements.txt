@@ -312,6 +312,177 @@ _, y = get_pair()
       arguments: (arguments))))
 
 ================================================================================
+Assignment: tuple pattern
+================================================================================
+
+var a, b = 1, 2
+var (c, d) = (1, 2)
+
+(var x) = 42
+(var _) = x + 1
+(var lf.field) = [] # expected-warning
+(var tup1, var tup2) = 1, 2
+
+(var a): Int
+var (d, e): Tuple[Int, Int]
+
+var i1 = 1
+var i2 = 2
+(i1, i2) = iTup
+(i1, i2) = (i2, i1)
+
+--------------------------------------------------------------------------------
+
+(module
+  (assignment
+    left: (pattern_list
+      (identifier)
+      (identifier))
+    right: (expression_list
+      (integer)
+      (integer)))
+  (assignment
+    left: (tuple_pattern
+      (identifier)
+      (identifier))
+    right: (tuple
+      (integer)
+      (integer)))
+  (assignment
+    left: (tuple_pattern
+      (identifier))
+    right: (integer))
+  (assignment
+    left: (tuple_pattern
+      (underscore))
+    right: (binary_operator
+      left: (identifier)
+      right: (integer)))
+  (assignment
+    left: (tuple_pattern
+      (member_access
+        value: (identifier)
+        member: (identifier)))
+    right: (list))
+  (comment)
+  (assignment
+    left: (tuple_pattern
+      (identifier)
+      (identifier))
+    right: (expression_list
+      (integer)
+      (integer)))
+  (assignment
+    left: (constrained_lhs
+      (tuple_pattern
+        (identifier))
+      constraint: (parameter
+        (identifier))))
+  (assignment
+    left: (constrained_lhs
+      (tuple_pattern
+        (identifier)
+        (identifier))
+      constraint: (generic_parameter
+        value: (identifier)
+        parameters: (parameters
+          (parameter
+            (identifier))
+          (parameter
+            (identifier))))))
+  (assignment
+    left: (identifier)
+    right: (integer))
+  (assignment
+    left: (identifier)
+    right: (integer))
+  (assignment
+    left: (tuple_pattern
+      (identifier)
+      (identifier))
+    right: (identifier))
+  (assignment
+    left: (tuple_pattern
+      (identifier)
+      (identifier))
+    right: (tuple
+      (identifier)
+      (identifier))))
+
+================================================================================
+Assignment: list pattern
+================================================================================
+
+var b: Int
+[(var a), b] = x
+
+var [c, d] = x
+ref [e, f] = x
+var [a, b, *c, d, e] = x
+var [*all] = x
+var [first, *tail] = x
+var [*head, last] = x
+var [first, *middle, last] = values
+
+--------------------------------------------------------------------------------
+
+(module
+  (assignment
+    left: (constrained_lhs
+      (identifier)
+      constraint: (parameter
+        (identifier))))
+  (assignment
+    left: (list_pattern
+      (tuple_pattern
+        (identifier))
+      (identifier))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (identifier)
+      (identifier))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (identifier)
+      (identifier))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (identifier)
+      (identifier)
+      (list_splat_pattern
+        (identifier))
+      (identifier)
+      (identifier))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (list_splat_pattern
+        (identifier)))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (identifier)
+      (list_splat_pattern
+        (identifier)))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (list_splat_pattern
+        (identifier))
+      (identifier))
+    right: (identifier))
+  (assignment
+    left: (list_pattern
+      (identifier)
+      (list_splat_pattern
+        (identifier))
+      (identifier))
+    right: (identifier)))
+
+================================================================================
 Scope: `with` statement with walrus operator
 ================================================================================
 
