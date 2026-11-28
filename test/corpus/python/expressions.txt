@@ -334,8 +334,8 @@ exec("""exec _code_ in _globs_, _locs_""")
 
 (module
   (call
-    (identifier)
-    (arguments
+    function: (identifier)
+    arguments: (arguments
       (string
         (string_start)
         (string_content
@@ -343,16 +343,16 @@ exec("""exec _code_ in _globs_, _locs_""")
           (escape_sequence))
         (string_end))
       (dictionary
-        (pair
-          (string
+        (key_value_pair
+          key: (string
             (string_start)
             (string_content)
             (string_end))
-          (none)))
+          value: (none)))
       (identifier)))
   (call
-    (identifier)
-    (arguments
+    function: (identifier)
+    arguments: (arguments
       (string
         (string_start)
         (string_content)

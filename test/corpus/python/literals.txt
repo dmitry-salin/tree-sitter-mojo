@@ -845,10 +845,10 @@ Dictionaries
 
 (module
   (dictionary
-    (pair
+    (key_value_pair
       key: (identifier)
       value: (integer))
-    (pair
+    (key_value_pair
       key: (identifier)
       value: (integer)))
   (dictionary)
@@ -890,7 +890,7 @@ Dictionary comprehensions
 
 (module
   (dictionary_comprehension
-    body: (pair
+    body: (key_value_pair
       key: (identifier)
       value: (identifier))
     (for_in_clause
@@ -899,7 +899,7 @@ Dictionary comprehensions
         (identifier))
       right: (identifier)))
   (dictionary_comprehension
-    body: (pair
+    body: (key_value_pair
       key: (identifier)
       value: (identifier))
     (for_in_clause

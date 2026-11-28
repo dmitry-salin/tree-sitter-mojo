@@ -1,0 +1,1588 @@
+================================================================================
+Match statement
+================================================================================
+
+match status_code:
+    case 200:
+        print("ok")
+    case 301 | 302:
+        print("redirect")
+    case code if code >= 500:
+        print("server error", code)
+    case _:
+        print("other")
+
+match reading:
+    case == limit:
+        print("at limit")
+    case limit:
+        print(limit) 
+
+match marker:
+    case Point(x=var x, y=0):
+        x = 0
+    case Point(x=ref x, y=_):
+        x += 1
+
+match status_code:
+    case 404 as code:
+        print("not found:", code)
+    case _:
+        pass
+
+match marker:
+    case .Some(Point(x=0, y=0)):
+        print("at origin")
+    case .Some(Point(x=ref x, y=y)) if x == y:
+        print("on diagonal")
+    case .None:
+        print("no marker")
+    case {x = 0, y = 0}:
+        print("")
+    case {"sound": url, "format": "ogg"}:
+        ui.play(url)
+    case _:
+        print("elsewhere")
+
+match i:
+    case var x:
+        x += 1
+
+match s:
+    case ref x:
+        x += "x"
+
+match x:
+    case 0:
+        pass
+    case 1:
+        pass
+    case _:
+        pass
+
+match x:
+    case 0:
+        pass
+    case -0:
+        pass
+    case -1:
+        pass
+    case _:
+        pass
+
+match point:
+    case (0, 0):
+        pass
+    case (-0x1, -2):
+        pass
+    case _:
+        pass
+
+match value:
+    case == {}:
+        pass
+    case == {1, offset=2}:
+        pass
+
+match value:
+    case {value=0}:
+        pass
+    case _:
+        pass
+ 
+match a, b:
+    case True, True:
+        pass
+    case False, True:
+        pass
+    case _, _:
+        pass
+ 
+match x:
+    case _ if c != 0:
+        pass
+    case 0 if c != 0:
+        pass
+
+match x:
+    case 0:
+        var inside_case: Int
+    case _:
+        pass
+        
+match x:
+    case -1.5:
+        pass
+    case _:
+        pass
+
+match x:
+    case "a":
+        pass
+    case _:
+        pass
+
+match color:
+    case .red:
+        pass
+
+match c:
+    case Color.red:
+        pass
+
+match tc:
+    case (Color.red, 0):
+        pass
+    case (Color.blue, _):
+        pass
+
+match point:
+    case (0, 0):
+        pass
+    case (var x, 0):
+        pass
+    case (0, var y):
+        pass
+    case (var x, var y):
+        pass
+
+match point:
+    case (0, 0) as origin:
+        pass
+    case (var x, 0) as p:
+        pass
+
+match value:
+    case _ as s if s.byte_length() != 0:
+        pass
+
+match x:
+    case 0 | 1:
+        pass
+    case 0 | 1 | 2:
+        pass
+
+match point:
+    case (0, 0) | (1, 1):
+        pass
+
+match point:
+    case (0, var x) | (var x, 1):
+        pass
+
+match point:
+    case (2, ref x) | (ref x, 3):
+        pass
+
+match (a, a):
+    case (.Some(x), .None) | (.None, .Some(x)):
+        pass
+
+match v:
+    case Vec3(x=0, y=0, z=0):
+        pass
+
+match v:
+    case Vec3(x=var x, y=0, z=_):
+        pass
+
+match values:
+    case [0, value]:
+        pass
+    case _:
+        pass
+
+match values:
+    case [first, *middle, last]:
+        pass
+    case _:
+        pass
+
+match opt:
+    case .Some(0):
+        pass
+    case .Some(n):
+        pass
+    case .None:
+        pass
+
+match arg^:
+    case == a:
+        pass
+    case var x:
+        pass
+
+match opt:
+    case Optional.Some(ref elt):
+        pass
+    case Optional.None:
+        pass
+
+match a:
+    case .Some(ref value):
+        pass
+
+match opt:
+    case .Some(ref elt):
+        pass
+    case ((.None)):
+        pass
+    case .Some:
+        pass
+
+match x:
+    case True:
+        pass
+    case False:
+        pass
+
+match y:
+    case (True, _):
+        pass
+    case (_, y_elt):
+        pass
+
+match value:
+    case 0:
+        pass
+    case == expected:
+        pass
+    case _:
+        pass
+
+match pair:
+    case (_, == expected):
+        pass
+    case _:
+        pass
+
+match value:
+    case == (expected + 1):
+        pass
+    case _:
+        pass
+
+match t:
+    case .eof():
+        pass
+    case .word(w):
+        pass
+    case .span(0, b):
+        pass
+    case Tok.span(a, _):
+        pass
+
+match t:
+    case .eof() | .word(_):
+        pass
+    case .span(_, _):
+        pass
+    case _:
+        pass
+
+match t:
+    case .eof() | .word(_):
+        pass
+    case .span(0, _):
+        pass
+
+match a, b:
+    case .eof(), .eof():
+        pass
+
+match make_optional_linear_payload():
+    case .Some(var payload):
+        pass
+    case .None:
+        pass
+
+match p:
+    case Point(x=0, y=0):
+        pass
+    case Point(x=var x, y=0):
+        pass
+    case Point(x=0, y=var y):
+        pass
+    case Point(x=x, y=y):
+        pass
+
+match values:
+    case []:
+        pass
+    case [0]:
+        pass
+    case [first, *middle, last]:
+        pass
+    case [first, *rest]:
+        pass
+    case _:
+        pass
+
+match value:
+    case == (expected if use_expected else alternate):
+        pass
+    case _:
+        pass
+
+match values:
+    case [{f0 = 1, f1 = x}]:
+        pass
+    case _:
+        pass
+
+match value:
+    case [.Some(x)]:
+        pass
+
+match value:
+    case [[a, *_], *_]:
+        pass
+
+match values:
+    case [(a, _), *_, (_, b)]:
+        pass
+    case _:
+        pass
+
+match value:
+    case [CustomElement(value=0), *CustomSlice(start=s, end=_), CustomElement(value=e)]:
+        pass
+    case _:
+        pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))
+      alternative: (case_clause
+        (or_pattern
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))
+      alternative: (case_clause
+        (identifier)
+        guard: (if_clause
+          condition: (comparison_operator
+            (identifier)
+            (integer)))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))
+              (identifier)))))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (identifier))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))
+      alternative: (case_clause
+        (identifier)
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (identifier)))))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (assignment
+            left: (identifier)
+            right: (integer))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (underscore)))
+        consequence: (block
+          (augmented_assignment
+            left: (identifier)
+            right: (integer))))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (aliased_pattern
+          (signed_number
+            (integer))
+          alias: (identifier))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))
+              (identifier)))))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (struct_pattern
+            (dotted_identifier
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (signed_number
+                (integer)))
+            (keyword_pattern
+              (identifier)
+              (signed_number
+                (integer)))))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (struct_pattern
+            (dotted_identifier
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (identifier))))
+        guard: (if_clause
+          condition: (comparison_operator
+            (identifier)
+            (identifier)))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))
+      alternative: (case_clause
+        (initializer_list_pattern
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_end))))))
+      alternative: (case_clause
+        (dict_pattern
+          (key_value_pair_pattern
+            key: (string
+              (string_start)
+              (string_content)
+              (string_end))
+            value: (identifier))
+          (key_value_pair_pattern
+            key: (string
+              (string_start)
+              (string_content)
+              (string_end))
+            value: (string
+              (string_start)
+              (string_content)
+              (string_end))))
+        consequence: (block
+          (member_access
+            value: (identifier)
+            member: (member_call
+              function: (identifier)
+              arguments: (arguments
+                (identifier))))))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (identifier)
+        consequence: (block
+          (augmented_assignment
+            left: (identifier)
+            right: (integer))))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (identifier)
+        consequence: (block
+          (augmented_assignment
+            left: (identifier)
+            right: (string
+              (string_start)
+              (string_content)
+              (string_end)))))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (tuple_pattern
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (dictionary))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (value_pattern
+          (initializer_list
+            (integer)
+            (keyword_argument
+              name: (identifier)
+              value: (integer))))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (initializer_list_pattern
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (expression_list
+      (identifier)
+      (identifier))
+    body: (block
+      alternative: (case_clause
+        (true)
+        (true)
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (false)
+        (true)
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (underscore)
+        guard: (if_clause
+          condition: (comparison_operator
+            (identifier)
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        guard: (if_clause
+          condition: (comparison_operator
+            (identifier)
+            (integer)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (assignment
+            left: (constrained_lhs
+              (identifier)
+              constraint: (parameter
+                (identifier))))))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (float))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (string
+          (string_start)
+          (string_content)
+          (string_end))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (member_access_pattern
+          (identifier)
+          (dotted_any_identifier
+            (identifier)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (tuple_pattern
+          (member_access_pattern
+            (identifier)
+            (dotted_any_identifier
+              (identifier)))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (member_access_pattern
+            (identifier)
+            (dotted_any_identifier
+              (identifier)))
+          (underscore))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (tuple_pattern
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (signed_number
+            (integer))
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (identifier)
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (aliased_pattern
+          (tuple_pattern
+            (signed_number
+              (integer))
+            (signed_number
+              (integer)))
+          alias: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (aliased_pattern
+          (tuple_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          alias: (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (aliased_pattern
+          (underscore)
+          alias: (identifier))
+        guard: (if_clause
+          condition: (comparison_operator
+            (member_access
+              value: (identifier)
+              member: (member_call
+                function: (identifier)
+                arguments: (arguments)))
+            (integer)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (or_pattern
+          (signed_number
+            (integer))
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (tuple_pattern
+            (signed_number
+              (integer))
+            (signed_number
+              (integer)))
+          (tuple_pattern
+            (signed_number
+              (integer))
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (tuple_pattern
+            (signed_number
+              (integer))
+            (identifier))
+          (tuple_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (tuple_pattern
+            (signed_number
+              (integer))
+            (identifier))
+          (tuple_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (tuple
+      (identifier)
+      (identifier))
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (tuple_pattern
+            (enumlike_case_pattern
+              (identifier)
+              payload: (identifier))
+            (enumlike_case_pattern
+              (identifier)))
+          (tuple_pattern
+            (enumlike_case_pattern
+              (identifier))
+            (enumlike_case_pattern
+              (identifier)
+              payload: (identifier))))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (underscore)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (signed_number
+            (integer))
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (identifier)
+          (splat_pattern
+            (identifier))
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (transfer_operator
+      argument: (identifier))
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (identifier)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier)
+            (identifier))
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (member_access_pattern
+          (identifier)
+          (dotted_any_identifier
+            (identifier)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (tuple_pattern
+            (enumlike_case_pattern
+              (identifier))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (true)
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (false)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (tuple_pattern
+          (true)
+          (underscore))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (tuple_pattern
+          (underscore)
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (value_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (tuple_pattern
+          (underscore)
+          (value_pattern
+            (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (parenthesized_expression
+            (binary_operator
+              left: (identifier)
+              right: (integer))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (signed_number
+            (integer))
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier)
+            (identifier))
+          (identifier)
+          (underscore))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (enumlike_case_pattern
+            (identifier))
+          (enumlike_case_pattern
+            (identifier)
+            payload: (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (identifier)
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (enumlike_case_pattern
+            (identifier))
+          (enumlike_case_pattern
+            (identifier)
+            payload: (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (signed_number
+            (integer))
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (expression_list
+      (identifier)
+      (identifier))
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (call
+      function: (identifier)
+      arguments: (arguments))
+    body: (block
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (enumlike_case_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (identifier)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern)
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (list_pattern
+          (signed_number
+            (integer)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (list_pattern
+          (identifier)
+          (splat_pattern
+            (identifier))
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (list_pattern
+          (identifier)
+          (splat_pattern
+            (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (parenthesized_expression
+            (ternary_conditional
+              (identifier)
+              (identifier)
+              (identifier))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (initializer_list_pattern
+            (keyword_pattern
+              (identifier)
+              (signed_number
+                (integer)))
+            (keyword_pattern
+              (identifier)
+              (identifier))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (enumlike_case_pattern
+            (identifier)
+            payload: (identifier)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (list_pattern
+            (identifier)
+            (splat_pattern
+              (underscore)))
+          (splat_pattern
+            (underscore)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (tuple_pattern
+            (identifier)
+            (underscore))
+          (splat_pattern
+            (underscore))
+          (tuple_pattern
+            (underscore)
+            (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (struct_pattern
+            (dotted_identifier
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (signed_number
+                (integer))))
+          (splat_pattern
+            (struct_pattern
+              (dotted_identifier
+                (identifier))
+              (keyword_pattern
+                (identifier)
+                (identifier))
+              (keyword_pattern
+                (identifier)
+                (underscore))))
+          (struct_pattern
+            (dotted_identifier
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (identifier))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement))))))
+
+================================================================================
+Comptime match statement
+================================================================================
+
+comptime match x:
+    case _:
+        pass
+
+comptime match x:
+    case 0:
+        pass
+    case -1:
+        pass
+    case 1:
+        pass
+    case _:
+        pass
+
+comptime match T:
+    case == Int:
+        pass
+    case == String:
+        pass
+    case _:
+        pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (signed_number
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (value_pattern
+          (identifier))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (underscore)
+        consequence: (block
+          (pass_statement))))))

@@ -25,13 +25,11 @@ match command.split():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))
         consequence: (block
           (call
             function: (identifier)
@@ -44,13 +42,11 @@ match command.split():
             function: (identifier)
             arguments: (arguments))))
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))
         consequence: (block
           (member_access
             value: (identifier)
@@ -58,16 +54,12 @@ match command.split():
               function: (identifier)
               arguments: (arguments)))))
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))
-            (case_pattern
-              (dotted_identifier
-                (identifier)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (identifier))
         consequence: (block
           (member_access
             value: (identifier)
@@ -77,16 +69,12 @@ match command.split():
                 (identifier)
                 (identifier))))))
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))
-            (case_pattern
-              (dotted_identifier
-                (identifier)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (identifier))
         consequence: (block
           (assignment
             left: (identifier)
@@ -118,16 +106,13 @@ match command.split():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))
-            (case_pattern
-              (splat_pattern
-                (identifier)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (splat_pattern
+            (identifier)))
         consequence: (block
           (for_statement
             left: (identifier)
@@ -165,45 +150,35 @@ match command.split():
     body: (block
       (comment)
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))
         consequence: (block
           (ellipsis)
           (comment)))
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))
-            (case_pattern
-              (dotted_identifier
-                (identifier)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (identifier))
         consequence: (block
           (pass_statement)))
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))
-            (case_pattern
-              (splat_pattern
-                (identifier)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (splat_pattern
+            (identifier)))
         consequence: (block
           (pass_statement)))
       alternative: (case_clause
-        (case_pattern
-          (underscore))
+        (underscore)
         consequence: (block
           (call
             function: (identifier)
@@ -237,25 +212,21 @@ match command.split():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (union_pattern
-            (list_pattern
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end))))
-            (list_pattern
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end)))
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end))))))
+        (or_pattern
+          (list_pattern
+            (string
+              (string_start)
+              (string_content)
+              (string_end)))
+          (list_pattern
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))
         consequence: (block
           (assignment
             left: (identifier)
@@ -269,45 +240,33 @@ match command.split():
                     (string_content)
                     (string_end))))))))
       alternative: (case_clause
-        (case_pattern
-          (union_pattern
-            (list_pattern
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end)))
-              (case_pattern
-                (dotted_identifier
-                  (identifier))))
-            (list_pattern
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end)))
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end)))
-              (case_pattern
-                (dotted_identifier
-                  (identifier))))
-            (list_pattern
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end)))
-              (case_pattern
-                (dotted_identifier
-                  (identifier)))
-              (case_pattern
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end))))))
+        (or_pattern
+          (list_pattern
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (identifier))
+          (list_pattern
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (identifier))
+          (list_pattern
+            (string
+              (string_start)
+              (string_content)
+              (string_end))
+            (identifier)
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))
         consequence: (block
           (pass_statement))))))
 
@@ -330,36 +289,31 @@ match command.split():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (list_pattern
-            (case_pattern
-              (string
-                (string_start)
-                (string_content)
-                (string_end)))
-            (case_pattern
-              (as_pattern
-                (case_pattern
-                  (tuple_pattern
-                    (case_pattern
-                      (union_pattern
-                        (string
-                          (string_start)
-                          (string_content)
-                          (string_end))
-                        (string
-                          (string_start)
-                          (string_content)
-                          (string_end))
-                        (string
-                          (string_start)
-                          (string_content)
-                          (string_end))
-                        (string
-                          (string_start)
-                          (string_content)
-                          (string_end))))))
-                (identifier)))))
+        (list_pattern
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (aliased_pattern
+            (tuple_pattern
+              (or_pattern
+                (string
+                  (string_start)
+                  (string_content)
+                  (string_end))
+                (string
+                  (string_start)
+                  (string_content)
+                  (string_end))
+                (string
+                  (string_start)
+                  (string_content)
+                  (string_end))
+                (string
+                  (string_start)
+                  (string_content)
+                  (string_end))))
+            alias: (identifier)))
         consequence: (block
           (assignment
             left: (identifier)
@@ -529,26 +483,26 @@ match 0:
 
 (module
   (match_statement
-    (integer)
-    (block
-      (case_clause
-        (case_pattern
+    subject: (integer)
+    body: (block
+      alternative: (case_clause
+        (signed_number
           (integer))
-        (if_clause
-          (false))
-        (block
+        guard: (if_clause
+          condition: (false))
+        consequence: (block
           (assignment
-            (identifier)
-            (false))))
-      (case_clause
-        (case_pattern
+            left: (identifier)
+            right: (false))))
+      alternative: (case_clause
+        (signed_number
           (integer))
-        (if_clause
-          (true))
-        (block
+        guard: (if_clause
+          condition: (true))
+        consequence: (block
           (assignment
-            (identifier)
-            (true)))))))
+            left: (identifier)
+            right: (true)))))))
 
 ================================================================================
 Literals
@@ -572,54 +526,52 @@ match xxx:
 
 (module
   (match_statement
-    (identifier)
-    (block
-      (case_clause
-        (case_pattern
-          (union_pattern
-            (integer)
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (or_pattern
+          (signed_number
+            (integer))
+          (signed_number
             (integer)))
-        (block
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
+      alternative: (case_clause
+        (string
+          (string_start)
+          (string_content)
+          (string_end))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (concatenated_string
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
           (string
             (string_start)
             (string_content)
             (string_end)))
-        (block
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
-          (concatenated_string
-            (string
-              (string_start)
-              (string_content)
-              (string_end))
-            (string
-              (string_start)
-              (string_content)
-              (string_end))))
-        (block
-          (pass_statement)))
-      (case_clause
-        (case_pattern
-          (union_pattern
-            (float)
+      alternative: (case_clause
+        (or_pattern
+          (signed_number
+            (float))
+          (signed_number
             (float)))
-        (block
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
-          (union_pattern
-            (true)
-            (false)))
-        (block
+      alternative: (case_clause
+        (or_pattern
+          (true)
+          (false))
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
-          (none))
-        (block
+      alternative: (case_clause
+        (none)
+        consequence: (block
           (pass_statement))))))
 
 ================================================================================
@@ -636,30 +588,29 @@ match (0, 1, 2):
 
 (module
   (match_statement
-    (tuple
+    subject: (tuple
       (integer)
       (integer)
       (integer))
-    (block
-      (case_clause
-        (case_pattern
+    body: (block
+      alternative: (case_clause
+        (signed_number
           (integer))
-        (case_pattern
+        (signed_number
           (integer))
-        (block
+        consequence: (block
           (assignment
-            (identifier)
-            (integer))))
-      (case_clause
-        (case_pattern
+            left: (identifier)
+            right: (integer))))
+      alternative: (case_clause
+        (signed_number
           (integer))
-        (case_pattern
-          (splat_pattern
-            (identifier)))
-        (block
+        (splat_pattern
+          (identifier))
+        consequence: (block
           (assignment
-            (identifier)
-            (integer)))))))
+            left: (identifier)
+            right: (integer)))))))
 
 ================================================================================
 Case terminating in comma
@@ -673,16 +624,16 @@ match x,:
 
 (module
   (match_statement
-    (identifier)
-    (block
-      (case_clause
-        (case_pattern
-          (splat_pattern
-            (identifier)))
-        (block
+    subject: (expression_list
+      (identifier))
+    body: (block
+      alternative: (case_clause
+        (splat_pattern
+          (identifier))
+        consequence: (block
           (assignment
-            (identifier)
-            (integer)))))))
+            left: (identifier)
+            right: (integer)))))))
 
 ================================================================================
 Multiple match patterns
@@ -696,21 +647,18 @@ match ..., ...:
 
 (module
   (match_statement
-    (ellipsis)
-    (ellipsis)
-    (block
-      (case_clause
-        (case_pattern
-          (dotted_identifier
-            (identifier)))
-        (case_pattern
-          (dotted_identifier
-            (identifier)))
-        (block
+    subject: (expression_list
+      (ellipsis)
+      (ellipsis))
+    body: (block
+      alternative: (case_clause
+        (identifier)
+        (identifier)
+        consequence: (block
           (return_statement
             (call
-              (identifier)
-              (arguments))))))))
+              function: (identifier)
+              arguments: (arguments))))))))
 
 ================================================================================
 Match match, case case
@@ -724,21 +672,19 @@ match match:
 
 (module
   (assignment
-    (identifier)
-    (assignment
-      (identifier)
-      (integer)))
+    left: (identifier)
+    right: (assignment
+      left: (identifier)
+      right: (integer)))
   (match_statement
-    (identifier)
-    (block
-      (case_clause
-        (case_pattern
-          (dotted_identifier
-            (identifier)))
-        (block
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (identifier)
+        consequence: (block
           (assignment
-            (identifier)
-            (integer)))))))
+            left: (identifier)
+            right: (integer)))))))
 
 ================================================================================
 Walrus match (Issue #150)
@@ -800,20 +746,14 @@ match event.get():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (tuple_pattern
-                  (case_pattern
-                    (dotted_identifier
-                      (identifier)))
-                  (case_pattern
-                    (dotted_identifier
-                      (identifier))))))))
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (tuple_pattern
+              (identifier)
+              (identifier))))
         consequence: (block
           (call
             function: (identifier)
@@ -821,21 +761,19 @@ match event.get():
               (identifier)
               (identifier)))))
       alternative: (case_clause
-        (case_pattern
-          (union_pattern
-            (class_pattern
-              (dotted_identifier
-                (identifier))
-              (case_pattern
-                (keyword_pattern
-                  (identifier)
-                  (string
-                    (string_start)
-                    (string_content)
-                    (string_end)))))
-            (class_pattern
-              (dotted_identifier
-                (identifier)))))
+        (or_pattern
+          (struct_pattern
+            (dotted_identifier
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (string
+                (string_start)
+                (string_content)
+                (string_end))))
+          (struct_pattern
+            (dotted_identifier
+              (identifier))))
         consequence: (block
           (member_access
             value: (identifier)
@@ -843,17 +781,15 @@ match event.get():
               function: (identifier)
               arguments: (arguments)))))
       alternative: (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (string
-                  (string_start)
-                  (string_content)
-                  (string_end))))))
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))
         consequence: (block
           (member_access
             value: (identifier)
@@ -862,17 +798,14 @@ match event.get():
               arguments: (arguments)))
           (ellipsis)))
       alternative: (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))))
+        (struct_pattern
+          (dotted_identifier
+            (identifier)))
         consequence: (block
           (pass_statement)
           (comment)))
       alternative: (case_clause
-        (case_pattern
-          (dotted_identifier
-            (identifier)))
+        (identifier)
         consequence: (block
           (raise_statement
             (call
@@ -904,18 +837,12 @@ match event.get():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (tuple_pattern
-                (case_pattern
-                  (dotted_identifier
-                    (identifier)))
-                (case_pattern
-                  (dotted_identifier
-                    (identifier)))))))
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (tuple_pattern
+            (identifier)
+            (identifier)))
         consequence: (block
           (call
             function: (identifier)
@@ -944,24 +871,18 @@ match event.get():
         arguments: (arguments)))
     body: (block
       alternative: (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (tuple_pattern
-                (case_pattern
-                  (dotted_identifier
-                    (identifier)))
-                (case_pattern
-                  (dotted_identifier
-                    (identifier)))))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (dotted_identifier
-                  (identifier)
-                  (identifier))))))
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (tuple_pattern
+            (identifier)
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (member_access_pattern
+              (identifier)
+              (dotted_any_identifier
+                (identifier)))))
         (comment)
         consequence: (block
           (call
@@ -970,16 +891,15 @@ match event.get():
               (identifier)
               (identifier)))))
       alternative: (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))))
+        (struct_pattern
+          (dotted_identifier
+            (identifier)))
         consequence: (block
           (pass_statement)
           (comment))))))
 
 ================================================================================
-Dict mappings
+Dict patterns
 ================================================================================
 
 for action in actions:
@@ -1006,22 +926,19 @@ for action in actions:
         subject: (identifier)
         body: (block
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (dotted_identifier
-                    (identifier)))
+                value: (identifier))
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (dotted_identifier
-                    (identifier)))))
+                value: (identifier)))
             consequence: (block
               (member_access
                 value: (identifier)
@@ -1036,15 +953,13 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (dotted_identifier
-                    (identifier)))))
+                value: (identifier)))
             consequence: (block
               (member_access
                 value: (identifier)
@@ -1053,24 +968,22 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (dotted_identifier
-                    (identifier)))
+                value: (identifier))
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (string
-                    (string_start)
-                    (string_content)
-                    (string_end)))))
+                value: (string
+                  (string_start)
+                  (string_content)
+                  (string_end))))
             consequence: (block
               (member_access
                 value: (identifier)
@@ -1079,33 +992,31 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
-                key: (dotted_identifier
+            (dict_pattern
+              (key_value_pair_pattern
+                key: (member_access_pattern
                   (identifier)
-                  (identifier))
-                value: (case_pattern
-                  (dotted_identifier
-                    (identifier)))))
+                  (dotted_any_identifier
+                    (identifier)))
+                value: (identifier)))
             consequence: (block
               (call
                 function: (identifier)
                 arguments: (arguments))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (underscore))
+                value: (underscore))
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (underscore))))
+                value: (underscore)))
             consequence: (block
               (call
                 function: (identifier)
@@ -1142,30 +1053,25 @@ for action in actions:
         subject: (identifier)
         body: (block
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (class_pattern
-                    (dotted_identifier
-                      (identifier))
-                    (case_pattern
-                      (dotted_identifier
-                        (identifier)))))
+                value: (struct_pattern
+                  (dotted_identifier
+                    (identifier))
+                  (identifier)))
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (class_pattern
-                    (dotted_identifier
-                      (identifier))
-                    (case_pattern
-                      (dotted_identifier
-                        (identifier)))))))
+                value: (struct_pattern
+                  (dotted_identifier
+                    (identifier))
+                  (identifier))))
             consequence: (block
               (member_access
                 value: (identifier)
@@ -1180,19 +1086,16 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (class_pattern
-                    (dotted_identifier
-                      (identifier))
-                    (case_pattern
-                      (dotted_identifier
-                        (identifier)))))))
+                value: (struct_pattern
+                  (dotted_identifier
+                    (identifier))
+                  (identifier))))
             consequence: (block
               (member_access
                 value: (identifier)
@@ -1201,28 +1104,25 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (class_pattern
-                    (dotted_identifier
-                      (identifier))
-                    (case_pattern
-                      (dotted_identifier
-                        (identifier)))))
+                value: (struct_pattern
+                  (dotted_identifier
+                    (identifier))
+                  (identifier)))
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (string
-                    (string_start)
-                    (string_content)
-                    (string_end)))))
+                value: (string
+                  (string_start)
+                  (string_content)
+                  (string_end))))
             consequence: (block
               (member_access
                 value: (identifier)
@@ -1231,20 +1131,19 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (case_pattern
-              (dict_pattern
+            (dict_pattern
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (underscore))
+                value: (underscore))
+              (key_value_pair_pattern
                 key: (string
                   (string_start)
                   (string_content)
                   (string_end))
-                value: (case_pattern
-                  (underscore))))
+                value: (underscore)))
             consequence: (block
               (call
                 function: (identifier)
@@ -1255,7 +1154,7 @@ for action in actions:
                     (string_end)))))))))))
 
 ================================================================================
-Complex case patterns on classes
+Class patterns
 ================================================================================
 
 match x:
@@ -1280,156 +1179,148 @@ match x:
 
 (module
   (match_statement
-    (identifier)
-    (block
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))))
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier)))
         (comment)
-        (block
+        consequence: (block
           (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
             (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier)
-              (identifier))))
+            (identifier)))
         (comment)
-        (block
+        consequence: (block
           (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (signed_number
+            (integer))
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
+        (comment)
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
             (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (integer))
-            (case_pattern
-              (integer))
-            (case_pattern
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
               (integer))))
         (comment)
-        (block
+        consequence: (block
           (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (signed_number
+            (integer))
+          (keyword_pattern
             (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))))
-        (comment)
-        (block
-          (call
+            (signed_number
+              (integer)))
+          (keyword_pattern
             (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (integer))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))))
-        (comment)
-        (block
-          (call
+            (signed_number
+              (integer)))
+          (keyword_pattern
             (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (integer))
-            (case_pattern
-              (integer))
-            (case_pattern
+            (signed_number
               (integer))))
         (comment)
-        (block
+        consequence: (block
           (call
-            (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))))
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (signed_number
+            (integer))
+          (signed_number
+            (integer))
+          (signed_number
+            (integer)))
         (comment)
-        (block
+        consequence: (block
           (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
             (identifier)
-            (arguments))))
-      (case_clause
-        (case_pattern
-          (class_pattern
-            (dotted_identifier
-              (identifier))
-            (case_pattern
-              (integer))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))
-            (case_pattern
-              (keyword_pattern
-                (identifier)
-                (integer)))))
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
         (comment)
-        (block
+        consequence: (block
           (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (signed_number
+            (integer))
+          (keyword_pattern
             (identifier)
-            (arguments)))))))
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer))))
+        (comment)
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments)))))))
 
 ================================================================================
-Complex case patterns on complex numbers
+Complex literal patterns
 ================================================================================
 
 match x:
@@ -1448,53 +1339,50 @@ match x:
 
 (module
   (match_statement
-    (identifier)
-    (block
-      (case_clause
-        (case_pattern
-          (complex_pattern
-            (integer)
-            (integer)))
-        (block
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (complex_literal_pattern
+          (signed_number
+            (integer))
+          (integer))
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
-          (as_pattern
-            (case_pattern
-              (complex_pattern
-                (integer)
-                (integer)))
-            (identifier)))
-        (block
-          (pass_statement)))
-      (case_clause
-        (case_pattern
-          (as_pattern
-            (case_pattern
+      alternative: (case_clause
+        (aliased_pattern
+          (complex_literal_pattern
+            (signed_number
               (integer))
-            (identifier)))
-        (case_pattern
-          (as_pattern
-            (case_pattern
-              (complex_pattern
-                (integer)
-                (integer)))
-            (identifier)))
-        (block
+            (integer))
+          alias: (identifier))
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
-          (complex_pattern
-            (float)
-            (integer)))
-        (block
+      alternative: (case_clause
+        (aliased_pattern
+          (signed_number
+            (integer))
+          alias: (identifier))
+        (aliased_pattern
+          (complex_literal_pattern
+            (signed_number
+              (integer))
+            (integer))
+          alias: (identifier))
+        consequence: (block
           (pass_statement)))
-      (case_clause
-        (case_pattern
-          (complex_pattern
-            (integer)
-            (float)))
-        (block
+      alternative: (case_clause
+        (complex_literal_pattern
+          (signed_number
+            (float))
+          (integer))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (complex_literal_pattern
+          (signed_number
+            (integer))
+          (float))
+        consequence: (block
           (pass_statement))))))
 
 ================================================================================
@@ -1509,17 +1397,12 @@ match x:
 
 (module
   (match_statement
-    (identifier)
-    (block
-      (case_clause
-        (case_pattern
-          (dotted_identifier
-            (identifier)))
-        (case_pattern
-          (splat_pattern
-            (identifier)))
-        (case_pattern
-          (dotted_identifier
-            (identifier)))
-        (block
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (identifier)
+        (splat_pattern
+          (identifier))
+        (identifier)
+        consequence: (block
           (pass_statement))))))

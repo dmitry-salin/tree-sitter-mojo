@@ -396,9 +396,9 @@
 
 ; ---------------------------------------------------------------------------- 
 ; MLIR
-(mlir_op (mlir_dotted_identifier (identifier) @variable.member))
-(mlir_op (mlir_dotted_identifier (identifier) @function.call .))
-(mlir_parameter (mlir_dotted_identifier (identifier) @variable.member))
+(mlir_op (dotted_any_identifier (identifier) @variable.member))
+(mlir_op (dotted_any_identifier (identifier) @function.call .))
+(mlir_parameter (dotted_any_identifier (identifier) @variable.member))
 (mlir_type (identifier) @variable.member)
 (mlir_attr (identifier) @variable.member)
 
@@ -415,7 +415,7 @@
 ] @type.builtin)
 
 (
-  (mlir_dotted_identifier . (identifier) @type.builtin)
+  (dotted_any_identifier . (identifier) @type.builtin)
   (#any-of? @type.builtin
     "co"
     "hlcf"

@@ -116,12 +116,14 @@ export default grammar({
     [$.parameter, $._primary],
     [$._non_composite_parameter, $._primary],
     [$._standalone_parameter, $.primary_expression],
+    [$.initializer_list_pattern, $.dict_pattern],
     [$.parenthesized_expression, $.with_item],
     [$._dictionary_element, $.argument],
     [$.dictionary, $.initializer_list],
     [$.lambda_signature, $.lambda_typed_signature],
     [$._expression_within_for_in_clause, $.lambda],
     [$._expression_within_for_in_clause, $.ternary_conditional],
+    [$.ternary_conditional, $.value_pattern],
     [$.ternary_conditional, $.lambda],
     [$.boolean_operator, $.lambda],
     [$.binary_operator, $.expression],
@@ -145,6 +147,8 @@ export default grammar({
       $.ternary_conditional,
       $.walrus_operator,
     ],
+
+    ['any_identifier', 'identifier'],
   ],
 
   supertypes: $ => [
@@ -183,6 +187,7 @@ export default grammar({
     $._constraint,
     $._constraint_parameter,
     $._declaration_convention,
+    $._enumlike_case_identifier,
     $._collection_element,
     $._f_expression,
     $._expressions,
@@ -192,7 +197,7 @@ export default grammar({
 
   reserved: {
     global: _ => [...MOJO_GLOBAL_KEYWORDS, ...PYTHON_GLOBAL_KEYWORDS],
-    mlir: _ => [],
+    any_identifier: _ => [],
   },
 
   word: $ => $.identifier,
@@ -423,22 +428,20 @@ export default grammar({
 
     match_statement: $ =>
       seq(
+        optional('comptime'),
         'match',
-        trailingCommaSep(field('subject', $.expression)),
+        field('subject', $._expressions),
         ':',
         field('body', alias($._match_block, $.block)),
       ),
 
     _match_block: $ =>
-      choice(
-        $._newline,
-        seq($._indent, repeat(field('alternative', $.case_clause)), $._dedent),
-      ),
+      seq($._indent, repeat(field('alternative', $.case_clause)), $._dedent),
 
     case_clause: $ =>
       seq(
         'case',
-        trailingCommaSep($.case_pattern),
+        trailingCommaSep($._case_any_pattern),
         optional(field('guard', $.if_clause)),
         ':',
         field('consequence', $._suite),
@@ -780,7 +783,7 @@ export default grammar({
         $._mlir_whitespaces,
       ),
 
-    mlir_parameter: $ => choice($.mlir_dotted_identifier, $.integer),
+    mlir_parameter: $ => choice($.dotted_any_identifier, $.integer),
 
     // -----------------------------------------------------------------------
     // Parameters
@@ -949,79 +952,114 @@ export default grammar({
       ),
 
     // -----------------------------------------------------------------------
-    // Match cases
+    // Match case patterns
 
-    case_pattern: $ =>
+    _case_any_pattern: $ => choice($._case_pattern, $.value_pattern),
+    _case_pattern: $ => choice($.aliased_pattern, $._pattern),
+
+    value_pattern: $ => seq('==', $.expression),
+    aliased_pattern: $ => seq($._case_pattern, $._alias),
+
+    _pattern: $ =>
       choice(
-        alias($._case_as_pattern, $.as_pattern),
-        $.keyword_pattern,
-        $._simple_pattern,
-      ),
-
-    _case_as_pattern: $ => seq($.case_pattern, 'as', $.identifier),
-
-    keyword_pattern: $ => seq($.identifier, '=', $._simple_pattern),
-
-    _simple_pattern: $ =>
-      choice(
-        $.class_pattern,
-        $.splat_pattern,
-        $.union_pattern,
-        alias($._list_pattern, $.list_pattern),
+        $.or_pattern,
         alias($._tuple_pattern, $.tuple_pattern),
+        alias($._list_pattern, $.list_pattern),
         $.dict_pattern,
-        $.complex_pattern,
+        $.struct_pattern,
+        $.initializer_list_pattern,
+        $.enumlike_case_pattern,
+        $.member_access_pattern,
+        $._identifier_pattern,
+        $.splat_pattern,
+        $.complex_literal_pattern,
+        $.signed_number,
         $.concatenated_string,
         $.string,
-        seq(optional('-'), choice($.integer, $.float)),
-        $.dotted_identifier,
         $.true,
         $.false,
         $.none,
         $.underscore,
       ),
 
-    class_pattern: $ =>
+    or_pattern: $ =>
+      prec.right(seq($._pattern, repeat1(prec.left(seq('|', $._pattern))))),
+
+    _tuple_pattern: $ =>
       seq(
-        $.dotted_identifier,
         '(',
-        optional(trailingCommaSep($.case_pattern)),
+        optional(trailingCommaSep(choice($.value_pattern, $._case_pattern))),
         ')',
       ),
 
-    splat_pattern: $ =>
-      seq(choice('*', '**'), choice($.identifier, $.underscore)),
-
-    union_pattern: $ =>
-      prec.right(
-        seq($._simple_pattern, repeat1(prec.left(seq('|', $._simple_pattern)))),
-      ),
-
     _list_pattern: $ =>
-      seq('[', optional(trailingCommaSep($.case_pattern)), ']'),
-
-    _tuple_pattern: $ =>
-      seq('(', optional(trailingCommaSep($.case_pattern)), ')'),
+      seq('[', optional(trailingCommaSep($._case_pattern)), ']'),
 
     dict_pattern: $ =>
       seq(
         '{',
         optional(
-          seq(trailingCommaSep(choice($.splat_pattern, $._key_value_pattern))),
+          seq(
+            trailingCommaSep(choice($.splat_pattern, $.key_value_pair_pattern)),
+          ),
         ),
         '}',
       ),
 
-    _key_value_pattern: $ =>
-      seq(field('key', $._simple_pattern), ':', field('value', $.case_pattern)),
+    key_value_pair_pattern: $ =>
+      seq(field('key', $._pattern), ':', field('value', $._case_pattern)),
 
-    complex_pattern: $ =>
+    struct_pattern: $ =>
       seq(
-        optional('-'),
-        choice($.integer, $.float),
-        choice('+', '-'),
-        choice($.integer, $.float),
+        $.dotted_identifier,
+        '(',
+        optional(trailingCommaSep($._struct_pattern_argument)),
+        ')',
       ),
+    _struct_pattern_argument: $ => choice($._case_pattern, $.keyword_pattern),
+
+    initializer_list_pattern: $ =>
+      seq(
+        '{',
+        optional(trailingCommaSep($._initializer_list_pattern_argument)),
+        '}',
+      ),
+    _initializer_list_pattern_argument: $ =>
+      choice($.keyword_pattern, $.signed_number, $.identifier),
+
+    keyword_pattern: $ => seq($.identifier, '=', $._pattern),
+
+    enumlike_case_pattern: $ =>
+      seq('.', choice($._enumlike_case_identifier, $._union_case_pattern)),
+
+    _enumlike_case_identifier: $ =>
+      reserved('any_identifier', choice($.identifier, $.escaped_identifier)),
+
+    _union_case_pattern: $ =>
+      seq(
+        $._enumlike_case_identifier,
+        '(',
+        optional(field('payload', trailingCommaSep($._payload_pattern))),
+        ')',
+      ),
+    _payload_pattern: $ =>
+      choice($.struct_pattern, $._identifier_pattern, $.signed_number),
+
+    member_access_pattern: $ => seq($.identifier, '.', $.dotted_any_identifier),
+
+    _identifier_pattern: $ =>
+      seq(optional($._declaration_convention), $.identifier),
+
+    splat_pattern: $ =>
+      seq(
+        choice('*', '**'),
+        choice($.struct_pattern, $.identifier, $.underscore),
+      ),
+
+    complex_literal_pattern: $ =>
+      seq($.signed_number, choice('+', '-'), choice($.integer, $.float)),
+
+    signed_number: $ => seq(optional('-'), choice($.integer, $.float)),
 
     // -----------------------------------------------------------------------
     // Patterns
@@ -1111,8 +1149,8 @@ export default grammar({
     dictionary: $ => seq('{', optional($._dictionary_elements), '}'),
 
     _dictionary_elements: $ => trailingCommaSep($._dictionary_element),
-    _dictionary_element: $ => choice($.dictionary_splat, $.pair),
-    pair: $ =>
+    _dictionary_element: $ => choice($.dictionary_splat, $.key_value_pair),
+    key_value_pair: $ =>
       seq(field('key', $.expression), ':', field('value', $.expression)),
 
     // -----------------------------------------------------------------------
@@ -1345,7 +1383,7 @@ export default grammar({
     _mlir_op_parameters: $ =>
       seq(
         '.',
-        seq('`', $.mlir_dotted_identifier, '`'),
+        seq('`', $.dotted_any_identifier, '`'),
         field('parameters', optional($.mlir_op_parameters)),
       ),
 
@@ -1493,10 +1531,14 @@ export default grammar({
 
     identifier: _ => /[_\p{XID_Start}][_\p{XID_Continue}]*/,
     escaped_identifier: $ => seq('`', $.escaped_identifier_content, '`'),
-    dotted_identifier: $ => sep($.identifier, '.'),
+    dotted_identifier: $ => sep(prec.right('identifier', $.identifier), '.'),
     dotted_escaped_identifier: $ =>
       sep(choice($.identifier, $.escaped_identifier), '.'),
-    mlir_dotted_identifier: $ => sep(reserved('mlir', $.identifier), '.'),
+    dotted_any_identifier: $ =>
+      sep(
+        reserved('any_identifier', prec('any_identifier', $.identifier)),
+        '.',
+      ),
 
     _identifier: $ => choice($.identifier, alias('match', $.identifier)),
 
