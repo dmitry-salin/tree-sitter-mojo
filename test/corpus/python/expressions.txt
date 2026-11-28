@@ -118,6 +118,9 @@ async def region_exists(region: str) -> bool:
 
 assert await a(b) == c
 
+await f() ** 2
+await a.b(1) ** -c
+
 --------------------------------------------------------------------------------
 
 (module
@@ -159,7 +162,23 @@ assert await a(b) == c
           function: (identifier)
           arguments: (arguments
             (identifier))))
-      (identifier))))
+      (identifier)))
+  (binary_operator
+    left: (await
+      (call
+        function: (identifier)
+        arguments: (arguments)))
+    right: (integer))
+  (binary_operator
+    left: (await
+      (member_access
+        value: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments
+            (integer)))))
+    right: (unary_operator
+      argument: (identifier))))
 
 ================================================================================
 Call expressions

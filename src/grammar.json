@@ -6573,21 +6573,17 @@
       ]
     },
     "await": {
-      "type": "PREC",
-      "value": "unary",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "await"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "primary_expression"
-          }
-        ]
-      }
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "await"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "primary_expression"
+        }
+      ]
     },
     "unary_operator": {
       "type": "PREC",
@@ -8482,6 +8478,10 @@
       {
         "type": "STRING",
         "value": "call"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "await"
       },
       {
         "type": "STRING",

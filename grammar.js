@@ -129,6 +129,7 @@ export default grammar({
     // https://mojolang.org/nightly/docs/reference/operators/#from-highest-to-lowest-precedence
     [
       'call',
+      $.await,
       'exponentiation',
       'unary',
       'multiplicative',
@@ -1253,7 +1254,7 @@ export default grammar({
         $.concatenated_string,
       ),
 
-    await: $ => prec('unary', seq('await', $.primary_expression)),
+    await: $ => seq('await', $.primary_expression),
 
     unary_operator: $ =>
       prec(
