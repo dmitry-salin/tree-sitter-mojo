@@ -848,8 +848,21 @@
           "name": "condition",
           "content": {
             "type": "SYMBOL",
-            "name": "expression"
+            "name": "_condition"
           }
+        }
+      ]
+    },
+    "_condition": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "conditional_case_clause"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
         }
       ]
     },
@@ -865,7 +878,7 @@
           "name": "condition",
           "content": {
             "type": "SYMBOL",
-            "name": "expression"
+            "name": "_condition"
           }
         },
         {
@@ -1092,7 +1105,7 @@
           "name": "condition",
           "content": {
             "type": "SYMBOL",
-            "name": "expression"
+            "name": "_condition"
           }
         },
         {
@@ -5437,6 +5450,27 @@
         }
       ]
     },
+    "conditional_case_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "case"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_case_any_pattern"
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        }
+      ]
+    },
     "_pattern_list": {
       "type": "CHOICE",
       "members": [
@@ -8756,6 +8790,26 @@
       {
         "type": "SYMBOL",
         "name": "value_pattern"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "_condition"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "ternary_conditional"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "conditional_case_clause"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "ternary_conditional"
       }
     ],
     [

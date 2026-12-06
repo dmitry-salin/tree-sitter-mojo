@@ -1661,6 +1661,101 @@
     }
   },
   {
+    "type": "conditional_case_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "aliased_pattern",
+          "named": true
+        },
+        {
+          "type": "complex_literal_pattern",
+          "named": true
+        },
+        {
+          "type": "concatenated_string",
+          "named": true
+        },
+        {
+          "type": "dict_pattern",
+          "named": true
+        },
+        {
+          "type": "enumlike_case_pattern",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "false",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "initializer_list_pattern",
+          "named": true
+        },
+        {
+          "type": "list_pattern",
+          "named": true
+        },
+        {
+          "type": "member_access_pattern",
+          "named": true
+        },
+        {
+          "type": "none",
+          "named": true
+        },
+        {
+          "type": "or_pattern",
+          "named": true
+        },
+        {
+          "type": "signed_number",
+          "named": true
+        },
+        {
+          "type": "splat_pattern",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "struct_pattern",
+          "named": true
+        },
+        {
+          "type": "true",
+          "named": true
+        },
+        {
+          "type": "tuple_pattern",
+          "named": true
+        },
+        {
+          "type": "underscore",
+          "named": true
+        },
+        {
+          "type": "value_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "conformance",
     "named": true,
     "fields": {},
@@ -2373,6 +2468,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "conditional_case_clause",
+            "named": true
+          },
           {
             "type": "expression",
             "named": true
@@ -3217,6 +3316,10 @@
         "required": true,
         "types": [
           {
+            "type": "conditional_case_clause",
+            "named": true
+          },
+          {
             "type": "expression",
             "named": true
           }
@@ -3246,6 +3349,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "conditional_case_clause",
+            "named": true
+          },
           {
             "type": "expression",
             "named": true
@@ -6298,6 +6405,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "conditional_case_clause",
+            "named": true
+          },
           {
             "type": "expression",
             "named": true

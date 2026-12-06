@@ -1586,3 +1586,511 @@ comptime match T:
         (underscore)
         consequence: (block
           (pass_statement))))))
+
+================================================================================
+Conditional patterns
+================================================================================
+
+if case (0, value as same_value) = pair:
+    pass
+elif fallback:
+    pass
+elif case (value, 1) = pair:
+    pass
+else:
+    pass
+
+if case ((0, value) | (value, 1)) as matched = pair:
+    pass
+else:
+    pass
+
+if case .Some(Point(x=0, y=y)) = value:
+    pass
+elif case .Some(Point(x=x, y=0)) = value:
+    pass
+elif case .None = value:
+    pass
+else:
+    pass
+
+if case (var payload, _) = make_linear_payload_pair():
+    pass
+
+if case .Some(var payload) = make_optional_linear_payload():
+    pass
+else:
+    pass
+
+if case [[x, _], *_] = nested:
+    pass
+
+if case (0, x) = (a, b):
+    pass
+elif condition:
+    pass
+elif case (y, 1) = (a, b):
+    pass
+else:
+    pass
+
+if case (0, value) | (value, 1) = (a, b):
+    pass
+else:
+    pass
+
+if case .some(var value) = make_optional_reg(7):
+    pass
+
+if enabled:
+    if case var result = value:
+        pass
+
+if enabled:
+    if case .some(value) = opt:
+        if value > 0:
+            pass
+        pass
+
+while case [{f0 = 1, f1 = y}, *_] = values:
+    pass
+
+while case (0, value) | (value, 1) = (a, b):
+    pass
+else:
+    pass
+
+while case ((0, value) | (value, 1)) as matched = pair:
+    pass
+else:
+    pass
+
+while case (0, value) = pair:
+    pass
+else:
+    pass
+
+while case .some(var payload) = pop_optional_linear_payload(count):
+    pass
+
+while case ((0, value) | (value, 1)) as matched = pair:
+    pass
+else:
+    pass
+
+while case (0, value) = pair:
+    pass
+else:
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (if_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (aliased_pattern
+          (identifier)
+          alias: (identifier)))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (identifier)
+      consequence: (block
+        (pass_statement)))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer)))
+        (identifier))
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (aliased_pattern
+        (tuple_pattern
+          (or_pattern
+            (tuple_pattern
+              (signed_number
+                (integer))
+              (identifier))
+            (tuple_pattern
+              (identifier)
+              (signed_number
+                (integer)))))
+        alias: (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (struct_pattern
+          (dotted_identifier
+            (identifier))
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (identifier))))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (enumlike_case_pattern
+          (identifier)
+          payload: (struct_pattern
+            (dotted_identifier
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (identifier))
+            (keyword_pattern
+              (identifier)
+              (signed_number
+                (integer)))))
+        (identifier))
+      consequence: (block
+        (pass_statement)))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (enumlike_case_pattern
+          (identifier))
+        (identifier))
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (identifier)
+        (underscore))
+      (call
+        function: (identifier)
+        arguments: (arguments)))
+    consequence: (block
+      (pass_statement)))
+  (if_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (call
+        function: (identifier)
+        arguments: (arguments)))
+    consequence: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (list_pattern
+        (list_pattern
+          (identifier)
+          (underscore))
+        (splat_pattern
+          (underscore)))
+      (identifier))
+    consequence: (block
+      (pass_statement)))
+  (if_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (tuple
+        (identifier)
+        (identifier)))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (identifier)
+      consequence: (block
+        (pass_statement)))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer)))
+        (tuple
+          (identifier)
+          (identifier)))
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (or_pattern
+        (tuple_pattern
+          (signed_number
+            (integer))
+          (identifier))
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer))))
+      (tuple
+        (identifier)
+        (identifier)))
+    consequence: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (integer))))
+    consequence: (block
+      (pass_statement)))
+  (if_statement
+    condition: (identifier)
+    consequence: (block
+      (if_statement
+        condition: (conditional_case_clause
+          (identifier)
+          (identifier))
+        consequence: (block
+          (pass_statement)))))
+  (if_statement
+    condition: (identifier)
+    consequence: (block
+      (if_statement
+        condition: (conditional_case_clause
+          (enumlike_case_pattern
+            (identifier)
+            payload: (identifier))
+          (identifier))
+        consequence: (block
+          (if_statement
+            condition: (comparison_operator
+              (identifier)
+              (integer))
+            consequence: (block
+              (pass_statement)))
+          (pass_statement)))))
+  (while_statement
+    condition: (conditional_case_clause
+      (list_pattern
+        (initializer_list_pattern
+          (keyword_pattern
+            (identifier)
+            (signed_number
+              (integer)))
+          (keyword_pattern
+            (identifier)
+            (identifier)))
+        (splat_pattern
+          (underscore)))
+      (identifier))
+    body: (block
+      (pass_statement)))
+  (while_statement
+    condition: (conditional_case_clause
+      (or_pattern
+        (tuple_pattern
+          (signed_number
+            (integer))
+          (identifier))
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer))))
+      (tuple
+        (identifier)
+        (identifier)))
+    body: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (while_statement
+    condition: (conditional_case_clause
+      (aliased_pattern
+        (tuple_pattern
+          (or_pattern
+            (tuple_pattern
+              (signed_number
+                (integer))
+              (identifier))
+            (tuple_pattern
+              (identifier)
+              (signed_number
+                (integer)))))
+        alias: (identifier))
+      (identifier))
+    body: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (while_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (identifier))
+    body: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (while_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier))))
+    body: (block
+      (pass_statement)))
+  (while_statement
+    condition: (conditional_case_clause
+      (aliased_pattern
+        (tuple_pattern
+          (or_pattern
+            (tuple_pattern
+              (signed_number
+                (integer))
+              (identifier))
+            (tuple_pattern
+              (identifier)
+              (signed_number
+                (integer)))))
+        alias: (identifier))
+      (identifier))
+    body: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (while_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (identifier))
+    body: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement)))))
+
+================================================================================
+Comptime conditional patterns
+================================================================================
+
+comptime if case (0, value) = pair:
+    pass
+elif case (value, 1) = pair:
+    pass
+else:
+    pass
+
+comptime if case == Int = T:
+    pass
+elif case == String = T:
+    pass
+else:
+    pass
+
+comptime if case (0, value) = pair:
+    pass
+elif case (value, 1) = pair:
+    pass
+else:
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (if_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer)))
+        (identifier))
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (value_pattern
+        (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (value_pattern
+          (identifier))
+        (identifier))
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (conditional_case_clause
+        (tuple_pattern
+          (identifier)
+          (signed_number
+            (integer)))
+        (identifier))
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement)))))

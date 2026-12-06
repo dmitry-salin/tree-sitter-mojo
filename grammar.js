@@ -124,6 +124,8 @@ export default grammar({
     [$._expression_within_for_in_clause, $.lambda],
     [$._expression_within_for_in_clause, $.ternary_conditional],
     [$.ternary_conditional, $.value_pattern],
+    [$._condition, $.ternary_conditional],
+    [$.conditional_case_clause, $.ternary_conditional],
     [$.ternary_conditional, $.lambda],
     [$.boolean_operator, $.lambda],
     [$.binary_operator, $.expression],
@@ -327,12 +329,13 @@ export default grammar({
         optional(field('alternative', $.else_clause)),
       ),
     _if_statement_header: $ => seq(optional('comptime'), $._if_clause),
-    _if_clause: $ => seq('if', field('condition', $.expression)),
+    _if_clause: $ => seq('if', field('condition', $._condition)),
+    _condition: $ => choice($.conditional_case_clause, $.expression),
 
     elif_clause: $ =>
       seq(
         'elif',
-        field('condition', $.expression),
+        field('condition', $._condition),
         ':',
         field('consequence', $._suite),
       ),
@@ -371,7 +374,7 @@ export default grammar({
     while_statement: $ =>
       seq(
         'while',
-        field('condition', $.expression),
+        field('condition', $._condition),
         ':',
         field('body', $._suite),
         optional(field('alternative', $.else_clause)),
@@ -1060,6 +1063,12 @@ export default grammar({
       seq($.signed_number, choice('+', '-'), choice($.integer, $.float)),
 
     signed_number: $ => seq(optional('-'), choice($.integer, $.float)),
+
+    // -----------------------------------------------------------------------
+    // Conditional patterns
+
+    conditional_case_clause: $ =>
+      seq('case', $._case_any_pattern, '=', $.expression),
 
     // -----------------------------------------------------------------------
     // Patterns

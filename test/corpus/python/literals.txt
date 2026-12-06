@@ -776,6 +776,9 @@ List comprehensions
 [(x,y) for x in [1,2,3] for y in [1,2,3] if True]
 [a for a in lambda: True, lambda: False if a()]
 
+# Grammar allows multiple adjacent 'if's in listcomps and genexps.
+[x for x in range(10) if x % 2 if x % 3]
+
 --------------------------------------------------------------------------------
 
 (module
@@ -827,7 +830,24 @@ List comprehensions
     (if_clause
       condition: (call
         function: (identifier)
-        arguments: (arguments)))))
+        arguments: (arguments))))
+  (comment)
+  (list_comprehension
+    body: (identifier)
+    (for_in_clause
+      left: (identifier)
+      right: (call
+        function: (identifier)
+        arguments: (arguments
+          (integer))))
+    (if_clause
+      condition: (binary_operator
+        left: (identifier)
+        right: (integer)))
+    (if_clause
+      condition: (binary_operator
+        left: (identifier)
+        right: (integer)))))
 
 ================================================================================
 Dictionaries
@@ -1001,6 +1021,9 @@ dict((a, b) for a, b in d)
 (a for b in c for d in e,)
 (x for x in range(1, 10))
 
+# Grammar allows multiple adjacent 'if's in listcomps and genexps.
+list(x for x in range(10) if x % 2 if x % 3)
+
 --------------------------------------------------------------------------------
 
 (module
@@ -1047,4 +1070,23 @@ dict((a, b) for a, b in d)
         function: (identifier)
         arguments: (arguments
           (integer)
-          (integer))))))
+          (integer)))))
+  (comment)
+  (call
+    function: (identifier)
+    arguments: (generator_expression
+      body: (identifier)
+      (for_in_clause
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (integer))))
+      (if_clause
+        condition: (binary_operator
+          left: (identifier)
+          right: (integer)))
+      (if_clause
+        condition: (binary_operator
+          left: (identifier)
+          right: (integer))))))
