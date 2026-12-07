@@ -217,6 +217,7 @@
 (match_statement "match" @keyword.conditional)
 (case_clause "case" @keyword.conditional)
 (conditional_case_clause "case" @keyword.conditional)
+(guard_statement "guard" @keyword.conditional)
 
 [
   "break"

@@ -307,6 +307,7 @@ export default grammar({
     _compound_statement: $ =>
       choice(
         $.if_statement,
+        $.guard_statement,
         $.for_statement,
         $.while_statement,
         $.try_statement,
@@ -341,6 +342,15 @@ export default grammar({
       ),
 
     else_clause: $ => seq('else', ':', field('body', $._suite)),
+
+    guard_statement: $ =>
+      seq($._guard_statement_header, ':', field('consequence', $._suite)),
+
+    _guard_statement_header: $ =>
+      seq(
+        optional('comptime'),
+        seq('guard', field('condition', $._condition), 'else'),
+      ),
 
     for_statement: $ =>
       seq(

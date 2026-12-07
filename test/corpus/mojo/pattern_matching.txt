@@ -2094,3 +2094,151 @@ else:
     alternative: (else_clause
       body: (block
         (pass_statement)))))
+
+================================================================================
+Guard statement
+================================================================================
+
+guard case [_, [z]] = nested else:
+    return
+
+guard case .Some(var v) = x^ else:
+    return
+
+guard case .Some(value) = opt else:
+    return
+
+guard case .Some(ref value) = maybe else:
+    return
+
+guard enabled else:
+    return
+
+--------------------------------------------------------------------------------
+
+(module
+  (guard_statement
+    condition: (conditional_case_clause
+      (list_pattern
+        (underscore)
+        (list_pattern
+          (identifier)))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (transfer_operator
+        argument: (identifier)))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    consequence: (block
+      (return_statement))))
+
+================================================================================
+Comptime guard statement
+================================================================================
+
+comptime guard not cond else:
+    return
+
+comptime guard case (0, value) = pair else:
+    return
+
+comptime guard condition else:
+    return
+
+comptime guard enabled else:
+    return
+
+comptime guard case == Int = T else:
+    return
+
+comptime guard case (0, value) = pair else:
+    return
+
+comptime guard case True = condition else:
+    return
+
+comptime guard case True = condition else:
+    comptime assert False, "shouldn't happen"
+
+--------------------------------------------------------------------------------
+
+(module
+  (guard_statement
+    condition: (not_operator
+      argument: (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (value_pattern
+        (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (tuple_pattern
+        (signed_number
+          (integer))
+        (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (true)
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (true)
+      (identifier))
+    consequence: (block
+      (assert_statement
+        (false)
+        (string
+          (string_start)
+          (string_content)
+          (string_end))))))
