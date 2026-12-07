@@ -483,6 +483,251 @@ var [first, *middle, last] = values
     right: (identifier)))
 
 ================================================================================
+Multi-clause: if statement
+================================================================================
+
+if enabled; case var result = value:
+    return result + 1
+else:
+    return -1
+
+if enabled;
+  case .some(value) = opt;
+  value > 0:
+    pass
+else:
+    pass
+
+if enabled;
+  case .some(value) = value:
+    pass
+elif fallback;
+  also_fallback:
+    pass
+else:
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (if_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (identifier)
+      (identifier))
+    consequence: (block
+      (return_statement
+        (binary_operator
+          left: (identifier)
+          right: (integer))))
+    alternative: (else_clause
+      body: (block
+        (return_statement
+          (unary_operator
+            argument: (integer))))))
+  (if_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    condition: (comparison_operator
+      (identifier)
+      (integer))
+    consequence: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (elif_clause
+      condition: (identifier)
+      condition: (identifier)
+      consequence: (block
+        (pass_statement)))
+    alternative: (else_clause
+      body: (block
+        (pass_statement)))))
+
+================================================================================
+Multi-clause: comptime if statement
+================================================================================
+
+comptime if enabled; case == Int = T:
+    pass
+else:
+    pass
+
+comptime if enabled;
+  case == Int = T:
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (if_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (value_pattern
+        (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))
+    alternative: (else_clause
+      body: (block
+        (pass_statement))))
+  (if_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (value_pattern
+        (identifier))
+      (identifier))
+    consequence: (block
+      (pass_statement))))
+
+================================================================================
+Multi-clause: guard statement
+================================================================================
+
+guard enabled; case .Some(value) = opt; value > 0 else:
+    return
+
+guard enabled; case var result = value else:
+    return
+
+guard condition;
+  case .some(value) = x else:
+    return
+
+guard condition;
+  case TemporaryFieldInner(value=value) = TemporaryFieldOuter(
+      TemporaryFieldInner(42)
+  ).inner else:
+    return
+
+guard case .some(_) = optional;
+  case TemporaryFieldInner(value=value) = TemporaryFieldOuter(
+      TemporaryFieldInner(42)
+  ).inner else:
+    return
+
+--------------------------------------------------------------------------------
+
+(module
+  (guard_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    condition: (comparison_operator
+      (identifier)
+      (integer))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (identifier)
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (struct_pattern
+        (dotted_identifier
+          (identifier))
+        (keyword_pattern
+          (identifier)
+          (identifier)))
+      (member_access
+        value: (call
+          function: (identifier)
+          arguments: (arguments
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (integer)))))
+        member: (identifier)))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (conditional_case_clause
+      (enumlike_case_pattern
+        (identifier)
+        payload: (identifier))
+      (identifier))
+    condition: (conditional_case_clause
+      (struct_pattern
+        (dotted_identifier
+          (identifier))
+        (keyword_pattern
+          (identifier)
+          (identifier)))
+      (member_access
+        value: (call
+          function: (identifier)
+          arguments: (arguments
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (integer)))))
+        member: (identifier)))
+    consequence: (block
+      (return_statement))))
+
+================================================================================
+Multi-clause: comptime guard statement
+================================================================================
+
+comptime guard enabled; case == Int = T else:
+    return
+
+comptime guard enabled;
+  case == Int = T else:
+    return
+
+--------------------------------------------------------------------------------
+
+(module
+  (guard_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (value_pattern
+        (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement)))
+  (guard_statement
+    condition: (identifier)
+    condition: (conditional_case_clause
+      (value_pattern
+        (identifier))
+      (identifier))
+    consequence: (block
+      (return_statement))))
+
+================================================================================
 Scope: `with` statement with walrus operator
 ================================================================================
 

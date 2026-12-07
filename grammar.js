@@ -330,13 +330,14 @@ export default grammar({
         optional(field('alternative', $.else_clause)),
       ),
     _if_statement_header: $ => seq(optional('comptime'), $._if_clause),
-    _if_clause: $ => seq('if', field('condition', $._condition)),
+    _if_clause: $ => seq('if', field('condition', $._conditions)),
+    _conditions: $ => sep($._condition, ';'),
     _condition: $ => choice($.conditional_case_clause, $.expression),
 
     elif_clause: $ =>
       seq(
         'elif',
-        field('condition', $._condition),
+        field('condition', $._conditions),
         ':',
         field('consequence', $._suite),
       ),
@@ -349,7 +350,7 @@ export default grammar({
     _guard_statement_header: $ =>
       seq(
         optional('comptime'),
-        seq('guard', field('condition', $._condition), 'else'),
+        seq('guard', field('condition', $._conditions), 'else'),
       ),
 
     for_statement: $ =>
