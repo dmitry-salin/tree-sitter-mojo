@@ -917,14 +917,14 @@ export default grammar({
     argument: $ =>
       choice(
         $.mlir_attr,
-        $.list_splat,
-        $.dictionary_splat,
+        $.list_unpacking,
+        $.dictionary_unpacking,
         $.keyword_argument,
         $.expression,
       ),
 
-    list_splat: $ => seq('*', $.expression),
-    dictionary_splat: $ => seq('**', $.expression),
+    list_unpacking: $ => seq('*', $.expression),
+    dictionary_unpacking: $ => seq('**', $.expression),
 
     keyword_argument: $ =>
       seq(
@@ -1188,7 +1188,7 @@ export default grammar({
     dictionary: $ => seq('{', optional($._dictionary_elements), '}'),
 
     _dictionary_elements: $ => trailingCommaSep($._dictionary_element),
-    _dictionary_element: $ => choice($.dictionary_splat, $.key_value_pair),
+    _dictionary_element: $ => choice($.dictionary_unpacking, $.key_value_pair),
     key_value_pair: $ =>
       seq(field('key', $.expression), ':', field('value', $.expression)),
 
@@ -1215,7 +1215,7 @@ export default grammar({
     _expressions: $ => choice($.expression_list, $._flexible_expression),
 
     expression_list: $ => prec.right(sep1($._flexible_expression, ',')),
-    _flexible_expression: $ => choice($.list_splat, $.expression),
+    _flexible_expression: $ => choice($.list_unpacking, $.expression),
 
     expression: $ =>
       choice(

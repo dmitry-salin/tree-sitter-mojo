@@ -822,14 +822,14 @@ def foo():
         function: (identifier)
         arguments: (arguments
           (tuple
-            (list_splat
+            (list_unpacking
               (identifier)))))
       (call
         function: (identifier)
         arguments: (arguments
           (parenthesized_expression
             (tuple
-              (list_splat
+              (list_unpacking
                 (identifier))))))))
   (function_declaration
     (function_signature

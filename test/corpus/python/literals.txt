@@ -377,7 +377,7 @@ def test(self):
     (string_start)
     (interpolation
       expression: (expression_list
-        (list_splat
+        (list_unpacking
           (identifier))))
     (string_end))
   (function_declaration
@@ -739,21 +739,21 @@ Lists
       (identifier)
       (identifier)))
   (list
-    (list_splat
+    (list_unpacking
       (tuple)))
   (list
-    (list_splat
+    (list_unpacking
       (list)))
   (list
-    (list_splat
+    (list_unpacking
       (identifier)))
   (list
-    (list_splat
+    (list_unpacking
       (member_access
         value: (identifier)
         member: (identifier))))
   (list
-    (list_splat
+    (list_unpacking
       (member_access
         value: (subscript
           value: (identifier)
@@ -762,7 +762,7 @@ Lists
               (identifier))))
         member: (identifier))))
   (list
-    (list_splat
+    (list_unpacking
       (call
         function: (identifier)
         arguments: (arguments)))))
@@ -873,18 +873,18 @@ Dictionaries
       value: (integer)))
   (dictionary)
   (dictionary
-    (dictionary_splat
+    (dictionary_unpacking
       (dictionary)))
   (dictionary
-    (dictionary_splat
+    (dictionary_unpacking
       (identifier)))
   (dictionary
-    (dictionary_splat
+    (dictionary_unpacking
       (member_access
         value: (identifier)
         member: (identifier))))
   (dictionary
-    (dictionary_splat
+    (dictionary_unpacking
       (member_access
         value: (subscript
           value: (identifier)
@@ -893,7 +893,7 @@ Dictionaries
               (identifier))))
         member: (identifier))))
   (dictionary
-    (dictionary_splat
+    (dictionary_unpacking
       (call
         function: (identifier)
         arguments: (arguments)))))
@@ -929,7 +929,7 @@ Dictionary comprehensions
       left: (identifier)
       right: (identifier)))
   (dictionary_comprehension
-    body: (dictionary_splat
+    body: (dictionary_unpacking
       (identifier))
     (for_in_clause
       left: (identifier)
@@ -950,7 +950,7 @@ Sets
     (identifier)
     (identifier))
   (set
-    (list_splat
+    (list_unpacking
       (dictionary))))
 
 ================================================================================

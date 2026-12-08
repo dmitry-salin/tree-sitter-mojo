@@ -50,7 +50,7 @@ demo['a', 'b', *range(3), 'c']
         (string_start)
         (string_content)
         (string_end))
-      (list_splat
+      (list_unpacking
         (call
           function: (identifier)
           arguments: (arguments
@@ -250,14 +250,14 @@ a(print)
     function: (identifier)
     arguments: (arguments
       (identifier)
-      (list_splat
+      (list_unpacking
         (identifier))))
   (call
     function: (identifier)
     arguments: (arguments
-      (list_splat
+      (list_unpacking
         (identifier))
-      (dictionary_splat
+      (dictionary_unpacking
         (identifier))))
   (call
     function: (identifier)
@@ -371,27 +371,27 @@ c(d, *e, **g)
 
 (module
   (call
-    (identifier)
-    (arguments
-      (list_splat
+    function: (identifier)
+    arguments: (arguments
+      (list_unpacking
         (tuple))))
   (call
-    (identifier)
-    (arguments
-      (dictionary_splat
+    function: (identifier)
+    arguments: (arguments
+      (dictionary_unpacking
         (dictionary))))
   (call
-    (identifier)
-    (arguments
-      (list_splat
+    function: (identifier)
+    arguments: (arguments
+      (list_unpacking
         (identifier))))
   (call
-    (identifier)
-    (arguments
+    function: (identifier)
+    arguments: (arguments
       (identifier)
-      (list_splat
+      (list_unpacking
         (identifier))
-      (dictionary_splat
+      (dictionary_unpacking
         (identifier)))))
 
 ================================================================================
@@ -676,7 +676,7 @@ x = *(a), b
   (assignment
     left: (identifier)
     right: (expression_list
-      (list_splat
+      (list_unpacking
         (binary_operator
           left: (list
             (integer))
@@ -685,12 +685,12 @@ x = *(a), b
     left: (identifier)
     right: (expression_list
       (identifier)
-      (list_splat
+      (list_unpacking
         (list))))
   (assignment
     left: (identifier)
     right: (expression_list
-      (list_splat
+      (list_unpacking
         (parenthesized_expression
           (identifier)))
       (identifier)))
@@ -991,9 +991,9 @@ Tuples with splats
 (module
   (tuple
     (identifier)
-    (list_splat
+    (list_unpacking
       (identifier))
-    (list_splat
+    (list_unpacking
       (identifier))))
 
 ================================================================================
@@ -1106,7 +1106,7 @@ def a():
           (integer))))))
 
 ================================================================================
-Splat Inside of Expression List
+Unpacking inside of expression list
 ================================================================================
 
 a,c = [1,2],3
@@ -1116,23 +1116,23 @@ w, x, y, z = 0, *a, c
 
 (module
   (assignment
-    (pattern_list
+    left: (pattern_list
       (identifier)
       (identifier))
-    (expression_list
+    right: (expression_list
       (list
         (integer)
         (integer))
       (integer)))
   (assignment
-    (pattern_list
+    left: (pattern_list
       (identifier)
       (identifier)
       (identifier)
       (identifier))
-    (expression_list
+    right: (expression_list
       (integer)
-      (list_splat
+      (list_unpacking
         (identifier))
       (identifier))))
 

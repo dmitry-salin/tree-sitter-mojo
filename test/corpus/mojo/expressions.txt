@@ -294,7 +294,7 @@ var kwargs_ptr = Python.dict(**kwargs^).steal_data()
                   value: (self)
                   member: (identifier)))))
           arguments: (arguments
-            (list_splat
+            (list_unpacking
               (transfer_operator
                 argument: (identifier))))))))
   (function_declaration
@@ -332,7 +332,7 @@ var kwargs_ptr = Python.dict(**kwargs^).steal_data()
       member: (member_call
         function: (identifier)
         arguments: (arguments
-          (dictionary_splat
+          (dictionary_unpacking
             (transfer_operator
               argument: (identifier)))))
       member: (member_call

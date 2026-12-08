@@ -120,8 +120,8 @@
     ">>="
   ] @operator)
 
-(dictionary_splat "**" @operator)
-(list_splat "*" @operator)
+(dictionary_unpacking "**" @operator)
+(list_unpacking "*" @operator)
 
 ; ---------------------------------------------------------------------------- 
 ; Keywords

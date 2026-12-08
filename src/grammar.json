@@ -4577,11 +4577,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "list_splat"
+          "name": "list_unpacking"
         },
         {
           "type": "SYMBOL",
-          "name": "dictionary_splat"
+          "name": "dictionary_unpacking"
         },
         {
           "type": "SYMBOL",
@@ -4593,7 +4593,7 @@
         }
       ]
     },
-    "list_splat": {
+    "list_unpacking": {
       "type": "SEQ",
       "members": [
         {
@@ -4606,7 +4606,7 @@
         }
       ]
     },
-    "dictionary_splat": {
+    "dictionary_unpacking": {
       "type": "SEQ",
       "members": [
         {
@@ -6382,7 +6382,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "dictionary_splat"
+          "name": "dictionary_unpacking"
         },
         {
           "type": "SYMBOL",
@@ -6606,7 +6606,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "list_splat"
+          "name": "list_unpacking"
         },
         {
           "type": "SYMBOL",

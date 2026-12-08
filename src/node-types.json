@@ -4,7 +4,7 @@
     "named": true,
     "subtypes": [
       {
-        "type": "dictionary_splat",
+        "type": "dictionary_unpacking",
         "named": true
       },
       {
@@ -16,7 +16,7 @@
         "named": true
       },
       {
-        "type": "list_splat",
+        "type": "list_unpacking",
         "named": true
       },
       {
@@ -72,7 +72,7 @@
         "named": true
       },
       {
-        "type": "list_splat",
+        "type": "list_unpacking",
         "named": true
       },
       {
@@ -148,7 +148,7 @@
         "named": true
       },
       {
-        "type": "list_splat",
+        "type": "list_unpacking",
         "named": true
       },
       {
@@ -276,7 +276,7 @@
         "named": true
       },
       {
-        "type": "list_splat",
+        "type": "list_unpacking",
         "named": true
       },
       {
@@ -769,7 +769,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -885,7 +885,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -1622,7 +1622,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -1811,7 +1811,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -1905,7 +1905,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -2013,7 +2013,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -2087,7 +2087,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -2162,7 +2162,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -2266,7 +2266,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -2334,7 +2334,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         }
       ]
@@ -2368,7 +2368,7 @@
       "required": false,
       "types": [
         {
-          "type": "dictionary_splat",
+          "type": "dictionary_unpacking",
           "named": true
         },
         {
@@ -2387,7 +2387,7 @@
         "required": true,
         "types": [
           {
-            "type": "dictionary_splat",
+            "type": "dictionary_unpacking",
             "named": true
           },
           {
@@ -2413,7 +2413,7 @@
     }
   },
   {
-    "type": "dictionary_splat",
+    "type": "dictionary_unpacking",
     "named": true,
     "fields": {},
     "children": {
@@ -2547,7 +2547,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -2781,7 +2781,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         }
       ]
@@ -2929,7 +2929,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           }
         ]
@@ -2953,7 +2953,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -3123,7 +3123,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -3215,7 +3215,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -3307,7 +3307,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           }
         ]
@@ -3635,7 +3635,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -4149,7 +4149,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -4199,7 +4199,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -4222,7 +4222,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           }
         ]
@@ -4319,21 +4319,6 @@
     }
   },
   {
-    "type": "list_splat",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "list_splat_pattern",
     "named": true,
     "fields": {},
@@ -4343,6 +4328,21 @@
       "types": [
         {
           "type": "pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "list_unpacking",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
           "named": true
         }
       ]
@@ -4375,7 +4375,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           }
         ]
@@ -4671,7 +4671,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -4906,7 +4906,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -5119,7 +5119,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -5631,7 +5631,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           },
           {
@@ -5689,7 +5689,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -5750,7 +5750,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -5773,7 +5773,7 @@
             "named": true
           },
           {
-            "type": "list_splat",
+            "type": "list_unpacking",
             "named": true
           }
         ]
@@ -6318,7 +6318,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -6700,7 +6700,7 @@
           "named": true
         },
         {
-          "type": "list_splat",
+          "type": "list_unpacking",
           "named": true
         }
       ]
