@@ -127,6 +127,10 @@
         {
           "type": "SYMBOL",
           "name": "comptime_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enumlike_case"
         }
       ]
     },
@@ -760,6 +764,10 @@
         {
           "type": "SYMBOL",
           "name": "extension_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enumlike_declaration"
         },
         {
           "type": "SYMBOL",
@@ -2075,6 +2083,15 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_any_struct_header"
+        }
+      ]
+    },
+    "_any_struct_header": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "_comptime_parameter"
         },
         {
@@ -2142,6 +2159,145 @@
             "type": "SYMBOL",
             "name": "identifier"
           }
+        }
+      ]
+    },
+    "enumlike_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "enumlike_header"
+        },
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_suite"
+          }
+        }
+      ]
+    },
+    "enumlike_header": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "__enum"
+            },
+            {
+              "type": "STRING",
+              "value": "__union"
+            },
+            {
+              "type": "STRING",
+              "value": "enum"
+            },
+            {
+              "type": "STRING",
+              "value": "union"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_any_struct_header"
+        }
+      ]
+    },
+    "enumlike_case": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "case"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_enumlike_case_identifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_union_case"
+            }
+          ]
+        }
+      ]
+    },
+    "_union_case": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_enumlike_case_identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_standalone_parameter"
+                  },
+                  {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": ","
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "_standalone_parameter"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -2259,6 +2415,10 @@
         {
           "type": "SYMBOL",
           "name": "struct_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enumlike_declaration"
         },
         {
           "type": "SYMBOL",
@@ -9094,7 +9254,6 @@
     "_exception",
     "_with_item",
     "_function_effect",
-    "_suite",
     "_ref_capture",
     "_owned_capture",
     "_function_type",

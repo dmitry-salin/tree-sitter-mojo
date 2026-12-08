@@ -1043,6 +1043,14 @@
           "named": true
         },
         {
+          "type": "enumlike_case",
+          "named": true
+        },
+        {
+          "type": "enumlike_declaration",
+          "named": true
+        },
+        {
           "type": "expression_statement",
           "named": true
         },
@@ -2189,6 +2197,10 @@
             "named": true
           },
           {
+            "type": "enumlike_declaration",
+            "named": true
+          },
+          {
             "type": "function_declaration",
             "named": true
           },
@@ -2515,6 +2527,56 @@
     }
   },
   {
+    "type": "enumlike_case",
+    "named": true,
+    "fields": {
+      "payload": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "generic_parameter",
+            "named": true
+          },
+          {
+            "type": "list_splat",
+            "named": true
+          },
+          {
+            "type": "parameter",
+            "named": true
+          },
+          {
+            "type": "parameter_member",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "escaped_identifier",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "enumlike_case_pattern",
     "named": true,
     "fields": {
@@ -2559,6 +2621,82 @@
         },
         {
           "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "enumlike_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "enumlike_header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "enumlike_header",
+    "named": true,
+    "fields": {
+      "conformance": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "conformance",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "escaped_identifier",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parameters_declaration",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "where_clause",
           "named": true
         }
       ]
@@ -4832,6 +4970,14 @@
           "named": true
         },
         {
+          "type": "enumlike_case",
+          "named": true
+        },
+        {
+          "type": "enumlike_declaration",
+          "named": true
+        },
+        {
           "type": "expression_statement",
           "named": true
         },
@@ -6729,6 +6875,10 @@
     "named": false
   },
   {
+    "type": "__enum",
+    "named": false
+  },
+  {
     "type": "__extension",
     "named": false
   },
@@ -6758,6 +6908,10 @@
   },
   {
     "type": "__mlir_type",
+    "named": false
+  },
+  {
+    "type": "__union",
     "named": false
   },
   {
@@ -6835,6 +6989,10 @@
   },
   {
     "type": "else",
+    "named": false
+  },
+  {
+    "type": "enum",
     "named": false
   },
   {
@@ -7037,6 +7195,10 @@
   {
     "type": "underscore",
     "named": true
+  },
+  {
+    "type": "union",
+    "named": false
   },
   {
     "type": "var",

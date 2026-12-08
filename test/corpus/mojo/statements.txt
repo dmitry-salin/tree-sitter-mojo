@@ -2719,6 +2719,360 @@ __extension SIMD:
                     value: (identifier)))))))))))
 
 ================================================================================
+EnumLike: declarations
+================================================================================
+
+__enum Uninhabited:
+    pass
+
+__enum Caseless:
+    def method(self):
+        pass
+
+__enum OneLine: case only
+
+__enum AllDocumented:
+    case only
+    """Only."""
+
+__enum EnumValue(ImplicitlyCopyable):
+    case empty
+
+__enum Open:
+    case a
+    case b
+
+    comptime _enum_is_exhaustive = False
+
+__union Color:
+    case red()
+    case green()
+    case rgb(Int, Int, Int)
+
+    def is_red(self) -> Bool:
+        return True
+
+    @staticmethod
+    def make() -> Int:
+        return 1
+
+    comptime N = 3
+
+__union Result[T: Movable & Deinitable, E: Movable & Deinitable](Movable):
+    case success(Self.T)
+    case failure(Self.E)
+
+__union Maybe[T: Copyable & Deinitable](Copyable):
+    case nothing()
+    case just(Self.T)
+
+__union Forward:
+    case a(Self.Payload)
+
+    comptime Payload = Bool
+
+@deprecated("use Color")
+__union Bounded[n: Int](Movable) where n > 0:
+    case a(Int)
+    case b()
+
+__union Documented:
+    case red()
+    """Red."""
+    case plain()
+    case rgb(Int, Int, Int)
+    """
+    A color by its components.
+    """
+
+__union Spellings:
+    case a(); case b(Int)
+    case trailing_comma(Int, Bool,)
+    case multi_line(
+        Int,
+        Bool,
+    )
+    case tuple(Tuple[Int, Int])
+    case none(NoneType)
+    case `def`()
+
+__union Underscored:
+    case __first()
+    case __second(Int)
+
+--------------------------------------------------------------------------------
+
+(module
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (pass_statement)))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters
+            (parameter_decl
+              name: (identifier))))
+        body: (block
+          (pass_statement)))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (string
+        (string_start)
+        (string_content)
+        (string_end))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier)
+      conformance: (conformance
+        (parameter
+          (identifier))))
+    body: (block
+      (enumlike_case
+        (identifier))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier))
+      (comptime_statement
+        left: (comptime_parameter
+          name: (identifier))
+        right: (false))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier))
+        payload: (parameter
+          (identifier))
+        payload: (parameter
+          (identifier)))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters
+            (parameter_decl
+              name: (identifier)))
+          return_type: (parameter
+            (identifier)))
+        body: (block
+          (return_statement
+            (true))))
+      (decorated_declaration
+        (decorator
+          (identifier))
+        declaration: (function_declaration
+          (function_signature
+            name: (identifier)
+            arguments: (callable_parameters)
+            return_type: (parameter
+              (identifier)))
+          body: (block
+            (return_statement
+              (integer)))))
+      (comptime_statement
+        left: (comptime_parameter
+          name: (identifier))
+        right: (integer))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter_composition
+            (parameter
+              (identifier))
+            (parameter
+              (identifier))))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter_composition
+            (parameter
+              (identifier))
+            (parameter
+              (identifier)))))
+      conformance: (conformance
+        (parameter
+          (identifier))))
+    body: (block
+      (enumlike_case
+        (identifier)
+        payload: (parameter_member
+          value: (self)
+          member: (identifier)))
+      (enumlike_case
+        (identifier)
+        payload: (parameter_member
+          value: (self)
+          member: (identifier)))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter_composition
+            (parameter
+              (identifier))
+            (parameter
+              (identifier)))))
+      conformance: (conformance
+        (parameter
+          (identifier))))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier)
+        payload: (parameter_member
+          value: (self)
+          member: (identifier)))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier)
+        payload: (parameter_member
+          value: (self)
+          member: (identifier)))
+      (comptime_statement
+        left: (comptime_parameter
+          name: (identifier))
+        right: (parameter
+          (identifier)))))
+  (decorated_declaration
+    (decorator
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))))
+    declaration: (enumlike_declaration
+      (enumlike_header
+        name: (identifier)
+        parameters: (parameters_declaration
+          (constrained_parameter_decl
+            name: (identifier)
+            constraint: (parameter
+              (identifier))))
+        conformance: (conformance
+          (parameter
+            (identifier)))
+        (where_clause
+          (comparison_operator
+            (identifier)
+            (integer))))
+      body: (block
+        (enumlike_case
+          (identifier)
+          payload: (parameter
+            (identifier)))
+        (enumlike_case
+          (identifier)))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier))
+        payload: (parameter
+          (identifier))
+        payload: (parameter
+          (identifier)))
+      (string
+        (string_start)
+        (string_content)
+        (string_end))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier)))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier))
+        payload: (parameter
+          (identifier)))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier))
+        payload: (parameter
+          (identifier)))
+      (enumlike_case
+        (identifier)
+        payload: (generic_parameter
+          value: (identifier)
+          parameters: (parameters
+            (parameter
+              (identifier))
+            (parameter
+              (identifier)))))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier)))
+      (enumlike_case
+        (escaped_identifier
+          (escaped_identifier_content)))))
+  (enumlike_declaration
+    (enumlike_header
+      name: (identifier))
+    body: (block
+      (enumlike_case
+        (identifier))
+      (enumlike_case
+        (identifier)
+        payload: (parameter
+          (identifier))))))
+
+================================================================================
 Trait: declarations
 ================================================================================
 

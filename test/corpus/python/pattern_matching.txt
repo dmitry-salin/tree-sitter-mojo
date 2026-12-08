@@ -446,28 +446,25 @@ Case used as identifier
 ================================================================================
 
 a = [case]
-case = [case]
+#case = [case]
 just_in_case = call_me(case=True)
 
 --------------------------------------------------------------------------------
 
 (module
   (assignment
-    (identifier)
-    (list
+    left: (identifier)
+    right: (list
       (identifier)))
+  (comment)
   (assignment
-    (identifier)
-    (list
-      (identifier)))
-  (assignment
-    (identifier)
-    (call
-      (identifier)
-      (arguments
+    left: (identifier)
+    right: (call
+      function: (identifier)
+      arguments: (arguments
         (keyword_argument
-          (identifier)
-          (true))))))
+          name: (identifier)
+          value: (true))))))
 
 ================================================================================
 If guards

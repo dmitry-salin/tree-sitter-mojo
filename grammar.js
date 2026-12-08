@@ -176,7 +176,6 @@ export default grammar({
     $._exception,
     $._with_item,
     $._function_effect,
-    $._suite,
     $._ref_capture,
     $._owned_capture,
     $._function_type,
@@ -231,6 +230,7 @@ export default grammar({
         $.nonlocal_statement,
         $.expression_statement,
         $.comptime_statement,
+        $.enumlike_case,
       ),
 
     module_import_statement: $ =>
@@ -317,6 +317,7 @@ export default grammar({
         $.mlir_region_declaration,
         $.struct_declaration,
         $.extension_declaration,
+        $.enumlike_declaration,
         $.trait_declaration,
         $.decorated_declaration,
       ),
@@ -506,9 +507,9 @@ export default grammar({
       ),
 
     struct_declaration: $ => seq($.struct_header, ':', field('body', $._suite)),
-    struct_header: $ =>
+    struct_header: $ => seq(choice('class', 'struct'), $._any_struct_header),
+    _any_struct_header: $ =>
       seq(
-        choice('class', 'struct'),
         $._comptime_parameter,
         field('conformance', optional($.conformance)),
         optional($._where_clauses),
@@ -518,6 +519,23 @@ export default grammar({
       seq($.extension_header, ':', field('body', $._suite)),
 
     extension_header: $ => seq('__extension', field('name', $.identifier)),
+
+    enumlike_declaration: $ =>
+      seq($.enumlike_header, ':', field('body', $._suite)),
+
+    enumlike_header: $ =>
+      seq(choice('__enum', '__union', 'enum', 'union'), $._any_struct_header),
+
+    enumlike_case: $ =>
+      seq('case', choice($._enumlike_case_identifier, $._union_case)),
+
+    _union_case: $ =>
+      seq(
+        $._enumlike_case_identifier,
+        '(',
+        optional(field('payload', trailingCommaSep($._standalone_parameter))),
+        ')',
+      ),
 
     trait_declaration: $ => seq($.trait_header, ':', field('body', $._suite)),
     trait_header: $ =>
@@ -543,6 +561,7 @@ export default grammar({
         ),
         $.function_declaration,
         $.struct_declaration,
+        $.enumlike_declaration,
         $.trait_declaration,
       ),
 

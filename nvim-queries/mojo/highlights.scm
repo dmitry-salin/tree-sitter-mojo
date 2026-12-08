@@ -146,14 +146,15 @@
 [
   "as"
   "assert"
+  "case"
+  "comptime"
   "from"
   "global"
   "nonlocal"
   "pass"
-  "with"
-  "comptime"
   "ref"
   "var"
+  "with"
   (thin)
 ] @keyword
 
@@ -189,9 +190,13 @@
   ] @keyword.modifier)
 
 [
+  "__enum"
+  "__union"
   "class"
+  "enum"
   "struct"
   "trait"
+  "union"
 ] @keyword.type
 
 (extension_header "__extension" @keyword.type)
@@ -549,6 +554,33 @@
         (function_signature
           name: (identifier) @function.method)))
   ]))
+
+; ---------------------------------------------------------------------------- 
+; EnumLike declarations
+(enumlike_header name: (identifier) @type.definition)
+
+(enumlike_declaration
+  body: (block[
+    (function_declaration (function_signature
+      name: (identifier) @function.method))
+    (decorated_declaration
+      declaration: (function_declaration
+        (function_signature
+          name: (identifier) @function.method)))
+  ]))
+
+(
+  (enumlike_declaration
+    body: (block[
+      (function_declaration (function_signature
+        name: (identifier) @constructor))
+      (decorated_declaration
+        declaration: (function_declaration
+          (function_signature
+            name: (identifier) @constructor)))
+    ]))
+  (#eq? @constructor "__init__")
+)
 
 ; ---------------------------------------------------------------------------- 
 ; Extension declarations
