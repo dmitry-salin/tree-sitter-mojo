@@ -137,13 +137,13 @@
 ] @keyword.operator
 
 [
+  "__mlir_region"
   "def"
   "lambda"
 ] @keyword.function
 
-(mlir_region_signature "__mlir_region" @keyword.function)
-
 [
+  "abi"
   "as"
   "assert"
   "case"
@@ -155,11 +155,9 @@
   "ref"
   "var"
   "with"
+  "where"
   (thin)
 ] @keyword
-
-(abi "abi" @keyword)
-(where_clause "where" @keyword)
 
 (callable_parameters
   [
@@ -191,6 +189,7 @@
 
 [
   "__enum"
+  "__extension"
   "__union"
   "class"
   "enum"
@@ -198,8 +197,6 @@
   "trait"
   "union"
 ] @keyword.type
-
-(extension_header "__extension" @keyword.type)
 
 [
   "async"
@@ -216,13 +213,13 @@
 [
   "elif"
   "else"
+  "guard"
   "if"
+  "match"
 ] @keyword.conditional
 
-(match_statement "match" @keyword.conditional)
 (case_clause "case" @keyword.conditional)
 (conditional_case_clause "case" @keyword.conditional)
-(guard_statement "guard" @keyword.conditional)
 
 [
   "break"
@@ -235,12 +232,11 @@
   "except"
   "finally"
   "raise"
+  "raises"
   "try"
 ] @keyword.exception
 
-(raises "raises" @keyword.exception)
 (raise_statement "from" @keyword.exception)
-
 (try_statement (else_clause "else" @keyword.exception))
 
 "import" @keyword.import
