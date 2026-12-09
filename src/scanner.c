@@ -512,7 +512,7 @@ unsigned tree_sitter_mojo_external_scanner_serialize(void *payload,
 
     uint32_t iter = 1;
     for (; iter < scanner->indents.size &&
-           size < TREE_SITTER_SERIALIZATION_BUFFER_SIZE;
+           size + 2 <= TREE_SITTER_SERIALIZATION_BUFFER_SIZE;
          ++iter) {
         uint16_t indent_value = *array_get(&scanner->indents, iter);
         buffer[size++] = (char)(indent_value & 0xFF);
