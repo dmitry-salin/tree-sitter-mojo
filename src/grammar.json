@@ -3709,6 +3709,48 @@
         }
       ]
     },
+    "_mlir_op_parameters": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "."
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "`"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_dotted_mlir_identifier"
+            },
+            {
+              "type": "STRING",
+              "value": "`"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "parameters",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "mlir_op_parameters"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "mlir_op_parameters": {
       "type": "SEQ",
       "members": [
@@ -3756,6 +3798,114 @@
         {
           "type": "STRING",
           "value": "]"
+        }
+      ]
+    },
+    "mlir_op_template_parameters": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_mlir_op_template_escaped_parameters"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_mlir_op_template_escaped_parameters"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ","
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "named_parameter"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
+    },
+    "_mlir_op_template_escaped_parameters": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "`"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mlir_op_template_escaped_part"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "`"
+        }
+      ]
+    },
+    "_mlir_op_template_escaped_part": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "mlir_op_punctuation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_mlir_parameter"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_mlir_whitespaces"
         }
       ]
     },
@@ -4049,7 +4199,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_parameter"
+          "name": "_mlir_parameter"
         },
         {
           "type": "SYMBOL",
@@ -4061,16 +4211,24 @@
         }
       ]
     },
-    "mlir_parameter": {
+    "_mlir_parameter": {
       "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
-          "name": "dotted_any_identifier"
+          "name": "integer"
+        },
+        {
+          "type": "RESERVED",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          "context_name": "any_identifier"
         },
         {
           "type": "SYMBOL",
-          "name": "integer"
+          "name": "_dotted_mlir_identifier"
         }
       ]
     },
@@ -7789,58 +7947,34 @@
           "value": "__mlir_op"
         },
         {
-          "type": "SYMBOL",
-          "name": "_mlir_op_parameters"
-        },
-        {
-          "type": "FIELD",
-          "name": "arguments",
-          "content": {
-            "type": "SYMBOL",
-            "name": "arguments"
-          }
-        }
-      ]
-    },
-    "_mlir_op_parameters": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "."
-        },
-        {
-          "type": "SEQ",
+          "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "`"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_mlir_op_parameters"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "arguments",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "arguments"
+                  }
+                }
+              ]
             },
             {
-              "type": "SYMBOL",
-              "name": "dotted_any_identifier"
-            },
-            {
-              "type": "STRING",
-              "value": "`"
+              "type": "FIELD",
+              "name": "parameters",
+              "content": {
+                "type": "SYMBOL",
+                "name": "mlir_op_template_parameters"
+              }
             }
           ]
-        },
-        {
-          "type": "FIELD",
-          "name": "parameters",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "mlir_op_parameters"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
         }
       ]
     },
@@ -8712,6 +8846,15 @@
         }
       ]
     },
+    "_dotted_mlir_identifier": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "dotted_any_identifier"
+      },
+      "named": true,
+      "value": "dotted_mlir_identifier"
+    },
     "_identifier": {
       "type": "CHOICE",
       "members": [
@@ -8918,6 +9061,16 @@
       {
         "type": "SYMBOL",
         "name": "_ref_conv"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "_mlir_parameter"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "dotted_any_identifier"
       }
     ],
     [
@@ -9182,6 +9335,10 @@
     },
     {
       "type": "SYMBOL",
+      "name": "mlir_op_punctuation"
+    },
+    {
+      "type": "SYMBOL",
       "name": "mlir_attr_prefix"
     },
     {
@@ -9271,6 +9428,7 @@
     "_f_expression",
     "_expressions",
     "_atom",
+    "_dotted_mlir_identifier",
     "_identifier"
   ],
   "supertypes": [

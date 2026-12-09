@@ -124,43 +124,35 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
       (identifier)
       constraint: (mlir_type
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier))))))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)))))
   (assignment
     left: (constrained_lhs
       (identifier)
       constraint: (mlir_type
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation))))
   (assignment
     left: (constrained_lhs
       (identifier)
       constraint: (mlir_type
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation)
         (mlir_type_punctuation))))
   (assignment
@@ -169,24 +161,18 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
       constraint: (mlir_type
         (mlir_type_parameter
           (mlir_type_prefix)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)
-              (identifier)))
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier))
           (mlir_type_punctuation)
           (mlir_type_prefix)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)
-              (identifier)))
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier))
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
           (mlir_type_punctuation)
           (mlir_type_punctuation)))))
@@ -196,10 +182,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
       constraint: (mlir_type
         (mlir_type_parameter
           (mlir_type_prefix)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)
-              (identifier)))
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier))
           (mlir_type_punctuation)
           (mlir_type_punctuation))
         (mlir_type_parameter
@@ -216,20 +201,17 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
             member: (identifier)
             member: (identifier)))
         (mlir_type_parameter
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)))))
   (comptime_statement
     left: (comptime_parameter
       name: (identifier))
     right: (mlir_type
       (mlir_type_prefix)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)
-          (identifier)
-          (identifier)))))
+      (dotted_mlir_identifier
+        (identifier)
+        (identifier)
+        (identifier))))
   (comptime_statement
     left: (comptime_parameter
       name: (identifier))
@@ -240,10 +222,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
         parameters: (parameters
           (mlir_type
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier))))))))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)))))))
   (comptime_statement
     left: (comptime_parameter
       name: (identifier)
@@ -256,10 +237,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation)
         (mlir_string)
@@ -280,10 +260,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation))
       (mlir_type_parameter
         (parameter_member
@@ -315,10 +294,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation))
       (mlir_type_parameter
         (unary_operator
@@ -346,9 +324,7 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
               arguments: (arguments))
             member: (identifier))))
       (mlir_type_parameter
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation))))
   (comptime_statement
     left: (comptime_parameter
@@ -356,10 +332,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation))
       (mlir_type_parameter
@@ -376,9 +351,7 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
           member: (identifier)
           member: (identifier)))
       (mlir_type_parameter
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation))))
   (comptime_statement
     left: (comptime_parameter
@@ -386,15 +359,12 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation)
         (mlir_type_punctuation))
       (mlir_type_parameter
@@ -421,28 +391,21 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation))
       (mlir_type_parameter
         (parameter_member
           value: (self)
           member: (identifier)))
       (mlir_type_parameter
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation))))
   (comptime_statement
     left: (comptime_parameter
@@ -450,16 +413,13 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation))
       (mlir_type_parameter
         (parameter_member
@@ -492,10 +452,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation)
         (mlir_string)
@@ -530,10 +489,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     right: (mlir_type
       (mlir_type_parameter
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation)
         (mlir_string)
@@ -576,10 +534,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
           name: (identifier)
           constraint: (mlir_type
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier))))))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)))))
       conformance: (conformance
         (parameter
           (identifier))
@@ -612,10 +569,9 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
       arguments: (callable_parameters)
       return_type: (mlir_type
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))))
     body: (block
       (pass_statement))))
 
@@ -783,9 +739,7 @@ def _get_860m_target() -> _TargetType:
     consequence: (block
       (return_statement
         (mlir_attr
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))))))
+          (identifier)))))
   (if_statement
     condition: (comparison_operator
       (identifier)
@@ -796,40 +750,29 @@ def _get_860m_target() -> _TargetType:
       (return_statement
         (mlir_attr
           (mlir_attr_prefix)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
+          (identifier)
           (mlir_type_punctuation)))))
   (comptime_statement
     left: (comptime_parameter
       name: (identifier))
     right: (mlir_attr
       (mlir_attr_prefix)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)
-          (identifier)))
+      (dotted_mlir_identifier
+        (identifier)
+        (identifier))
       (mlir_type_punctuation)
-      (mlir_parameter
-        (integer))
+      (integer)
       (mlir_type_punctuation)
       (mlir_type_punctuation)
       (mlir_type_prefix)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)
-          (identifier)))
+      (dotted_mlir_identifier
+        (identifier)
+        (identifier))
       (mlir_type_punctuation)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)))
+      (identifier)
       (mlir_type_punctuation)))
   (comptime_statement
     left: (comptime_parameter
@@ -840,14 +783,11 @@ def _get_860m_target() -> _TargetType:
         parameters: (parameters
           (mlir_attr
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_type_punctuation))))
       arguments: (arguments)))
   (comptime_statement
@@ -856,30 +796,22 @@ def _get_860m_target() -> _TargetType:
     right: (mlir_attr
       (mlir_type_punctuation)
       (mlir_attr_prefix)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)
-          (identifier)))
+      (dotted_mlir_identifier
+        (identifier)
+        (identifier))
       (mlir_type_punctuation)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)))
+      (identifier)
       (mlir_operator)
       (mlir_string)
       (mlir_type_punctuation)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)))
+      (identifier)
       (mlir_operator)
       (mlir_attr_prefix)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)
-          (identifier)))
+      (dotted_mlir_identifier
+        (identifier)
+        (identifier))
       (mlir_type_punctuation)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)))
+      (identifier)
       (mlir_operator)
       (mlir_string)
       (mlir_type_punctuation)
@@ -890,40 +822,32 @@ def _get_860m_target() -> _TargetType:
       name: (identifier))
     right: (mlir_attr
       (mlir_attr_prefix)
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)
-          (identifier)))
-      (mlir_parameter
-        (dotted_any_identifier
-          (identifier)))))
+      (dotted_mlir_identifier
+        (identifier)
+        (identifier))
+      (identifier)))
   (comptime_statement
     left: (comptime_parameter
       name: (identifier))
     right: (mlir_attr
       (mlir_attr_parameter
         (mlir_attr_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)))
+        (identifier)
         (mlir_type_punctuation)
         (mlir_attr_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
         (mlir_type_punctuation))
       (mlir_attr_parameter
         (parameter
@@ -939,10 +863,9 @@ def _get_860m_target() -> _TargetType:
         (mlir_type_punctuation)
         (mlir_type_punctuation)
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier))))))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)))))
   (if_statement
     condition: (comparison_operator
       (identifier)
@@ -963,23 +886,19 @@ def _get_860m_target() -> _TargetType:
           arguments: (arguments
             (mlir_attr
               (mlir_attr_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
               (mlir_string)
               (mlir_type_punctuation)
               (mlir_type_punctuation)
               (mlir_type_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)))
+              (identifier)
               (mlir_type_punctuation)))))))
   (comptime_statement
     left: (comptime_parameter
@@ -990,18 +909,14 @@ def _get_860m_target() -> _TargetType:
         (mlir_attr
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
             (mlir_attr_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
-            (mlir_parameter
-              (integer))
+            (integer)
             (mlir_attr_punctuation)
             (mlir_type_punctuation)
             (mlir_type_punctuation))
@@ -1022,10 +937,9 @@ def _get_860m_target() -> _TargetType:
         (mlir_attr
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation))
           (mlir_attr_parameter
             (parameter_member
@@ -1054,11 +968,10 @@ def _get_860m_target() -> _TargetType:
     right: (mlir_attr
       (mlir_attr_parameter
         (mlir_attr_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)
+          (identifier))
         (mlir_type_punctuation)
         (mlir_type_punctuation))
       (mlir_attr_parameter
@@ -1097,29 +1010,24 @@ def _get_860m_target() -> _TargetType:
             value: (mlir_attr
               (mlir_attr_parameter
                 (mlir_attr_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier)
-                    (identifier)))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier)
+                  (identifier))
                 (mlir_type_punctuation))
               (mlir_attr_parameter
                 (mlir_attr_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier)
-                    (identifier)))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier)
+                  (identifier))
                 (mlir_type_punctuation)
                 (mlir_type_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier)))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier))
                 (mlir_type_punctuation)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)))
+                (identifier)
                 (mlir_type_punctuation))
               (mlir_attr_parameter
                 (mlir_type_punctuation)
@@ -1127,14 +1035,11 @@ def _get_860m_target() -> _TargetType:
                 (mlir_type_punctuation)
                 (mlir_type_punctuation)
                 (mlir_type_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier)))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier))
                 (mlir_type_punctuation)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)))
+                (identifier)
                 (mlir_type_punctuation))))))
       arguments: (arguments)))
   (comptime_statement
@@ -1153,11 +1058,10 @@ def _get_860m_target() -> _TargetType:
     right: (mlir_attr
       (mlir_attr_parameter
         (mlir_attr_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)
-            (identifier)))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)
+          (identifier))
         (mlir_type_punctuation))
       (mlir_attr_parameter
         (parameter
@@ -1203,20 +1107,15 @@ def _get_860m_target() -> _TargetType:
       (return_statement
         (mlir_attr
           (mlir_attr_prefix)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)
-              (identifier)
-              (identifier)))
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier)
+            (identifier))
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))))))
+          (identifier)))))
   (function_declaration
     (function_signature
       name: (identifier)
@@ -1236,23 +1135,19 @@ def _get_860m_target() -> _TargetType:
       arguments: (callable_parameters)
       return_type: (mlir_type
         (mlir_type_prefix)
-        (mlir_parameter
-          (dotted_any_identifier
-            (identifier)
-            (identifier)))))
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))))
     body: (block
       (return_statement
         (mlir_attr
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator))
           (mlir_attr_parameter
             (unary_operator
@@ -1263,9 +1158,7 @@ def _get_860m_target() -> _TargetType:
                   arguments: (arguments)))))
           (mlir_attr_parameter
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator))
           (mlir_attr_parameter
             (unary_operator
@@ -1276,9 +1169,7 @@ def _get_860m_target() -> _TargetType:
                   arguments: (arguments)))))
           (mlir_attr_parameter
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator))
           (mlir_attr_parameter
             (unary_operator
@@ -1312,10 +1203,9 @@ def _get_860m_target() -> _TargetType:
               (mlir_attr
                 (mlir_attr_parameter
                   (mlir_attr_prefix)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)
-                      (identifier)))
+                  (dotted_mlir_identifier
+                    (identifier)
+                    (identifier))
                   (mlir_type_punctuation))
                 (mlir_attr_parameter
                   (parameter_member
@@ -1337,10 +1227,9 @@ def _get_860m_target() -> _TargetType:
         (mlir_attr
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation))
           (mlir_attr_parameter
             (parameter_member
@@ -1376,22 +1265,18 @@ def _get_860m_target() -> _TargetType:
         (mlir_attr
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_type_punctuation))
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation))
           (mlir_attr_parameter
             (unary_operator
@@ -1400,18 +1285,16 @@ def _get_860m_target() -> _TargetType:
             (mlir_type_punctuation)
             (mlir_type_punctuation)
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier))))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)))
           (mlir_attr_parameter
             (mlir_type_punctuation))
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation))
           (mlir_attr_parameter
             (unary_operator
@@ -1420,22 +1303,18 @@ def _get_860m_target() -> _TargetType:
             (mlir_type_punctuation)
             (mlir_type_punctuation)
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier))))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)))
           (mlir_attr_parameter
             (mlir_type_punctuation)
             (mlir_type_punctuation)
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_type_punctuation))))))
   (function_declaration
     (function_signature
@@ -1448,61 +1327,45 @@ def _get_860m_target() -> _TargetType:
         (mlir_attr
           (mlir_attr_parameter
             (mlir_attr_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
             (mlir_string)
             (mlir_type_punctuation))
           (mlir_attr_parameter
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
             (mlir_string)
             (mlir_type_punctuation))
           (mlir_attr_parameter
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
             (mlir_string)
             (mlir_type_punctuation))
           (mlir_attr_parameter
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
             (mlir_string)
             (mlir_type_punctuation))
           (mlir_attr_parameter
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
-            (mlir_parameter
-              (integer))
+            (integer)
             (mlir_type_punctuation))
           (mlir_attr_parameter
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_operator)
-            (mlir_parameter
-              (integer)))
+            (integer))
           (mlir_attr_parameter
             (mlir_type_punctuation)
             (mlir_type_punctuation)
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))))))))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))))))))
 
 ================================================================================
 MLIR: op
@@ -1659,7 +1522,7 @@ def _snprintf[
 
 (module
   (mlir_op
-    (dotted_any_identifier
+    (dotted_mlir_identifier
       (identifier)
       (identifier)
       (identifier)
@@ -1670,7 +1533,7 @@ def _snprintf[
         value: (none)))
     arguments: (arguments))
   (mlir_op
-    (dotted_any_identifier
+    (dotted_mlir_identifier
       (identifier)
       (identifier))
     parameters: (mlir_op_parameters
@@ -1682,26 +1545,21 @@ def _snprintf[
         name: (identifier)
         value: (mlir_attr
           (mlir_attr_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_operator)
           (mlir_attr_prefix)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)
-              (identifier)))
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier))
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
           (mlir_attr_punctuation))))
     arguments: (arguments
       (identifier)
       (identifier)))
   (mlir_op
-    (dotted_any_identifier
+    (dotted_mlir_identifier
       (identifier)
       (identifier)
       (identifier)
@@ -1714,35 +1572,23 @@ def _snprintf[
         name: (identifier)
         value: (mlir_attr
           (mlir_attr_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_operator)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
           (mlir_attr_punctuation)))
       (named_parameter
@@ -1755,7 +1601,7 @@ def _snprintf[
       (identifier)
       (identifier)))
   (mlir_op
-    (dotted_any_identifier
+    (dotted_mlir_identifier
       (identifier)
       (identifier)
       (identifier)
@@ -1768,35 +1614,23 @@ def _snprintf[
         name: (identifier)
         value: (mlir_attr
           (mlir_attr_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_operator)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (dotted_any_identifier
-              (identifier)))
+          (identifier)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
-          (mlir_parameter
-            (integer))
+          (integer)
           (mlir_type_punctuation)
           (mlir_attr_punctuation))))
     arguments: (arguments
@@ -1809,7 +1643,7 @@ def _snprintf[
       value: (identifier)
       member: (identifier))
     right: (mlir_op
-      (dotted_any_identifier
+      (dotted_mlir_identifier
         (identifier)
         (identifier)
         (identifier))
@@ -1821,7 +1655,7 @@ def _snprintf[
             member: (identifier))))
       arguments: (arguments
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier))
           parameters: (mlir_op_parameters
@@ -1837,7 +1671,7 @@ def _snprintf[
                 member: (identifier))))
           arguments: (arguments
             (mlir_op
-              (dotted_any_identifier
+              (dotted_mlir_identifier
                 (identifier)
                 (identifier))
               parameters: (mlir_op_parameters
@@ -1845,14 +1679,11 @@ def _snprintf[
                   name: (identifier)
                   value: (mlir_type
                     (mlir_type_prefix)
-                    (mlir_parameter
-                      (dotted_any_identifier
-                        (identifier)
-                        (identifier)))
+                    (dotted_mlir_identifier
+                      (identifier)
+                      (identifier))
                     (mlir_type_punctuation)
-                    (mlir_parameter
-                      (dotted_any_identifier
-                        (identifier)))
+                    (identifier)
                     (mlir_type_punctuation))))
               arguments: (arguments
                 (member_access
@@ -1863,7 +1694,7 @@ def _snprintf[
       value: (identifier)
       member: (identifier))
     right: (mlir_op
-      (dotted_any_identifier
+      (dotted_mlir_identifier
         (identifier)
         (identifier)
         (identifier))
@@ -1873,10 +1704,9 @@ def _snprintf[
           value: (mlir_type
             (mlir_type_parameter
               (mlir_type_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation))
             (mlir_type_parameter
               (parameter_member
@@ -1898,7 +1728,7 @@ def _snprintf[
   (assignment
     left: (identifier)
     right: (mlir_op
-      (dotted_any_identifier
+      (dotted_mlir_identifier
         (identifier)
         (identifier)
         (identifier))
@@ -1908,10 +1738,9 @@ def _snprintf[
           value: (mlir_type
             (mlir_type_parameter
               (mlir_type_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
               (mlir_type_punctuation))
             (mlir_type_parameter
@@ -1940,7 +1769,7 @@ def _snprintf[
       (identifier)
       (identifier))
     right: (mlir_op
-      (dotted_any_identifier
+      (dotted_mlir_identifier
         (identifier)
         (identifier))
       parameters: (mlir_op_parameters
@@ -1965,10 +1794,9 @@ def _snprintf[
                 (identifier))
               (mlir_type
                 (mlir_type_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier))))))))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier)))))))
       arguments: (arguments)))
   (function_declaration
     (function_signature
@@ -1978,7 +1806,7 @@ def _snprintf[
         (identifier)))
     body: (block
       (mlir_op
-        (dotted_any_identifier
+        (dotted_mlir_identifier
           (identifier)
           (identifier)
           (identifier))
@@ -2001,7 +1829,7 @@ def _snprintf[
     body: (block
       (return_statement
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier))
           parameters: (mlir_op_parameters
@@ -2042,7 +1870,7 @@ def _snprintf[
     body: (block
       (return_statement
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier))
           arguments: (arguments
@@ -2064,7 +1892,7 @@ def _snprintf[
     body: (block
       (return_statement
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier))
           parameters: (mlir_op_parameters
@@ -2074,7 +1902,7 @@ def _snprintf[
                 (identifier))))
           arguments: (arguments
             (mlir_op
-              (dotted_any_identifier
+              (dotted_mlir_identifier
                 (identifier)
                 (identifier))
               parameters: (mlir_op_parameters
@@ -2126,7 +1954,7 @@ def _snprintf[
     body: (block
       (return_statement
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier)
             (identifier))
@@ -2138,24 +1966,19 @@ def _snprintf[
           arguments: (arguments
             (mlir_attr
               (mlir_attr_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
-              (mlir_parameter
-                (integer))
+              (integer)
               (mlir_type_punctuation)
               (mlir_type_punctuation)
               (mlir_type_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)))
+              (identifier)
               (mlir_type_punctuation)))))))
   (function_declaration
     (function_signature
@@ -2176,7 +1999,7 @@ def _snprintf[
       arguments: (callable_parameters))
     body: (block
       (mlir_op
-        (dotted_any_identifier
+        (dotted_mlir_identifier
           (identifier)
           (identifier)
           (identifier))
@@ -2241,7 +2064,7 @@ def _snprintf[
           (keyword_argument
             name: (identifier)
             value: (mlir_op
-              (dotted_any_identifier
+              (dotted_mlir_identifier
                 (identifier)
                 (identifier))
               arguments: (arguments
@@ -2257,7 +2080,7 @@ def _snprintf[
       arguments: (callable_parameters))
     body: (block
       (mlir_op
-        (dotted_any_identifier
+        (dotted_mlir_identifier
           (identifier)
           (identifier)
           (identifier))
@@ -2266,35 +2089,26 @@ def _snprintf[
             name: (identifier)
             value: (mlir_attr
               (mlir_attr_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)))
+              (identifier)
               (mlir_operator)
               (mlir_attr_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
               (mlir_type_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)))
+              (identifier)
               (mlir_operator)
               (mlir_attr_prefix)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_type_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)))
+              (identifier)
               (mlir_type_punctuation)
               (mlir_attr_punctuation))))
         arguments: (arguments))))
@@ -2315,7 +2129,7 @@ def _snprintf[
               (ellipsis))))))
     body: (block
       (mlir_op
-        (dotted_any_identifier
+        (dotted_mlir_identifier
           (identifier)
           (identifier))
         parameters: (mlir_op_parameters
@@ -2326,10 +2140,9 @@ def _snprintf[
                 (mlir_string)
                 (mlir_type_punctuation)
                 (mlir_type_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier))))))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier)))))
           (named_parameter
             name: (identifier)
             value: (none))
@@ -2338,10 +2151,9 @@ def _snprintf[
             value: (mlir_attr
               (mlir_type_punctuation)
               (mlir_attr_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier)
-                  (identifier)))
+              (dotted_mlir_identifier
+                (identifier)
+                (identifier))
               (mlir_attr_punctuation)
               (mlir_type_punctuation)))
           (named_parameter
@@ -2396,7 +2208,7 @@ def _snprintf[
             arguments: (arguments))))
       (return_statement
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier))
           parameters: (mlir_op_parameters
@@ -2414,10 +2226,9 @@ def _snprintf[
               value: (mlir_attr
                 (mlir_type_punctuation)
                 (mlir_attr_punctuation)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier)))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier))
                 (mlir_attr_punctuation)
                 (mlir_type_punctuation)))
             (named_parameter
@@ -2431,63 +2242,38 @@ def _snprintf[
               value: (mlir_attr
                 (mlir_attr_parameter
                   (mlir_attr_prefix)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)
-                      (identifier)))
+                  (dotted_mlir_identifier
+                    (identifier)
+                    (identifier))
                   (mlir_type_punctuation)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_operator)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_type_punctuation))
                 (mlir_attr_parameter
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_operator)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_type_punctuation))
                 (mlir_attr_parameter
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_operator)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_type_punctuation))
                 (mlir_attr_parameter
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_operator)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_type_punctuation))
                 (mlir_attr_parameter
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_operator)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_type_punctuation))
                 (mlir_attr_parameter
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_operator)
-                  (mlir_parameter
-                    (dotted_any_identifier
-                      (identifier)))
+                  (identifier)
                   (mlir_type_punctuation))))
             (named_parameter
               name: (identifier)
@@ -2543,7 +2329,7 @@ def _snprintf[
           function: (identifier)
           arguments: (arguments
             (mlir_op
-              (dotted_any_identifier
+              (dotted_mlir_identifier
                 (identifier)
                 (identifier))
               parameters: (mlir_op_parameters
@@ -2562,61 +2348,45 @@ def _snprintf[
                       (mlir_type_punctuation))
                     (mlir_attr_parameter
                       (mlir_type_prefix)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)
-                          (identifier)))
+                      (dotted_mlir_identifier
+                        (identifier)
+                        (identifier))
                       (mlir_type_punctuation)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)))
+                      (identifier)
                       (mlir_type_punctuation)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)))
+                      (identifier)
                       (mlir_type_punctuation)
                       (mlir_type_punctuation)
                       (mlir_type_punctuation))
                     (mlir_attr_parameter
                       (mlir_type_prefix)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)
-                          (identifier)))
+                      (dotted_mlir_identifier
+                        (identifier)
+                        (identifier))
                       (mlir_type_punctuation)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)))
+                      (identifier)
                       (mlir_type_punctuation)
                       (mlir_type_punctuation))
                     (mlir_attr_parameter
                       (mlir_type_prefix)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)
-                          (identifier)))
+                      (dotted_mlir_identifier
+                        (identifier)
+                        (identifier))
                       (mlir_type_punctuation)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)))
+                      (identifier)
                       (mlir_type_punctuation)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)))
+                      (identifier)
                       (mlir_type_punctuation)
                       (mlir_type_punctuation))
                     (mlir_attr_parameter
                       (mlir_type_punctuation)
                       (mlir_operator)
                       (mlir_type_prefix)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)
-                          (identifier)))
+                      (dotted_mlir_identifier
+                        (identifier)
+                        (identifier))
                       (mlir_type_punctuation)
-                      (mlir_parameter
-                        (dotted_any_identifier
-                          (identifier)))
+                      (identifier)
                       (mlir_type_punctuation))))
                 (named_parameter
                   name: (identifier)
@@ -2638,6 +2408,94 @@ def _snprintf[
                     function: (identifier)
                     arguments: (arguments)))
                 (identifier)))))))))
+
+================================================================================
+MLIR: op template
+================================================================================
+
+var a = Int(40).__mlir_index__()
+var b = Int(2).__mlir_index__()
+var sum = __mlir_op[`index.add %{a}, %{b}`]
+
+var x = Int(255).__mlir_index__()
+var low_bit = __mlir_op[
+    `index.castu %{x} : %{type_of(x)} to i1`, _type=__mlir_type.i1
+]
+
+--------------------------------------------------------------------------------
+
+(module
+  (assignment
+    left: (identifier)
+    right: (member_access
+      value: (call
+        function: (identifier)
+        arguments: (arguments
+          (integer)))
+      member: (member_call
+        function: (identifier)
+        arguments: (arguments))))
+  (assignment
+    left: (identifier)
+    right: (member_access
+      value: (call
+        function: (identifier)
+        arguments: (arguments
+          (integer)))
+      member: (member_call
+        function: (identifier)
+        arguments: (arguments))))
+  (assignment
+    left: (identifier)
+    right: (mlir_op
+      parameters: (mlir_op_template_parameters
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (identifier)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (identifier)
+        (mlir_op_punctuation))))
+  (assignment
+    left: (identifier)
+    right: (member_access
+      value: (call
+        function: (identifier)
+        arguments: (arguments
+          (integer)))
+      member: (member_call
+        function: (identifier)
+        arguments: (arguments))))
+  (assignment
+    left: (identifier)
+    right: (mlir_op
+      parameters: (mlir_op_template_parameters
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (identifier)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (identifier)
+        (mlir_op_punctuation)
+        (identifier)
+        (mlir_op_punctuation)
+        (mlir_op_punctuation)
+        (identifier)
+        (identifier)
+        (named_parameter
+          name: (identifier)
+          value: (mlir_type
+            (identifier)))))))
 
 ================================================================================
 MLIR: region
@@ -2682,14 +2540,11 @@ def structured_for_loop() -> __mlir_type.index:
           name: (identifier)
           constraint: (mlir_type
             (mlir_type_prefix)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)
-                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
             (mlir_type_punctuation)
-            (mlir_parameter
-              (dotted_any_identifier
-                (identifier)))
+            (identifier)
             (mlir_type_punctuation)))))
     body: (block
       (pass_statement)))
@@ -2714,23 +2569,22 @@ def structured_for_loop() -> __mlir_type.index:
               name: (identifier)
               constraint: (mlir_type
                 (mlir_type_prefix)
-                (mlir_parameter
-                  (dotted_any_identifier
-                    (identifier)
-                    (identifier)))))))
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier))))))
         body: (block
           (call
             function: (identifier)
             arguments: (arguments
               (identifier)))
           (mlir_op
-            (dotted_any_identifier
+            (dotted_mlir_identifier
               (identifier)
               (identifier)
               (identifier))
             arguments: (arguments))))
       (mlir_op
-        (dotted_any_identifier
+        (dotted_mlir_identifier
           (identifier)
           (identifier))
         parameters: (mlir_op_parameters
@@ -2760,12 +2614,12 @@ def structured_for_loop() -> __mlir_type.index:
                 (identifier)))))
         body: (block
           (mlir_op
-            (dotted_any_identifier
+            (dotted_mlir_identifier
               (identifier)
               (identifier))
             arguments: (arguments
               (mlir_op
-                (dotted_any_identifier
+                (dotted_mlir_identifier
                   (identifier)
                   (identifier))
                 arguments: (arguments
@@ -2773,7 +2627,7 @@ def structured_for_loop() -> __mlir_type.index:
                   (identifier)))))))
       (return_statement
         (mlir_op
-          (dotted_any_identifier
+          (dotted_mlir_identifier
             (identifier)
             (identifier))
           parameters: (mlir_op_parameters
@@ -2787,9 +2641,6 @@ def structured_for_loop() -> __mlir_type.index:
                 (mlir_string))))
           arguments: (arguments
             (mlir_attr
-              (mlir_parameter
-                (integer))
+              (integer)
               (mlir_type_punctuation)
-              (mlir_parameter
-                (dotted_any_identifier
-                  (identifier))))))))))
+              (identifier))))))))

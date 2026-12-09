@@ -2477,6 +2477,21 @@
     }
   },
   {
+    "type": "dotted_mlir_identifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "elif_clause",
     "named": true,
     "fields": {
@@ -4616,7 +4631,15 @@
       "required": false,
       "types": [
         {
+          "type": "dotted_mlir_identifier",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
           "named": true
         },
         {
@@ -4633,10 +4656,6 @@
         },
         {
           "type": "mlir_operator",
-          "named": true
-        },
-        {
-          "type": "mlir_parameter",
           "named": true
         },
         {
@@ -4663,11 +4682,23 @@
       "required": false,
       "types": [
         {
+          "type": "dotted_mlir_identifier",
+          "named": true
+        },
+        {
           "type": "expression",
           "named": true
         },
         {
           "type": "generic_parameter",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
           "named": true
         },
         {
@@ -4684,10 +4715,6 @@
         },
         {
           "type": "mlir_operator",
-          "named": true
-        },
-        {
-          "type": "mlir_parameter",
           "named": true
         },
         {
@@ -4734,7 +4761,7 @@
     "fields": {
       "arguments": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "arguments",
@@ -4749,16 +4776,20 @@
           {
             "type": "mlir_op_parameters",
             "named": true
+          },
+          {
+            "type": "mlir_op_template_parameters",
+            "named": true
           }
         ]
       }
     },
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
-          "type": "dotted_any_identifier",
+          "type": "dotted_mlir_identifier",
           "named": true
         }
       ]
@@ -4780,19 +4811,31 @@
     }
   },
   {
-    "type": "mlir_parameter",
+    "type": "mlir_op_template_parameters",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
-      "required": true,
+      "multiple": true,
+      "required": false,
       "types": [
         {
-          "type": "dotted_any_identifier",
+          "type": "dotted_mlir_identifier",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
           "type": "integer",
+          "named": true
+        },
+        {
+          "type": "mlir_op_punctuation",
+          "named": true
+        },
+        {
+          "type": "named_parameter",
           "named": true
         }
       ]
@@ -4863,11 +4906,15 @@
       "required": false,
       "types": [
         {
+          "type": "dotted_mlir_identifier",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
         {
-          "type": "mlir_parameter",
+          "type": "integer",
           "named": true
         },
         {
@@ -4898,6 +4945,10 @@
       "required": false,
       "types": [
         {
+          "type": "dotted_mlir_identifier",
+          "named": true
+        },
+        {
           "type": "expression",
           "named": true
         },
@@ -4906,11 +4957,15 @@
           "named": true
         },
         {
-          "type": "list_unpacking",
+          "type": "identifier",
           "named": true
         },
         {
-          "type": "mlir_parameter",
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "list_unpacking",
           "named": true
         },
         {
@@ -7090,6 +7145,10 @@
   },
   {
     "type": "mlir_attr_punctuation",
+    "named": true
+  },
+  {
+    "type": "mlir_op_punctuation",
     "named": true
   },
   {

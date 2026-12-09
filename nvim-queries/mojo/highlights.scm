@@ -46,6 +46,7 @@
   "`"
   (mlir_type_punctuation)
   (mlir_attr_punctuation)
+  (mlir_op_punctuation)
 ] @punctuation.special
 
 [
@@ -399,11 +400,9 @@
 
 ; ---------------------------------------------------------------------------- 
 ; MLIR
-(mlir_op (dotted_any_identifier (identifier) @variable.member))
-(mlir_op (dotted_any_identifier (identifier) @function.call .))
-(mlir_parameter (dotted_any_identifier (identifier) @variable.member))
-(mlir_type (identifier) @variable.member)
-(mlir_attr (identifier) @variable.member)
+(dotted_mlir_identifier (identifier) (identifier) @variable.member)
+(mlir_op (dotted_mlir_identifier (identifier) (identifier) @function.call))
+(mlir_op_template_parameters . (dotted_mlir_identifier (identifier) (identifier) @function.call))
 
 (mlir_op . "__mlir_op" @type.builtin)
 
@@ -418,7 +417,7 @@
 ] @type.builtin)
 
 (
-  (dotted_any_identifier . (identifier) @type.builtin)
+  (dotted_mlir_identifier . (identifier) @type.builtin)
   (#any-of? @type.builtin
     "co"
     "hlcf"
