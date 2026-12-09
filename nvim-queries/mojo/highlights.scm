@@ -188,6 +188,13 @@
     "var"
   ] @keyword.modifier)
 
+(accesses
+  [
+    "imm"
+    "mut"
+    "none"
+  ] @keyword.modifier)
+
 [
   "__enum"
   "__extension"

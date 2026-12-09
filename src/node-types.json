@@ -521,6 +521,25 @@
     }
   },
   {
+    "type": "accesses",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "member_access",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "aliased_exception",
     "named": true,
     "fields": {
@@ -3066,6 +3085,10 @@
       "types": [
         {
           "type": "abi",
+          "named": true
+        },
+        {
+          "type": "accesses",
           "named": true
         },
         {
@@ -6946,6 +6969,10 @@
     "named": false
   },
   {
+    "type": "__accesses",
+    "named": false
+  },
+  {
     "type": "__enum",
     "named": false
   },
@@ -6991,6 +7018,10 @@
   },
   {
     "type": "abi",
+    "named": false
+  },
+  {
+    "type": "accesses",
     "named": false
   },
   {
@@ -7185,6 +7216,10 @@
   },
   {
     "type": "mut",
+    "named": false
+  },
+  {
+    "type": "none",
     "named": false
   },
   {

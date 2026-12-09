@@ -178,6 +178,7 @@ export default grammar({
     $._exception,
     $._with_item,
     $._function_effect,
+    $._access_conv,
     $._ref_capture,
     $._owned_capture,
     $._function_type,
@@ -483,7 +484,7 @@ export default grammar({
       ),
 
     function_effects: $ => repeat1($._function_effect),
-    _function_effect: $ => choice($.raises, $.abi, $.thin),
+    _function_effect: $ => choice($.raises, $.abi, $.accesses, $.thin),
 
     raises: $ =>
       prec.right(
@@ -491,6 +492,16 @@ export default grammar({
       ),
 
     abi: $ => seq('abi', '(', $._standalone_parameter, ')'),
+    accesses: $ =>
+      seq(
+        choice('__accesses', 'accesses'),
+        '(',
+        trailingCommaSep($._access),
+        ')',
+      ),
+
+    _access: $ => seq($._access_conv, choice($.member_access, $.identifier)),
+    _access_conv: $ => choice('imm', 'mut', 'none'),
 
     _function_return_type: $ =>
       seq(

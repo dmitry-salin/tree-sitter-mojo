@@ -1255,6 +1255,59 @@ def c_from_alias(x: Int) abi(c_alias) -> Int:
 def mojo_shorthand(x: Int) abi(.mojo) -> Int:
     return x
 
+def multiline_refined_origin_accesses[origin: Origin](
+    ref[origin] value: Int, mut other: Int
+) __accesses(
+    none value,
+    imm other,
+):
+    pass
+
+def refined_explicit_origin[origin: Origin](
+    ptr: Pointer[Int, origin]
+) __accesses(imm origin):
+    pass
+
+def refined_field_accesses(
+    mut point: RefinedAccessPoint
+) __accesses(mut point.x, imm point.y):
+    pass
+
+def parenthesized_refined_field_access(
+    mut nested: NestedRefinedAccessPoint
+) __accesses(imm (nested.point).x):
+    pass
+
+def refined_no_access(mut point: RefinedAccessPoint) __accesses(none point):
+    pass
+
+comptime RefinedOriginAccesses = def(
+    mut x: Int, mut y: Int
+) thin __accesses(imm x, none y)
+
+def test_refined_access_function_conversions():
+    comptime read_as_unrestricted: def(
+        mut point: RefinedAccessPoint
+    ) thin = refined_read
+
+    comptime none_as_read: def(
+        mut point: RefinedAccessPoint
+    ) thin __accesses(imm point) = refined_no_access
+
+    comptime field_as_whole: def(
+        mut point: RefinedAccessPoint
+    ) thin __accesses(imm point) = refined_read_x
+ 
+    comptime fields_as_unrestricted: def(
+        mut point: RefinedAccessPoint
+    ) thin = refined_mut_x_read_y
+
+    comptime fields_narrow_capability: def(
+        mut point: RefinedAccessPoint
+    ) thin __accesses(
+        mut point.x, mut point.y
+    ) = refined_mut_x_read_y
+
 --------------------------------------------------------------------------------
 
 (module
@@ -1437,7 +1490,204 @@ def mojo_shorthand(x: Int) abi(.mojo) -> Int:
         (identifier)))
     body: (block
       (return_statement
-        (identifier)))))
+        (identifier))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters
+        (convention_parameters
+          (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (accesses
+          (identifier)
+          (identifier))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (parameter
+                (identifier))
+              (parameter
+                (identifier))))))
+      effects: (function_effects
+        (accesses
+          (identifier))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (accesses
+          (member_access
+            value: (identifier)
+            member: (identifier))
+          (member_access
+            value: (identifier)
+            member: (identifier)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (accesses
+          (member_access
+            value: (parenthesized_expression
+              (member_access
+                value: (identifier)
+                member: (identifier)))
+            member: (identifier)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (accesses
+          (identifier))))
+    body: (block
+      (pass_statement)))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (function_type
+      arguments: (function_type_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (thin)
+        (accesses
+          (identifier)
+          (identifier)))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters))
+    body: (block
+      (comptime_statement
+        left: (constrained_comptime_parameter
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_effects
+              (thin))))
+        right: (parameter
+          (identifier)))
+      (comptime_statement
+        left: (constrained_comptime_parameter
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_effects
+              (thin)
+              (accesses
+                (identifier)))))
+        right: (parameter
+          (identifier)))
+      (comptime_statement
+        left: (constrained_comptime_parameter
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_effects
+              (thin)
+              (accesses
+                (identifier)))))
+        right: (parameter
+          (identifier)))
+      (comptime_statement
+        left: (constrained_comptime_parameter
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_effects
+              (thin))))
+        right: (parameter
+          (identifier)))
+      (comptime_statement
+        left: (constrained_comptime_parameter
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_effects
+              (thin)
+              (accesses
+                (member_access
+                  value: (identifier)
+                  member: (identifier))
+                (member_access
+                  value: (identifier)
+                  member: (identifier))))))
+        right: (parameter
+          (identifier))))))
 
 ================================================================================
 Function: where clause
