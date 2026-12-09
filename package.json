@@ -43,12 +43,12 @@
     "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.3",
-    "clang-format-node": "^4.0.3",
-    "concurrently": "^10.0.6",
-    "eslint": "^9.39.5",
+    "@biomejs/biome": "^2.6.10",
+    "clang-format-node": "^4.0.6",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
     "eslint-config-treesitter": "^1.0.2",
-    "globals": "^17.13.0",
+    "globals": "^17.15.0",
     "prebuildify": "^6.0.1",
     "tree-sitter": "^0.25.1",
     "tree-sitter-cli": "^0.27.2"
@@ -67,7 +67,7 @@
     "test": "node --test bindings/node/*_test.js"
   },
   "allowScripts": {
-    "clang-format-node@4.0.3": true,
+    "clang-format-node@4.0.6": true,
     "tree-sitter@0.25.1": true,
     "tree-sitter-cli@0.27.2": true
   }
