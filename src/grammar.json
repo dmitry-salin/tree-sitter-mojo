@@ -1965,7 +1965,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "string"
+          "name": "_standalone_parameter"
         },
         {
           "type": "STRING",

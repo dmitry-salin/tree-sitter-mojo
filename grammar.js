@@ -490,7 +490,7 @@ export default grammar({
         seq('raises', field('error_type', optional($._standalone_parameter))),
       ),
 
-    abi: $ => seq('abi', '(', $.string, ')'),
+    abi: $ => seq('abi', '(', $._standalone_parameter, ')'),
 
     _function_return_type: $ =>
       seq(

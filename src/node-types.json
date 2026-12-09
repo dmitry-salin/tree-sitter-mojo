@@ -498,7 +498,23 @@
       "required": true,
       "types": [
         {
-          "type": "string",
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "generic_parameter",
+          "named": true
+        },
+        {
+          "type": "list_unpacking",
+          "named": true
+        },
+        {
+          "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parameter_member",
           "named": true
         }
       ]

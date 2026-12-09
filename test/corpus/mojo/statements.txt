@@ -1229,16 +1229,31 @@ def k(arg: ArgType) raises -> ReturnType:
 def l(arg: ArgType) raises ErrorType -> ReturnType:
     pass
 
+def run_action[
+    ErrorType: AnyType
+](action: def() thin raises ErrorType -> Int) raises ErrorType -> Int:
+    pass
+
 def m(arg: ArgType) raises abi("C")-> ReturnType:
     pass
 
 def n() abi("C")-> ReturnType:
     pass
 
-def run_action[
-    ErrorType: AnyType
-](action: def() thin raises ErrorType -> Int) raises ErrorType -> Int:
+def takes_c_enum(f: def(Int) thin abi(CallingConvention.c) -> Int):
     pass
+
+def c_shorthand(x: Int) abi(.c) -> Int:
+    return x
+
+def c_qualified(x: Int) abi(CallingConvention.c) -> Int:
+    return x
+
+def c_from_alias(x: Int) abi(c_alias) -> Int:
+    return x
+
+def mojo_shorthand(x: Int) abi(.mojo) -> Int:
+    return x
 
 --------------------------------------------------------------------------------
 
@@ -1265,6 +1280,34 @@ def run_action[
           name: (identifier)
           constraint: (parameter
             (identifier))))
+      effects: (function_effects
+        (raises
+          error_type: (parameter
+            (identifier))))
+      return_type: (parameter
+        (identifier)))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters)
+            effects: (function_effects
+              (thin)
+              (raises
+                error_type: (parameter
+                  (identifier))))
+            return_type: (parameter
+              (identifier)))))
       effects: (function_effects
         (raises
           error_type: (parameter
@@ -1309,31 +1352,92 @@ def run_action[
   (function_declaration
     (function_signature
       name: (identifier)
-      parameters: (parameters_declaration
-        (constrained_parameter_decl
-          name: (identifier)
-          constraint: (parameter
-            (identifier))))
       arguments: (callable_parameters
         (constrained_parameter_decl
           name: (identifier)
           constraint: (function_type
-            arguments: (function_type_parameters)
+            arguments: (function_type_parameters
+              (parameter
+                (identifier)))
             effects: (function_effects
               (thin)
-              (raises
-                error_type: (parameter
-                  (identifier))))
+              (abi
+                (parameter_member
+                  value: (identifier)
+                  member: (identifier))))
             return_type: (parameter
-              (identifier)))))
+              (identifier))))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
       effects: (function_effects
-        (raises
-          error_type: (parameter
+        (abi
+          (parameter_member
+            member: (identifier))))
+      return_type: (parameter
+        (identifier)))
+    body: (block
+      (return_statement
+        (identifier))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (abi
+          (parameter_member
+            value: (identifier)
+            member: (identifier))))
+      return_type: (parameter
+        (identifier)))
+    body: (block
+      (return_statement
+        (identifier))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (abi
+          (parameter
             (identifier))))
       return_type: (parameter
         (identifier)))
     body: (block
-      (pass_statement))))
+      (return_statement
+        (identifier))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (abi
+          (parameter_member
+            member: (identifier))))
+      return_type: (parameter
+        (identifier)))
+    body: (block
+      (return_statement
+        (identifier)))))
 
 ================================================================================
 Function: where clause
