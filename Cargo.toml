@@ -9,7 +9,7 @@ license = "MIT"
 name = "tree-sitter-mojo"
 readme = "README.md"
 repository = "https://github.com/dmitry-salin/tree-sitter-mojo"
-version = "1.0.5"
+version = "2.0.0"
 
 build = "bindings/rust/build.rs"
 include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]

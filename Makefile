@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-mojo
 HOMEPAGE_URL := https://github.com/dmitry-salin/tree-sitter-mojo
-VERSION := 1.0.5
+VERSION := 2.0.0
 DESCRIPTION := Mojo grammar for tree-sitter
 
 # repository
