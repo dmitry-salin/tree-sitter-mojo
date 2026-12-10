@@ -201,12 +201,15 @@
   "__union"
   "class"
   "enum"
+  "extension"
   "struct"
   "trait"
   "union"
 ] @keyword.type
 
 [
+  "__async"
+  "__await"
   "async"
   "await"
 ] @keyword.coroutine

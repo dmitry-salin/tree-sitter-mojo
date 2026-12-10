@@ -6973,6 +6973,14 @@
     "named": false
   },
   {
+    "type": "__async",
+    "named": false
+  },
+  {
+    "type": "__await",
+    "named": false
+  },
+  {
     "type": "__enum",
     "named": false
   },
@@ -7111,6 +7119,10 @@
   },
   {
     "type": "except",
+    "named": false
+  },
+  {
+    "type": "extension",
     "named": false
   },
   {

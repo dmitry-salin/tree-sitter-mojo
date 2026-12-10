@@ -1059,8 +1059,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
-                  "value": "async"
+                  "type": "SYMBOL",
+                  "name": "_async"
                 },
                 {
                   "type": "STRING",
@@ -1121,8 +1121,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "async"
+                "type": "SYMBOL",
+                "name": "_async"
               },
               {
                 "type": "BLANK"
@@ -1453,8 +1453,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "async"
+              "type": "SYMBOL",
+              "name": "_async"
             },
             {
               "type": "BLANK"
@@ -1817,8 +1817,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "async"
+              "type": "SYMBOL",
+              "name": "_async"
             },
             {
               "type": "BLANK"
@@ -1896,6 +1896,19 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "_async": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "__async"
+        },
+        {
+          "type": "STRING",
+          "value": "async"
         }
       ]
     },
@@ -2255,8 +2268,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "__extension"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "__extension"
+            },
+            {
+              "type": "STRING",
+              "value": "extension"
+            }
+          ]
         },
         {
           "type": "FIELD",
@@ -7404,8 +7426,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "await"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "__await"
+            },
+            {
+              "type": "STRING",
+              "value": "await"
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -9528,6 +9559,7 @@
     "_alias",
     "_compound_statement",
     "_if_clause",
+    "_async",
     "_exception",
     "_with_item",
     "_function_effect",
@@ -9570,6 +9602,14 @@
       {
         "type": "STRING",
         "value": "Self"
+      },
+      {
+        "type": "STRING",
+        "value": "__async"
+      },
+      {
+        "type": "STRING",
+        "value": "__await"
       },
       {
         "type": "STRING",

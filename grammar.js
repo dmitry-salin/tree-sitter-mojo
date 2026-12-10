@@ -11,6 +11,8 @@
 // https://mojolang.org/nightly/docs/reference/keywords
 const MOJO_GLOBAL_KEYWORDS = [
   'Self',
+  '__async',
+  '__await',
   'comptime',
   'ref',
   'struct',
@@ -176,6 +178,7 @@ export default grammar({
     $._alias,
     $._compound_statement,
     $._if_clause,
+    $._async,
     $._exception,
     $._with_item,
     $._function_effect,
@@ -369,7 +372,7 @@ export default grammar({
 
     _for_statement_header: $ =>
       seq(
-        optional(choice('async', 'comptime')),
+        optional(choice($._async, 'comptime')),
         'for',
         optional($._declaration_convention),
         field('left', $._pattern_list),
@@ -380,7 +383,7 @@ export default grammar({
     for_in_clause: $ =>
       prec.left(
         seq(
-          optional('async'),
+          optional($._async),
           'for',
           field('left', $._pattern_list),
           'in',
@@ -429,7 +432,7 @@ export default grammar({
     with_statement: $ =>
       seq($._with_statement_header, ':', field('body', $._suite)),
 
-    _with_statement_header: $ => seq(optional('async'), 'with', $.with_clause),
+    _with_statement_header: $ => seq(optional($._async), 'with', $.with_clause),
 
     with_clause: $ =>
       choice(
@@ -474,7 +477,7 @@ export default grammar({
 
     function_signature: $ =>
       seq(
-        optional('async'),
+        optional($._async),
         'def',
         $._comptime_parameter,
         field('arguments', $.callable_parameters),
@@ -483,6 +486,7 @@ export default grammar({
         optional($._function_return_type),
         optional($._where_clauses),
       ),
+    _async: $ => choice('__async', 'async'),
 
     function_effects: $ => repeat1($._function_effect),
     _function_effect: $ => choice($.raises, $.abi, $.accesses, $.thin),
@@ -533,7 +537,8 @@ export default grammar({
     extension_declaration: $ =>
       seq($.extension_header, ':', field('body', $._suite)),
 
-    extension_header: $ => seq('__extension', field('name', $.identifier)),
+    extension_header: $ =>
+      seq(choice('__extension', 'extension'), field('name', $.identifier)),
 
     enumlike_declaration: $ =>
       seq($.enumlike_header, ':', field('body', $._suite)),
@@ -1375,7 +1380,7 @@ export default grammar({
         $.concatenated_string,
       ),
 
-    await: $ => seq('await', $.primary_expression),
+    await: $ => seq(choice('__await', 'await'), $.primary_expression),
 
     unary_operator: $ =>
       prec(
