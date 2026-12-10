@@ -162,6 +162,23 @@ def main():
         print(x)
     print(x)
 
+print(field.value := 1, field.overwrite())
+print(name := 1, clobber(name))
+print(reference[0] := 1, reference.overwrite())
+print(nested[0].value := 1, nested.overwrite())
+print(attribute.computed := 1, attribute.overwrite())
+print((a, b) := (1, 2), clobber(a), clobber(b))
+
+def main() raises:
+    var samples = List(range(20))
+    var sample_count: Int
+    if (sample_count := len(samples)) > 10:
+        print(sample_count)
+
+    var name: String
+    while name := input("Prompt: "):
+        print("Hello,", name)
+
 --------------------------------------------------------------------------------
 
 (module
@@ -177,8 +194,8 @@ def main():
             (identifier))))
       (if_statement
         condition: (walrus_operator
-          name: (identifier)
-          value: (true))
+          left: (identifier)
+          right: (true))
         consequence: (block
           (call
             function: (identifier)
@@ -187,7 +204,151 @@ def main():
       (call
         function: (identifier)
         arguments: (arguments
-          (identifier))))))
+          (identifier)))))
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (walrus_operator
+        left: (member_access
+          value: (identifier)
+          member: (identifier))
+        right: (integer))
+      (member_access
+        value: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments)))))
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (walrus_operator
+        left: (identifier)
+        right: (integer))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier)))))
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (walrus_operator
+        left: (subscript
+          value: (identifier)
+          parameters: (parameters
+            (integer)))
+        right: (integer))
+      (member_access
+        value: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments)))))
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (walrus_operator
+        left: (member_access
+          value: (subscript
+            value: (identifier)
+            parameters: (parameters
+              (integer)))
+          member: (identifier))
+        right: (integer))
+      (member_access
+        value: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments)))))
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (walrus_operator
+        left: (member_access
+          value: (identifier)
+          member: (identifier))
+        right: (integer))
+      (member_access
+        value: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments)))))
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (walrus_operator
+        left: (tuple
+          (identifier)
+          (identifier))
+        right: (tuple
+          (integer)
+          (integer)))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier)))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier)))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters)
+      effects: (function_effects
+        (raises)))
+    body: (block
+      (assignment
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (integer))))))
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))
+      (if_statement
+        condition: (comparison_operator
+          (parenthesized_expression
+            (walrus_operator
+              left: (identifier)
+              right: (call
+                function: (identifier)
+                arguments: (arguments
+                  (identifier)))))
+          (integer))
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (identifier)))))
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))
+      (while_statement
+        condition: (walrus_operator
+          left: (identifier)
+          right: (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end)))))
+        body: (block
+          (call
+            function: (identifier)
+            arguments: (arguments
+              (string
+                (string_start)
+                (string_content)
+                (string_end))
+              (identifier))))))))
 
 ================================================================================
 Operator: transfer

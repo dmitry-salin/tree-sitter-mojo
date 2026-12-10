@@ -746,8 +746,8 @@ with (match := open("file.txt")) as f:
       (aliased_with_item
         value: (parenthesized_expression
           (walrus_operator
-            name: (identifier)
-            value: (call
+            left: (identifier)
+            right: (call
               function: (identifier)
               arguments: (arguments
                 (string

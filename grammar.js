@@ -129,6 +129,7 @@ export default grammar({
     [$._condition, $.ternary_conditional],
     [$.conditional_case_clause, $.ternary_conditional],
     [$.ternary_conditional, $.lambda],
+    [$.walrus_operator, $.lambda],
     [$.boolean_operator, $.lambda],
     [$.binary_operator, $.expression],
 
@@ -1302,10 +1303,12 @@ export default grammar({
       prec.right(seq($.expression, 'if', $.expression, 'else', $.expression)),
 
     walrus_operator: $ =>
-      seq(
-        field('name', $._identifier),
-        field('operator', ':='),
-        field('value', $.expression),
+      prec.left(
+        seq(
+          field('left', $.expression),
+          field('operator', ':='),
+          field('right', $.expression),
+        ),
       ),
 
     comparison_operator: $ =>

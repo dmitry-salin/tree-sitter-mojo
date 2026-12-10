@@ -695,8 +695,8 @@ if match := re.fullmatch(r"(-)?(\d+:)?\d?\d:\d\d(\.\d*)?", time, flags=re.ASCII)
 (module
   (if_statement
     condition: (walrus_operator
-      name: (identifier)
-      value: (member_access
+      left: (identifier)
+      right: (member_access
         value: (identifier)
         member: (member_call
           function: (identifier)

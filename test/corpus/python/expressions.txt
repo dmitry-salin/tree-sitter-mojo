@@ -814,12 +814,12 @@ foo(x := 3, cat='vector')
 
 (module
   (walrus_operator
-    name: (identifier)
-    value: (identifier))
+    left: (identifier)
+    right: (identifier))
   (parenthesized_expression
     (walrus_operator
-      name: (identifier)
-      value: (call
+      left: (identifier)
+      right: (call
         function: (identifier)
         arguments: (arguments
           (identifier)))))
@@ -830,8 +830,8 @@ foo(x := 3, cat='vector')
         name: (identifier)
         value: (parenthesized_expression
           (walrus_operator
-            name: (identifier)
-            value: (call
+            left: (identifier)
+            right: (call
               function: (identifier)
               arguments: (arguments
                 (identifier))))))))
@@ -839,8 +839,8 @@ foo(x := 3, cat='vector')
     left: (identifier)
     right: (parenthesized_expression
       (walrus_operator
-        name: (identifier)
-        value: (call
+        left: (identifier)
+        right: (call
           function: (identifier)
           arguments: (arguments
             (identifier))))))
@@ -852,8 +852,8 @@ foo(x := 3, cat='vector')
           name: (identifier)
           default: (parenthesized_expression
             (walrus_operator
-              name: (identifier)
-              value: (integer))))))
+              left: (identifier)
+              right: (integer))))))
     body: (block
       (return_statement
         (identifier))))
@@ -866,8 +866,8 @@ foo(x := 3, cat='vector')
             name: (identifier)
             constraint: (parenthesized_expression
               (walrus_operator
-                name: (identifier)
-                value: (integer))))
+                left: (identifier)
+                right: (integer))))
           default: (integer))))
     body: (block
       (return_statement
@@ -876,8 +876,8 @@ foo(x := 3, cat='vector')
     function: (identifier)
     arguments: (arguments
       (walrus_operator
-        name: (identifier)
-        value: (integer))
+        left: (identifier)
+        right: (integer))
       (keyword_argument
         name: (identifier)
         value: (string
@@ -886,14 +886,14 @@ foo(x := 3, cat='vector')
           (string_end)))))
   (parenthesized_expression
     (walrus_operator
-      name: (identifier)
-      value: (parenthesized_expression
+      left: (identifier)
+      right: (parenthesized_expression
         (walrus_operator
-          name: (identifier)
-          value: (parenthesized_expression
+          left: (identifier)
+          right: (parenthesized_expression
             (walrus_operator
-              name: (identifier)
-              value: (integer))))))))
+              left: (identifier)
+              right: (integer))))))))
 
 ================================================================================
 Yield expressions

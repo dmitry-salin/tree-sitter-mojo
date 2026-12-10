@@ -6597,12 +6597,12 @@
     "type": "walrus_operator",
     "named": true,
     "fields": {
-      "name": {
+      "left": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "identifier",
+            "type": "expression",
             "named": true
           }
         ]
@@ -6617,7 +6617,7 @@
           }
         ]
       },
-      "value": {
+      "right": {
         "multiple": false,
         "required": true,
         "types": [
