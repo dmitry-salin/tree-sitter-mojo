@@ -5239,6 +5239,10 @@
           {
             "type": "slice",
             "named": true
+          },
+          {
+            "type": "underscore",
+            "named": true
           }
         ]
       }

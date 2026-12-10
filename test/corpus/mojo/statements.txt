@@ -892,8 +892,7 @@ def return_generic_with_attribute() -> I[v.r]:
               (integer)
               (named_parameter
                 name: (identifier)
-                value: (parameter
-                  (identifier)))
+                value: (underscore))
               (named_parameter
                 name: (identifier)
                 value: (integer)))))))

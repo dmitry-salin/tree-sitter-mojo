@@ -898,7 +898,10 @@ export default grammar({
       seq(
         $._parameter_decl,
         '=',
-        field('value', choice($._function_type, $._parameter_rhs)),
+        field(
+          'value',
+          choice($._function_type, $._parameter_rhs, $.underscore),
+        ),
       ),
 
     variadic_parameter: $ =>

@@ -4580,6 +4580,10 @@
               {
                 "type": "SYMBOL",
                 "name": "_parameter_rhs"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "underscore"
               }
             ]
           }
