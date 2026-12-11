@@ -113,21 +113,21 @@ export default grammar({
     [$.exception, $.primary_expression],
     [$.with_item, $._flexible_expression],
     [$.aliased_exception, $.primary_expression],
-    [$.if_clause, $.ternary_conditional],
     [$._parameterized_ref_conv, $._ref_conv],
     [$._mlir_parameter, $.dotted_any_identifier],
     [$.variadic_parameter, $.primary_expression],
     [$.parameter, $._primary],
     [$._non_composite_parameter, $._primary],
     [$._standalone_parameter, $.primary_expression],
-    [$.initializer_list_pattern, $.dict_pattern],
+    [$.value_pattern, $.binary_operator],
+    [$.initializer_list_pattern, $.dictionary_pattern],
+    [$._dictionary_elements_pattern, $._pattern],
     [$.parenthesized_expression, $.with_item],
     [$._dictionary_element, $.argument],
     [$.dictionary, $.initializer_list],
     [$.lambda_signature, $.lambda_typed_signature],
     [$._expression_within_for_in_clause, $.lambda],
     [$._expression_within_for_in_clause, $.ternary_conditional],
-    [$.ternary_conditional, $.value_pattern],
     [$._condition, $.ternary_conditional],
     [$.conditional_case_clause, $.ternary_conditional],
     [$.ternary_conditional, $.lambda],
@@ -1039,7 +1039,7 @@ export default grammar({
     _case_any_pattern: $ => choice($._case_pattern, $.value_pattern),
     _case_pattern: $ => choice($.aliased_pattern, $._pattern),
 
-    value_pattern: $ => seq('==', $.expression),
+    value_pattern: $ => seq('==', $.primary_expression),
     aliased_pattern: $ => seq($._case_pattern, $._alias),
 
     _pattern: $ =>
@@ -1047,7 +1047,7 @@ export default grammar({
         $.or_pattern,
         alias($._tuple_pattern, $.tuple_pattern),
         alias($._list_pattern, $.list_pattern),
-        $.dict_pattern,
+        $.dictionary_pattern,
         $.struct_pattern,
         $.initializer_list_pattern,
         $.enumlike_case_pattern,
@@ -1065,28 +1065,31 @@ export default grammar({
       ),
 
     or_pattern: $ =>
-      prec.right(seq($._pattern, repeat1(prec.left(seq('|', $._pattern))))),
+      prec.right(
+        seq($._or_pattern, repeat1(prec.left(seq('|', $._or_pattern)))),
+      ),
+    _or_pattern: $ => choice($.value_pattern, $._pattern),
 
     _tuple_pattern: $ =>
-      seq(
-        '(',
-        optional(trailingCommaSep(choice($.value_pattern, $._case_pattern))),
-        ')',
-      ),
+      seq('(', optional(optional($._collection_elements_pattern)), ')'),
 
-    _list_pattern: $ =>
-      seq('[', optional(trailingCommaSep($._case_pattern)), ']'),
+    _list_pattern: $ => seq('[', optional($._collection_elements_pattern), ']'),
 
-    dict_pattern: $ =>
-      seq(
-        '{',
-        optional(
-          seq(
-            trailingCommaSep(choice($.splat_pattern, $.key_value_pair_pattern)),
-          ),
-        ),
-        '}',
-      ),
+    _collection_elements_pattern: $ => trailingCommaSep($._case_any_pattern),
+
+    initializer_list_pattern: $ =>
+      seq('{', optional($._initializer_arguments_pattern), '}'),
+
+    _initializer_arguments_pattern: $ =>
+      trailingCommaSep(choice($._case_pattern, $.keyword_pattern)),
+
+    keyword_pattern: $ => seq($.identifier, '=', $._pattern),
+
+    dictionary_pattern: $ =>
+      seq('{', optional($._dictionary_elements_pattern), '}'),
+
+    _dictionary_elements_pattern: $ =>
+      trailingCommaSep(choice($.key_value_pair_pattern, $.splat_pattern)),
 
     key_value_pair_pattern: $ =>
       seq(field('key', $._pattern), ':', field('value', $._case_pattern)),
@@ -1095,21 +1098,9 @@ export default grammar({
       seq(
         $.dotted_identifier,
         '(',
-        optional(trailingCommaSep($._struct_pattern_argument)),
+        optional($._initializer_arguments_pattern),
         ')',
       ),
-    _struct_pattern_argument: $ => choice($._case_pattern, $.keyword_pattern),
-
-    initializer_list_pattern: $ =>
-      seq(
-        '{',
-        optional(trailingCommaSep($._initializer_list_pattern_argument)),
-        '}',
-      ),
-    _initializer_list_pattern_argument: $ =>
-      choice($.keyword_pattern, $.signed_number, $.identifier),
-
-    keyword_pattern: $ => seq($.identifier, '=', $._pattern),
 
     enumlike_case_pattern: $ =>
       seq('.', choice($._enumlike_case_identifier, $._union_case_pattern)),
@@ -1121,11 +1112,16 @@ export default grammar({
       seq(
         $._enumlike_case_identifier,
         '(',
-        optional(field('payload', trailingCommaSep($._payload_pattern))),
+        optional($._union_payloads_pattern),
         ')',
       ),
-    _payload_pattern: $ =>
-      choice($.struct_pattern, $._identifier_pattern, $.signed_number),
+    _union_payloads_pattern: $ =>
+      field(
+        'payload',
+        trailingCommaSep(
+          choice($.struct_pattern, $._identifier_pattern, $.signed_number),
+        ),
+      ),
 
     member_access_pattern: $ => seq($.identifier, '.', $.dotted_any_identifier),
 

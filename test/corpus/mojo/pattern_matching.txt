@@ -350,6 +350,22 @@ match value:
     case _:
         pass
 
+match errno:
+    case == ErrNo.ENOENT:
+        pass
+    case == ErrNo.EPERM | == ErrNo.EACCES:
+        pass
+    case == ErrNo.EEXIST:
+        pass
+
+match value:
+    case (== (a - b), _):
+        pass
+
+match values:
+    case [== first, _]:
+        pass
+
 --------------------------------------------------------------------------------
 
 (module
@@ -558,7 +574,7 @@ match value:
                 (string_start)
                 (string_end))))))
       alternative: (case_clause
-        (dict_pattern
+        (dictionary_pattern
           (key_value_pair_pattern
             key: (string
               (string_start)
@@ -1508,6 +1524,58 @@ match value:
           (pass_statement)))
       alternative: (case_clause
         (underscore)
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (value_pattern
+          (member_access
+            value: (identifier)
+            member: (identifier)))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (or_pattern
+          (value_pattern
+            (member_access
+              value: (identifier)
+              member: (identifier)))
+          (value_pattern
+            (member_access
+              value: (identifier)
+              member: (identifier))))
+        consequence: (block
+          (pass_statement)))
+      alternative: (case_clause
+        (value_pattern
+          (member_access
+            value: (identifier)
+            member: (identifier)))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (tuple_pattern
+          (value_pattern
+            (parenthesized_expression
+              (binary_operator
+                left: (identifier)
+                right: (identifier))))
+          (underscore))
+        consequence: (block
+          (pass_statement)))))
+  (match_statement
+    subject: (identifier)
+    body: (block
+      alternative: (case_clause
+        (list_pattern
+          (value_pattern
+            (identifier))
+          (underscore))
         consequence: (block
           (pass_statement))))))
 

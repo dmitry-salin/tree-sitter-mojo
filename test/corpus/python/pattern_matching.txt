@@ -923,7 +923,7 @@ for action in actions:
         subject: (identifier)
         body: (block
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -950,7 +950,7 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -965,7 +965,7 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -989,7 +989,7 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (member_access_pattern
                   (identifier)
@@ -1001,7 +1001,7 @@ for action in actions:
                 function: (identifier)
                 arguments: (arguments))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -1050,7 +1050,7 @@ for action in actions:
         subject: (identifier)
         body: (block
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -1083,7 +1083,7 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -1101,7 +1101,7 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
@@ -1128,7 +1128,7 @@ for action in actions:
                   arguments: (arguments
                     (identifier))))))
           alternative: (case_clause
-            (dict_pattern
+            (dictionary_pattern
               (key_value_pair_pattern
                 key: (string
                   (string_start)
