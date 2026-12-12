@@ -1346,6 +1346,10 @@
         {
           "type": "convention_parameters",
           "named": true
+        },
+        {
+          "type": "lambda_parameter",
+          "named": true
         }
       ]
     }
@@ -4205,10 +4209,6 @@
         {
           "type": "lambda_signature",
           "named": true
-        },
-        {
-          "type": "lambda_typed_signature",
-          "named": true
         }
       ]
     }
@@ -4267,23 +4267,11 @@
         "required": false,
         "types": [
           {
-            "type": "lambda_parameters",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "lambda_typed_signature",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
             "type": "callable_parameters",
+            "named": true
+          },
+          {
+            "type": "lambda_parameters",
             "named": true
           }
         ]

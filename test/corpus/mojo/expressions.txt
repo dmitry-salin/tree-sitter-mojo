@@ -1339,6 +1339,39 @@ def i():
         lambda (v: Span[Byte, O]) -> Pointer[Byte, O]: v.unsafe_ptr(),
     ](items)
 
+lambda (x): x
+lambda [T, //, T2](x): x
+lambda (x, y: Int): x + y
+lambda [A, B: Int](x, y: Int): x + y + A + B
+lambda x, y: x + y
+
+lambda x -> Int: x
+lambda x, y, -> Int: x + y
+lambda g {cumulative}: cumulative[g + 1]
+lambda x {imm y}: x + y
+lambda i {ref ar, imm n} -> Int: x
+lambda i {ref}: Signal.unsafe_ptr_from(signal_buffers[i])
+lambda i {mut lout_dev, imm}: TileTensor(lout_dev[i])
+lambda offset {self, start}: self._id_at(start + offset)
+lambda acc, x {scale} -> Int: x
+
+rule=lambda x: x.K == static_K and x.N == static_N
+init_with=lambda () {ref}: init_with()
+init_with=lambda (): move_from._data.unsafe_offset(i)
+fill_with_unrolled=lambda [i]() {ref}: Signal.unsafe_ptr_from(signal_buffers[i])
+fill_with=lambda _i: List(length=length, fill=Scalar[dtype](0))
+
+var a = apply(lambda (x: Int, y): x + y)
+var b = apply(lambda x, y: x + y)
+var double = lambda (x: Int): x * 2
+
+def bare_args_before_result_or_captures():
+    take_lambda_arg(lambda x -> Int: x)
+    take_lambda_arg(lambda x, -> Int: x)
+    take_lambda_arg(lambda x {}: x)
+    take_lambda_arg(lambda x, {}: x)
+    _ = reduce(1, lambda a, b, -> Int: a + b)
+
 --------------------------------------------------------------------------------
 
 (module
@@ -1353,14 +1386,14 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             return_type: (parameter
               (identifier)))
           body: (integer)))
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1375,7 +1408,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             parameters: (parameters_declaration
               (constrained_parameter_decl
                 name: (identifier)
@@ -1397,7 +1430,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             parameters: (parameters_declaration
               (constrained_parameter_decl
                 name: (identifier)
@@ -1417,7 +1450,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1433,7 +1466,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1451,7 +1484,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             captures: (capture_parameters
               (capture_parameter
                 name: (identifier))))
@@ -1474,7 +1507,7 @@ def i():
             (keyword_argument
               name: (identifier)
               value: (lambda
-                (lambda_typed_signature
+                (lambda_signature
                   arguments: (callable_parameters)
                   return_type: (parameter
                     (identifier)))
@@ -1497,7 +1530,7 @@ def i():
             (keyword_argument
               name: (identifier)
               value: (lambda
-                (lambda_typed_signature
+                (lambda_signature
                   arguments: (callable_parameters)
                   captures: (capture_parameters
                     (capture_parameter))
@@ -1514,7 +1547,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1529,7 +1562,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1550,7 +1583,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_variadic_parameter_decl
                 name: (identifier)
@@ -1566,7 +1599,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_variadic_parameter_decl
                 name: (identifier)
@@ -1587,7 +1620,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1619,7 +1652,7 @@ def i():
         right: (call
           function: (parenthesized_expression
             (lambda
-              (lambda_typed_signature
+              (lambda_signature
                 arguments: (callable_parameters
                   (constrained_parameter_decl
                     name: (identifier)
@@ -1647,7 +1680,7 @@ def i():
             function: (identifier)
             arguments: (arguments
               (lambda
-                (lambda_typed_signature
+                (lambda_signature
                   arguments: (callable_parameters
                     (constrained_parameter_decl
                       name: (identifier)
@@ -1669,7 +1702,7 @@ def i():
       (assignment
         left: (identifier)
         right: (lambda
-          (lambda_typed_signature
+          (lambda_signature
             arguments: (callable_parameters
               (constrained_parameter_decl
                 name: (identifier)
@@ -1681,7 +1714,7 @@ def i():
           body: (call
             function: (parenthesized_expression
               (lambda
-                (lambda_typed_signature
+                (lambda_signature
                   arguments: (callable_parameters
                     (constrained_parameter_decl
                       name: (identifier)
@@ -1715,7 +1748,7 @@ def i():
             value: (identifier)
             parameters: (parameters
               (lambda
-                (lambda_typed_signature
+                (lambda_signature
                   arguments: (callable_parameters
                     (constrained_parameter_decl
                       name: (identifier)
@@ -1733,7 +1766,7 @@ def i():
                   arguments: (arguments
                     (identifier))))
               (lambda
-                (lambda_typed_signature
+                (lambda_signature
                   arguments: (callable_parameters
                     (constrained_parameter_decl
                       name: (identifier)
@@ -1757,4 +1790,382 @@ def i():
                     function: (identifier)
                     arguments: (arguments))))))
           arguments: (arguments
-            (identifier)))))))
+            (identifier))))))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))))
+    body: (identifier))
+  (lambda
+    (lambda_signature
+      parameters: (parameters_declaration
+        (parameter_decl
+          name: (identifier))
+        (infer_only_marker)
+        (parameter_decl
+          name: (identifier)))
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))))
+    body: (identifier))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (binary_operator
+      left: (identifier)
+      right: (identifier)))
+  (lambda
+    (lambda_signature
+      parameters: (parameters_declaration
+        (parameter_decl
+          name: (identifier))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (binary_operator
+      left: (binary_operator
+        left: (binary_operator
+          left: (identifier)
+          right: (identifier))
+        right: (identifier))
+      right: (identifier)))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))
+        (parameter_decl
+          name: (identifier))))
+    body: (binary_operator
+      left: (identifier)
+      right: (identifier)))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      return_type: (parameter
+        (identifier)))
+    body: (identifier))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))
+        (parameter_decl
+          name: (identifier)))
+      return_type: (parameter
+        (identifier)))
+    body: (binary_operator
+      left: (identifier)
+      right: (identifier)))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier))))
+    body: (subscript
+      value: (identifier)
+      parameters: (parameters
+        (binary_operator
+          left: (identifier)
+          right: (integer)))))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier))))
+    body: (binary_operator
+      left: (identifier)
+      right: (identifier)))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier))
+        (capture_parameter
+          name: (identifier)))
+      return_type: (parameter
+        (identifier)))
+    body: (identifier))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter)))
+    body: (member_access
+      value: (identifier)
+      member: (member_call
+        function: (identifier)
+        arguments: (arguments
+          (subscript
+            value: (identifier)
+            parameters: (parameters
+              (parameter
+                (identifier))))))))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier))
+        (capture_parameter)))
+    body: (call
+      function: (identifier)
+      arguments: (arguments
+        (subscript
+          value: (identifier)
+          parameters: (parameters
+            (parameter
+              (identifier)))))))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier))
+        (capture_parameter
+          name: (identifier))))
+    body: (member_access
+      value: (identifier)
+      member: (member_call
+        function: (identifier)
+        arguments: (arguments
+          (binary_operator
+            left: (identifier)
+            right: (identifier))))))
+  (lambda
+    (lambda_signature
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))
+        (parameter_decl
+          name: (identifier)))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier)))
+      return_type: (parameter
+        (identifier)))
+    body: (identifier))
+  (assignment
+    left: (identifier)
+    right: (lambda
+      (lambda_signature
+        arguments: (callable_parameters
+          (parameter_decl
+            name: (identifier))))
+      body: (boolean_operator
+        left: (comparison_operator
+          (member_access
+            value: (identifier)
+            member: (identifier))
+          (identifier))
+        right: (comparison_operator
+          (member_access
+            value: (identifier)
+            member: (identifier))
+          (identifier)))))
+  (assignment
+    left: (identifier)
+    right: (lambda
+      (lambda_signature
+        arguments: (callable_parameters)
+        captures: (capture_parameters
+          (capture_parameter)))
+      body: (call
+        function: (identifier)
+        arguments: (arguments))))
+  (assignment
+    left: (identifier)
+    right: (lambda
+      (lambda_signature
+        arguments: (callable_parameters))
+      body: (member_access
+        value: (identifier)
+        member: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments
+            (identifier))))))
+  (assignment
+    left: (identifier)
+    right: (lambda
+      (lambda_signature
+        parameters: (parameters_declaration
+          (parameter_decl
+            name: (identifier)))
+        arguments: (callable_parameters)
+        captures: (capture_parameters
+          (capture_parameter)))
+      body: (member_access
+        value: (identifier)
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments
+            (subscript
+              value: (identifier)
+              parameters: (parameters
+                (parameter
+                  (identifier)))))))))
+  (assignment
+    left: (identifier)
+    right: (lambda
+      (lambda_signature
+        arguments: (callable_parameters
+          (parameter_decl
+            name: (identifier))))
+      body: (call
+        function: (identifier)
+        arguments: (arguments
+          (keyword_argument
+            name: (identifier)
+            value: (identifier))
+          (keyword_argument
+            name: (identifier)
+            value: (call
+              function: (subscript
+                value: (identifier)
+                parameters: (parameters
+                  (parameter
+                    (identifier))))
+              arguments: (arguments
+                (integer))))))))
+  (assignment
+    left: (identifier)
+    right: (call
+      function: (identifier)
+      arguments: (arguments
+        (lambda
+          (lambda_signature
+            arguments: (callable_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier)))
+              (parameter_decl
+                name: (identifier))))
+          body: (binary_operator
+            left: (identifier)
+            right: (identifier))))))
+  (assignment
+    left: (identifier)
+    right: (call
+      function: (identifier)
+      arguments: (arguments
+        (lambda
+          (lambda_signature
+            arguments: (callable_parameters
+              (parameter_decl
+                name: (identifier))
+              (parameter_decl
+                name: (identifier))))
+          body: (binary_operator
+            left: (identifier)
+            right: (identifier))))))
+  (assignment
+    left: (identifier)
+    right: (lambda
+      (lambda_signature
+        arguments: (callable_parameters
+          (constrained_parameter_decl
+            name: (identifier)
+            constraint: (parameter
+              (identifier)))))
+      body: (binary_operator
+        left: (identifier)
+        right: (integer))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters))
+    body: (block
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (lambda
+            (lambda_signature
+              arguments: (callable_parameters
+                (parameter_decl
+                  name: (identifier)))
+              return_type: (parameter
+                (identifier)))
+            body: (identifier))))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (lambda
+            (lambda_signature
+              arguments: (callable_parameters
+                (parameter_decl
+                  name: (identifier)))
+              return_type: (parameter
+                (identifier)))
+            body: (identifier))))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (lambda
+            (lambda_signature
+              arguments: (callable_parameters
+                (parameter_decl
+                  name: (identifier)))
+              captures: (capture_parameters))
+            body: (identifier))))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (lambda
+            (lambda_signature
+              arguments: (callable_parameters
+                (parameter_decl
+                  name: (identifier)))
+              captures: (capture_parameters))
+            body: (identifier))))
+      (assignment
+        left: (underscore)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (integer)
+            (lambda
+              (lambda_signature
+                arguments: (callable_parameters
+                  (parameter_decl
+                    name: (identifier))
+                  (parameter_decl
+                    name: (identifier)))
+                return_type: (parameter
+                  (identifier)))
+              body: (binary_operator
+                left: (identifier)
+                right: (identifier)))))))))

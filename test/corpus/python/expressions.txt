@@ -949,7 +949,7 @@ lambda a, b = c, *d, **e: a
 (module
   (lambda
     (lambda_signature
-      arguments: (lambda_parameters
+      arguments: (callable_parameters
         (parameter_decl
           name: (identifier))
         (parameter_decl
@@ -968,7 +968,7 @@ lambda a, b = c, *d, **e: a
     body: (true))
   (lambda
     (lambda_signature
-      arguments: (lambda_parameters
+      arguments: (callable_parameters
         (parameter_decl
           name: (identifier))
         (lambda_default_parameter_decl

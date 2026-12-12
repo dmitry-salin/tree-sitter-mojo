@@ -6877,17 +6877,13 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "lambda_signature"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "lambda_typed_signature"
-            }
-          ]
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "lambda_typed_signature"
+          },
+          "named": true,
+          "value": "lambda_signature"
         },
         {
           "type": "STRING",
@@ -6958,8 +6954,22 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "callable_parameters"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "callable_parameters"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "lambda_parameters"
+                    },
+                    "named": true,
+                    "value": "callable_parameters"
+                  }
+                ]
               },
               {
                 "type": "BLANK"
@@ -9244,16 +9254,6 @@
       {
         "type": "SYMBOL",
         "name": "lambda_typed_signature"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "_expression_within_for_in_clause"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "lambda"
       }
     ],
     [

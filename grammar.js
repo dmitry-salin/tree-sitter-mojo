@@ -131,7 +131,6 @@ export default grammar({
     [$._dictionary_element, $.argument],
     [$.dictionary, $.initializer_list],
     [$.lambda_signature, $.lambda_typed_signature],
-    [$._expression_within_for_in_clause, $.lambda],
     [$._expression_within_for_in_clause, $.ternary_conditional],
     [$._condition, $.ternary_conditional],
     [$.conditional_case_clause, $.ternary_conditional],
@@ -1277,7 +1276,7 @@ export default grammar({
 
     lambda: $ =>
       seq(
-        choice($.lambda_signature, $.lambda_typed_signature),
+        alias($.lambda_typed_signature, $.lambda_signature),
         ':',
         field('body', $.expression),
       ),
@@ -1289,7 +1288,15 @@ export default grammar({
       seq(
         'lambda',
         field('parameters', optional($.parameters_declaration)),
-        field('arguments', optional($.callable_parameters)),
+        field(
+          'arguments',
+          optional(
+            choice(
+              $.callable_parameters,
+              alias($.lambda_parameters, $.callable_parameters),
+            ),
+          ),
+        ),
         field('effects', optional($.function_effects)),
         field('captures', optional($.capture_parameters)),
         optional($._function_return_type),
