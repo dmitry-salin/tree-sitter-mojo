@@ -13,10 +13,15 @@ const MOJO_GLOBAL_KEYWORDS = [
   'Self',
   '__async',
   '__await',
+  '__extension',
+  '__mlir_region',
   'comptime',
+  'enum',
+  'guard',
   'ref',
   'struct',
   'trait',
+  'union',
   'var',
 ];
 

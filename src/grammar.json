@@ -9536,7 +9536,23 @@
       },
       {
         "type": "STRING",
+        "value": "__extension"
+      },
+      {
+        "type": "STRING",
+        "value": "__mlir_region"
+      },
+      {
+        "type": "STRING",
         "value": "comptime"
+      },
+      {
+        "type": "STRING",
+        "value": "enum"
+      },
+      {
+        "type": "STRING",
+        "value": "guard"
       },
       {
         "type": "STRING",
@@ -9549,6 +9565,10 @@
       {
         "type": "STRING",
         "value": "trait"
+      },
+      {
+        "type": "STRING",
+        "value": "union"
       },
       {
         "type": "STRING",
