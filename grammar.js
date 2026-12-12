@@ -159,8 +159,6 @@ export default grammar({
       $.ternary_conditional,
       $.walrus_operator,
     ],
-
-    ['any_identifier', 'identifier'],
   ],
 
   supertypes: $ => [
@@ -207,6 +205,7 @@ export default grammar({
     $._atom,
     $._dotted_mlir_identifier,
     $._identifier,
+    $._any_identifier,
   ],
 
   reserved: {
@@ -688,8 +687,15 @@ export default grammar({
       seq(optional($._convention), $.callable_parameter),
 
     _convention: $ =>
-      choice('deinit', 'out', 'var', $._ref_conv, $._parameterized_ref_conv),
+      choice(
+        'deinit',
+        'var',
+        $._out_conv,
+        $._ref_conv,
+        $._parameterized_ref_conv,
+      ),
 
+    _out_conv: $ => prec.right(seq('out', optional($.convention_parameters))),
     _ref_conv: $ => choice('imm', 'mut', 'ref'),
     _parameterized_ref_conv: $ => seq('ref', $.convention_parameters),
 
@@ -863,11 +869,7 @@ export default grammar({
       ),
 
     _mlir_parameter: $ =>
-      choice(
-        $.integer,
-        reserved('any_identifier', $.identifier),
-        $._dotted_mlir_identifier,
-      ),
+      choice($.integer, $._dotted_mlir_identifier, $._any_identifier),
 
     // -----------------------------------------------------------------------
     // Parameters
@@ -1111,7 +1113,7 @@ export default grammar({
       seq('.', choice($._enumlike_case_identifier, $._union_case_pattern)),
 
     _enumlike_case_identifier: $ =>
-      reserved('any_identifier', choice($.identifier, $.escaped_identifier)),
+      choice($.escaped_identifier, $._any_identifier),
 
     _union_case_pattern: $ =>
       seq(
@@ -1442,7 +1444,7 @@ export default grammar({
         $.member_call,
         $.member_subscript,
         $.escaped_identifier,
-        $._identifier,
+        $._any_identifier,
       ),
 
     call: $ =>
@@ -1616,18 +1618,15 @@ export default grammar({
 
     identifier: _ => /[_\p{XID_Start}][_\p{XID_Continue}]*/,
     escaped_identifier: $ => seq('`', $.escaped_identifier_content, '`'),
-    dotted_identifier: $ => sep(prec.right('identifier', $.identifier), '.'),
+    dotted_identifier: $ => sep(prec.right($.identifier), '.'),
     dotted_escaped_identifier: $ =>
       sep(choice($.identifier, $.escaped_identifier), '.'),
-    dotted_any_identifier: $ =>
-      sep(
-        reserved('any_identifier', prec('any_identifier', $.identifier)),
-        '.',
-      ),
+    dotted_any_identifier: $ => sep($._any_identifier, '.'),
     _dotted_mlir_identifier: $ =>
       alias($.dotted_any_identifier, $.dotted_mlir_identifier),
 
     _identifier: $ => choice($.identifier, alias('match', $.identifier)),
+    _any_identifier: $ => reserved('any_identifier', $.identifier),
 
     // -----------------------------------------------------------------------
     // Literals

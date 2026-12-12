@@ -3225,11 +3225,11 @@
         },
         {
           "type": "STRING",
-          "value": "out"
+          "value": "var"
         },
         {
-          "type": "STRING",
-          "value": "var"
+          "type": "SYMBOL",
+          "name": "_out_conv"
         },
         {
           "type": "SYMBOL",
@@ -3240,6 +3240,31 @@
           "name": "_parameterized_ref_conv"
         }
       ]
+    },
+    "_out_conv": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "out"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "convention_parameters"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "_ref_conv": {
       "type": "CHOICE",
@@ -4347,16 +4372,12 @@
           "name": "integer"
         },
         {
-          "type": "RESERVED",
-          "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
-          },
-          "context_name": "any_identifier"
+          "type": "SYMBOL",
+          "name": "_dotted_mlir_identifier"
         },
         {
           "type": "SYMBOL",
-          "name": "_dotted_mlir_identifier"
+          "name": "_any_identifier"
         }
       ]
     },
@@ -5683,21 +5704,17 @@
       ]
     },
     "_enumlike_case_identifier": {
-      "type": "RESERVED",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "identifier"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "escaped_identifier"
-          }
-        ]
-      },
-      "context_name": "any_identifier"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "escaped_identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_any_identifier"
+        }
+      ]
     },
     "_union_case_pattern": {
       "type": "SEQ",
@@ -7931,7 +7948,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_identifier"
+          "name": "_any_identifier"
         }
       ]
     },
@@ -8798,7 +8815,7 @@
       "members": [
         {
           "type": "PREC_RIGHT",
-          "value": "identifier",
+          "value": 0,
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
@@ -8815,7 +8832,7 @@
               },
               {
                 "type": "PREC_RIGHT",
-                "value": "identifier",
+                "value": 0,
                 "content": {
                   "type": "SYMBOL",
                   "name": "identifier"
@@ -8873,16 +8890,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "RESERVED",
-          "content": {
-            "type": "PREC",
-            "value": "any_identifier",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            }
-          },
-          "context_name": "any_identifier"
+          "type": "SYMBOL",
+          "name": "_any_identifier"
         },
         {
           "type": "REPEAT",
@@ -8894,16 +8903,8 @@
                 "value": "."
               },
               {
-                "type": "RESERVED",
-                "content": {
-                  "type": "PREC",
-                  "value": "any_identifier",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "identifier"
-                  }
-                },
-                "context_name": "any_identifier"
+                "type": "SYMBOL",
+                "name": "_any_identifier"
               }
             ]
           }
@@ -8936,6 +8937,14 @@
           "value": "identifier"
         }
       ]
+    },
+    "_any_identifier": {
+      "type": "RESERVED",
+      "content": {
+        "type": "SYMBOL",
+        "name": "identifier"
+      },
+      "context_name": "any_identifier"
     },
     "true": {
       "type": "STRING",
@@ -9382,16 +9391,6 @@
         "type": "SYMBOL",
         "name": "walrus_operator"
       }
-    ],
-    [
-      {
-        "type": "STRING",
-        "value": "any_identifier"
-      },
-      {
-        "type": "STRING",
-        "value": "identifier"
-      }
     ]
   ],
   "externals": [
@@ -9505,7 +9504,8 @@
     "_expressions",
     "_atom",
     "_dotted_mlir_identifier",
-    "_identifier"
+    "_identifier",
+    "_any_identifier"
   ],
   "supertypes": [
     "expression_statement",

@@ -1115,6 +1115,18 @@ def __getitem__[
 def comp(ref [_] agg: Aggregate) -> ref [agg.field] String:
     pass
 
+struct MemType(Movable):
+    var value: Int
+
+    def __init__[addr_space: AddressSpace](out[addr_space] self):
+        self.value = 0
+
+    def __init__(a: Int, out[_] self):
+        self.value = 0
+
+    def __init__(a: Int, b: Int, out[AddressSpace.global] self):
+        self.value = 0
+
 --------------------------------------------------------------------------------
 
 (module
@@ -1216,7 +1228,81 @@ def comp(ref [_] agg: Aggregate) -> ref [agg.field] String:
       return_type: (parameter
         (identifier)))
     body: (block
-      (pass_statement))))
+      (pass_statement)))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      conformance: (conformance
+        (parameter
+          (identifier))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (parameter
+            (identifier))))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          parameters: (parameters_declaration
+            (constrained_parameter_decl
+              name: (identifier)
+              constraint: (parameter
+                (identifier))))
+          arguments: (callable_parameters
+            (convention_parameters
+              (parameter
+                (identifier)))
+            (parameter_decl
+              name: (identifier))))
+        body: (block
+          (assignment
+            left: (member_access
+              value: (identifier)
+              member: (identifier))
+            right: (integer))))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters
+            (constrained_parameter_decl
+              name: (identifier)
+              constraint: (parameter
+                (identifier)))
+            (convention_parameters
+              (underscore))
+            (parameter_decl
+              name: (identifier))))
+        body: (block
+          (assignment
+            left: (member_access
+              value: (identifier)
+              member: (identifier))
+            right: (integer))))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters
+            (constrained_parameter_decl
+              name: (identifier)
+              constraint: (parameter
+                (identifier)))
+            (constrained_parameter_decl
+              name: (identifier)
+              constraint: (parameter
+                (identifier)))
+            (convention_parameters
+              (parameter_member
+                value: (identifier)
+                member: (identifier)))
+            (parameter_decl
+              name: (identifier))))
+        body: (block
+          (assignment
+            left: (member_access
+              value: (identifier)
+              member: (identifier))
+            right: (integer)))))))
 
 ================================================================================
 Function: effects
