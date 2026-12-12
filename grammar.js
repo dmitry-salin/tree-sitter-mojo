@@ -1116,12 +1116,7 @@ export default grammar({
         ')',
       ),
     _union_payloads_pattern: $ =>
-      field(
-        'payload',
-        trailingCommaSep(
-          choice($.struct_pattern, $._identifier_pattern, $.signed_number),
-        ),
-      ),
+      field('payload', trailingCommaSep($._case_pattern)),
 
     member_access_pattern: $ => seq($.identifier, '.', $.dotted_any_identifier),
 

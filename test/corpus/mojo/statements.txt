@@ -675,7 +675,7 @@ guard case .some(_) = optional;
     condition: (conditional_case_clause
       (enumlike_case_pattern
         (identifier)
-        payload: (identifier))
+        payload: (underscore))
       (identifier))
     condition: (conditional_case_clause
       (struct_pattern

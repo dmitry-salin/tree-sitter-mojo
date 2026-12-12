@@ -5735,21 +5735,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "struct_pattern"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_identifier_pattern"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "signed_number"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_case_pattern"
           },
           {
             "type": "REPEAT",
@@ -5761,21 +5748,8 @@
                   "value": ","
                 },
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "struct_pattern"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_identifier_pattern"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "signed_number"
-                    }
-                  ]
+                  "type": "SYMBOL",
+                  "name": "_case_pattern"
                 }
               ]
             }

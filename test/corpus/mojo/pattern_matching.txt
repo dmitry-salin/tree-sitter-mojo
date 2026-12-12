@@ -1266,14 +1266,14 @@ match values:
             (identifier))
           (enumlike_case_pattern
             (identifier)
-            payload: (identifier)))
+            payload: (underscore)))
         consequence: (block
           (pass_statement)))
       alternative: (case_clause
         (enumlike_case_pattern
           (identifier)
-          payload: (identifier)
-          payload: (identifier))
+          payload: (underscore)
+          payload: (underscore))
         consequence: (block
           (pass_statement)))
       alternative: (case_clause
@@ -1289,7 +1289,7 @@ match values:
             (identifier))
           (enumlike_case_pattern
             (identifier)
-            payload: (identifier)))
+            payload: (underscore)))
         consequence: (block
           (pass_statement)))
       alternative: (case_clause
@@ -1297,7 +1297,7 @@ match values:
           (identifier)
           payload: (signed_number
             (integer))
-          payload: (identifier))
+          payload: (underscore))
         consequence: (block
           (pass_statement)))))
   (match_statement
