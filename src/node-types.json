@@ -2452,10 +2452,6 @@
         {
           "type": "for_in_clause",
           "named": true
-        },
-        {
-          "type": "if_clause",
-          "named": true
         }
       ]
     }
@@ -3009,19 +3005,25 @@
         ]
       },
       "right": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": ",",
-            "named": false
-          },
           {
             "type": "expression",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "if_clause",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3469,10 +3471,6 @@
       "types": [
         {
           "type": "for_in_clause",
-          "named": true
-        },
-        {
-          "type": "if_clause",
           "named": true
         }
       ]
@@ -4330,21 +4328,6 @@
     }
   },
   {
-    "type": "lambda_parameters",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "lambda_parameter",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "lambda_signature",
     "named": true,
     "fields": {
@@ -4354,10 +4337,6 @@
         "types": [
           {
             "type": "callable_parameters",
-            "named": true
-          },
-          {
-            "type": "lambda_parameters",
             "named": true
           }
         ]
@@ -4494,10 +4473,6 @@
       "types": [
         {
           "type": "for_in_clause",
-          "named": true
-        },
-        {
-          "type": "if_clause",
           "named": true
         }
       ]
@@ -6097,10 +6072,6 @@
       "types": [
         {
           "type": "for_in_clause",
-          "named": true
-        },
-        {
-          "type": "if_clause",
           "named": true
         }
       ]

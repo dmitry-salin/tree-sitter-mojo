@@ -774,7 +774,6 @@ List comprehensions
 [a + b for (a, b) in items]
 [a for b in c for a in b]
 [(x,y) for x in [1,2,3] for y in [1,2,3] if True]
-[a for a in lambda: True, lambda: False if a()]
 
 # Grammar allows multiple adjacent 'if's in listcomps and genexps.
 [x for x in range(10) if x % 2 if x % 3]
@@ -814,23 +813,9 @@ List comprehensions
       right: (list
         (integer)
         (integer)
-        (integer)))
-    (if_clause
-      condition: (true)))
-  (list_comprehension
-    body: (identifier)
-    (for_in_clause
-      left: (identifier)
-      right: (lambda
-        (lambda_signature)
-        body: (true))
-      right: (lambda
-        (lambda_signature)
-        body: (false)))
-    (if_clause
-      condition: (call
-        function: (identifier)
-        arguments: (arguments))))
+        (integer))
+      (if_clause
+        condition: (true))))
   (comment)
   (list_comprehension
     body: (identifier)
@@ -839,15 +824,15 @@ List comprehensions
       right: (call
         function: (identifier)
         arguments: (arguments
-          (integer))))
-    (if_clause
-      condition: (binary_operator
-        left: (identifier)
-        right: (integer)))
-    (if_clause
-      condition: (binary_operator
-        left: (identifier)
-        right: (integer)))))
+          (integer)))
+      (if_clause
+        condition: (binary_operator
+          left: (identifier)
+          right: (integer)))
+      (if_clause
+        condition: (binary_operator
+          left: (identifier)
+          right: (integer))))))
 
 ================================================================================
 Dictionaries
@@ -1018,7 +1003,7 @@ Generator expression
 
 (a[b][c] for a, b, c in items)
 dict((a, b) for a, b in d)
-(a for b in c for d in e,)
+(a for b in c for d in e)
 (x for x in range(1, 10))
 
 # Grammar allows multiple adjacent 'if's in listcomps and genexps.
@@ -1081,12 +1066,12 @@ list(x for x in range(10) if x % 2 if x % 3)
         right: (call
           function: (identifier)
           arguments: (arguments
-            (integer))))
-      (if_clause
-        condition: (binary_operator
-          left: (identifier)
-          right: (integer)))
-      (if_clause
-        condition: (binary_operator
-          left: (identifier)
-          right: (integer))))))
+            (integer)))
+        (if_clause
+          condition: (binary_operator
+            left: (identifier)
+            right: (integer)))
+        (if_clause
+          condition: (binary_operator
+            left: (identifier)
+            right: (integer)))))))

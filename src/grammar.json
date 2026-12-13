@@ -1112,82 +1112,57 @@
       ]
     },
     "for_in_clause": {
-      "type": "PREC_LEFT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_async"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "STRING",
-            "value": "for"
-          },
-          {
-            "type": "FIELD",
-            "name": "left",
-            "content": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
               "type": "SYMBOL",
-              "name": "_pattern_list"
+              "name": "_async"
+            },
+            {
+              "type": "BLANK"
             }
-          },
-          {
-            "type": "STRING",
-            "value": "in"
-          },
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_expression_within_for_in_clause"
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": ","
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "_expression_within_for_in_clause"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "STRING",
-                      "value": ","
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
-              ]
-            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "for"
+        },
+        {
+          "type": "FIELD",
+          "name": "left",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_pattern_list"
           }
-        ]
-      }
+        },
+        {
+          "type": "STRING",
+          "value": "in"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "right",
+              "content": {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "if_clause"
+              }
+            }
+          ]
+        }
+      ]
     },
     "while_statement": {
       "type": "SEQ",
@@ -3499,7 +3474,7 @@
         }
       ]
     },
-    "lambda_parameters": {
+    "_lambda_parameters": {
       "type": "SEQ",
       "members": [
         {
@@ -6322,29 +6297,11 @@
       ]
     },
     "_comprehension_clauses": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "for_in_clause"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "for_in_clause"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "if_clause"
-              }
-            ]
-          }
-        }
-      ]
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "for_in_clause"
+      }
     },
     "parenthesized_expression": {
       "type": "SEQ",
@@ -6943,13 +6900,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "lambda_typed_signature"
-          },
-          "named": true,
-          "value": "lambda_signature"
+          "type": "SYMBOL",
+          "name": "lambda_signature"
         },
         {
           "type": "STRING",
@@ -6966,31 +6918,6 @@
       ]
     },
     "lambda_signature": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "lambda"
-        },
-        {
-          "type": "FIELD",
-          "name": "arguments",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "lambda_parameters"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "lambda_typed_signature": {
       "type": "SEQ",
       "members": [
         {
@@ -7030,7 +6957,7 @@
                     "type": "ALIAS",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "lambda_parameters"
+                      "name": "_lambda_parameters"
                     },
                     "named": true,
                     "value": "callable_parameters"
@@ -7086,45 +7013,6 @@
               "type": "BLANK"
             }
           ]
-        }
-      ]
-    },
-    "lambda_within_for_in_clause": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "lambda_signature"
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "FIELD",
-          "name": "body",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_expression_within_for_in_clause"
-          }
-        }
-      ]
-    },
-    "_expression_within_for_in_clause": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "expression"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "lambda_within_for_in_clause"
-          },
-          "named": true,
-          "value": "lambda"
         }
       ]
     },
@@ -9335,26 +9223,6 @@
     [
       {
         "type": "SYMBOL",
-        "name": "lambda_signature"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "lambda_typed_signature"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "_expression_within_for_in_clause"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "ternary_conditional"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
         "name": "_condition"
       },
       {
@@ -9585,6 +9453,7 @@
     "_constraint_parameter",
     "_declaration_convention",
     "_enumlike_case_identifier",
+    "_comprehension_clauses",
     "_collection_element",
     "_f_expression",
     "_expressions",

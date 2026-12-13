@@ -133,8 +133,6 @@ export default grammar({
     [$.parenthesized_expression, $.with_item],
     [$._dictionary_element, $.argument],
     [$.dictionary, $.initializer_list],
-    [$.lambda_signature, $.lambda_typed_signature],
-    [$._expression_within_for_in_clause, $.ternary_conditional],
     [$._condition, $.ternary_conditional],
     [$.conditional_case_clause, $.ternary_conditional],
     [$.ternary_conditional, $.lambda],
@@ -201,6 +199,7 @@ export default grammar({
     $._constraint_parameter,
     $._declaration_convention,
     $._enumlike_case_identifier,
+    $._comprehension_clauses,
     $._collection_element,
     $._f_expression,
     $._expressions,
@@ -387,14 +386,12 @@ export default grammar({
       ),
 
     for_in_clause: $ =>
-      prec.left(
-        seq(
-          optional($._async),
-          'for',
-          field('left', $._pattern_list),
-          'in',
-          field('right', trailingCommaSep($._expression_within_for_in_clause)),
-        ),
+      seq(
+        optional($._async),
+        'for',
+        field('left', $._pattern_list),
+        'in',
+        seq(field('right', $.expression), repeat($.if_clause)),
       ),
 
     while_statement: $ =>
@@ -749,7 +746,7 @@ export default grammar({
     // -----------------------------------------------------------------------
     // Lambda parameters
 
-    lambda_parameters: $ => trailingCommaSep($.lambda_parameter),
+    _lambda_parameters: $ => trailingCommaSep($.lambda_parameter),
     lambda_parameter: $ =>
       choice($._lambda_parameter, $.lambda_default_parameter_decl),
 
@@ -1221,8 +1218,7 @@ export default grammar({
         '}',
       ),
 
-    _comprehension_clauses: $ =>
-      seq($.for_in_clause, repeat(choice($.for_in_clause, $.if_clause))),
+    _comprehension_clauses: $ => repeat1($.for_in_clause),
 
     // -----------------------------------------------------------------------
     // Parenthesized expressions
@@ -1297,17 +1293,9 @@ export default grammar({
         $.primary_expression,
       ),
 
-    lambda: $ =>
-      seq(
-        alias($.lambda_typed_signature, $.lambda_signature),
-        ':',
-        field('body', $.expression),
-      ),
+    lambda: $ => seq($.lambda_signature, ':', field('body', $.expression)),
 
     lambda_signature: $ =>
-      seq('lambda', field('arguments', optional($.lambda_parameters))),
-
-    lambda_typed_signature: $ =>
       seq(
         'lambda',
         field('parameters', optional($.parameters_declaration)),
@@ -1316,7 +1304,7 @@ export default grammar({
           optional(
             choice(
               $.callable_parameters,
-              alias($.lambda_parameters, $.callable_parameters),
+              alias($._lambda_parameters, $.callable_parameters),
             ),
           ),
         ),
@@ -1324,16 +1312,6 @@ export default grammar({
         field('captures', optional($.capture_parameters)),
         optional($._function_return_type),
       ),
-
-    lambda_within_for_in_clause: $ =>
-      seq(
-        $.lambda_signature,
-        ':',
-        field('body', $._expression_within_for_in_clause),
-      ),
-
-    _expression_within_for_in_clause: $ =>
-      choice($.expression, alias($.lambda_within_for_in_clause, $.lambda)),
 
     ternary_conditional: $ =>
       prec.right(seq($.expression, 'if', $.expression, 'else', $.expression)),

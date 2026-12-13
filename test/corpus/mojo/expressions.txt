@@ -2455,3 +2455,158 @@ def bare_args_before_result_or_captures():
               body: (binary_operator
                 left: (identifier)
                 right: (identifier)))))))))
+
+================================================================================
+Comprehensions
+================================================================================
+
+var squares = [x * x for x in [0, 1, 2, 3, 4] if x % 2 == 0]
+var positive = [x for x in range(-3, 3) if x > 0]
+
+var fibs = {fib(x) for x in range(6)}
+
+var dict_squares = {x: x * x for x in range(3)}
+var lengths: Dict[String, Int] = {
+    k: k.byte_length() for k in ["one", "two", "three", "four"]
+}
+
+var products = [
+    (x, y, x * y)
+    for x in range(3)
+    for y in range(3)
+    if (x + y) % 2 == 0
+]
+
+--------------------------------------------------------------------------------
+
+(module
+  (assignment
+    left: (identifier)
+    right: (list_comprehension
+      body: (binary_operator
+        left: (identifier)
+        right: (identifier))
+      (for_in_clause
+        left: (identifier)
+        right: (list
+          (integer)
+          (integer)
+          (integer)
+          (integer)
+          (integer))
+        (if_clause
+          condition: (comparison_operator
+            (binary_operator
+              left: (identifier)
+              right: (integer))
+            (integer))))))
+  (assignment
+    left: (identifier)
+    right: (list_comprehension
+      body: (identifier)
+      (for_in_clause
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (unary_operator
+              argument: (integer))
+            (integer)))
+        (if_clause
+          condition: (comparison_operator
+            (identifier)
+            (integer))))))
+  (assignment
+    left: (identifier)
+    right: (set_comprehension
+      body: (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier)))
+      (for_in_clause
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (integer))))))
+  (assignment
+    left: (identifier)
+    right: (dictionary_comprehension
+      body: (key_value_pair
+        key: (identifier)
+        value: (binary_operator
+          left: (identifier)
+          right: (identifier)))
+      (for_in_clause
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (integer))))))
+  (assignment
+    left: (constrained_lhs
+      (identifier)
+      constraint: (generic_parameter
+        value: (identifier)
+        parameters: (parameters
+          (parameter
+            (identifier))
+          (parameter
+            (identifier)))))
+    right: (dictionary_comprehension
+      body: (key_value_pair
+        key: (identifier)
+        value: (member_access
+          value: (identifier)
+          member: (member_call
+            function: (identifier)
+            arguments: (arguments))))
+      (for_in_clause
+        left: (identifier)
+        right: (list
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (string
+            (string_start)
+            (string_content)
+            (string_end))
+          (string
+            (string_start)
+            (string_content)
+            (string_end))))))
+  (assignment
+    left: (identifier)
+    right: (list_comprehension
+      body: (tuple
+        (identifier)
+        (identifier)
+        (binary_operator
+          left: (identifier)
+          right: (identifier)))
+      (for_in_clause
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (integer))))
+      (for_in_clause
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments
+            (integer)))
+        (if_clause
+          condition: (comparison_operator
+            (binary_operator
+              left: (parenthesized_expression
+                (binary_operator
+                  left: (identifier)
+                  right: (identifier)))
+              right: (integer))
+            (integer)))))))
