@@ -167,6 +167,7 @@
 ] @keyword.operator
 
 [
+  "__generator_type"
   "__mlir_region"
   "def"
   "lambda"
@@ -405,8 +406,7 @@
 
 ((call
   function: (identifier) @function.builtin)
-  (#any-of? @function.builtin
-    "conforms_to" "debug_assert" "origin_of" "print" "type_of"))
+  (#any-of? @function.builtin "conforms_to" "debug_assert" "origin_of" "print" "type_of"))
 
 ((call
   function: (subscript
@@ -493,8 +493,7 @@
 ((dotted_mlir_identifier
   .
   (identifier) @type.builtin)
-  (#any-of? @type.builtin
-    "co" "hlcf" "index" "kgen" "lit" "llvm" "nvvm" "pop"))
+  (#any-of? @type.builtin "co" "hlcf" "index" "kgen" "lit" "llvm" "nvvm" "pop"))
 
 ; ----------------------------------------------------------------------------
 ; Callable parameters

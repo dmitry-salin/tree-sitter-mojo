@@ -1283,6 +1283,292 @@ comptime Kernel = def[w: Int](Int) thin -> None where (
             (string_end)))))))
 
 ================================================================================
+Function: generator type expressions
+================================================================================
+
+comptime gen_idx_to_int = __generator_type[Idx: Int] Int
+
+comptime gen_empty = __generator_type Int
+
+comptime gen_two_params = __generator_type[T: AnyType, U: AnyType] T
+
+comptime gen_with_outer[ToT: AnyType] = __generator_type[Idx: Int] ToT
+
+def use_as_param_type[
+    Mapper: __generator_type[Idx: Int] Int
+]():
+    pass
+
+def call_inferred_sig_through_generator_type[
+    Args: TypeList[Trait=AnyType, ...],
+    function: __generator_type[index: Int] def(*args: *Args) thin -> None,
+](*args: *Args):
+    function[0](*args)
+
+def bind_through_nested_generator_type[
+    g: __generator_type[index: Int] __generator_type[n: Int] Int
+]() -> Int:
+    comptime h = g[0]
+    comptime x = h[1]
+    return x
+
+comptime PlatformExpr = __generator_type[
+    label: KGENString, api: KGENString, arch: KGENString, model: KGENString
+] __mlir_type.`!kgen.scalar<bool>`
+
+def takeGenerator[
+    F: type_of(AnyType),
+    T: type_of(AnyType),
+    //,
+    GT: __generator_type[From: type_of(AnyType), To: type_of(AnyType)] type_of(
+        __generator_type[From: From] To
+    ),
+    G: GT[F, T],
+]():
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (generator_type
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      body: (parameter
+        (identifier))))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (generator_type
+      body: (parameter
+        (identifier))))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (generator_type
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      body: (parameter
+        (identifier))))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    right: (generator_type
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      body: (parameter
+        (identifier))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generator_type
+            parameters: (parameters_declaration
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            body: (parameter
+              (identifier)))))
+      arguments: (callable_parameters))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (named_parameter
+                name: (identifier)
+                value: (parameter
+                  (identifier)))
+              (ellipsis))))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generator_type
+            parameters: (parameters_declaration
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            body: (function_type
+              arguments: (function_type_parameters
+                (constrained_variadic_parameter_decl
+                  name: (identifier)
+                  constraint: (variadic_parameter
+                    (parameter
+                      (identifier)))))
+              effects: (function_effects
+                (thin))
+              return_type: (none)))))
+      arguments: (callable_parameters
+        (constrained_variadic_parameter_decl
+          name: (identifier)
+          constraint: (variadic_parameter
+            (parameter
+              (identifier))))))
+    body: (block
+      (call
+        function: (subscript
+          value: (identifier)
+          parameters: (parameters
+            (integer)))
+        arguments: (arguments
+          (list_unpacking
+            (identifier))))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generator_type
+            parameters: (parameters_declaration
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            body: (generator_type
+              parameters: (parameters_declaration
+                (constrained_parameter_decl
+                  name: (identifier)
+                  constraint: (parameter
+                    (identifier))))
+              body: (parameter
+                (identifier))))))
+      arguments: (callable_parameters)
+      return_type: (parameter
+        (identifier)))
+    body: (block
+      (comptime_statement
+        left: (comptime_parameter
+          name: (identifier))
+        right: (generic_parameter
+          value: (identifier)
+          parameters: (parameters
+            (integer))))
+      (comptime_statement
+        left: (comptime_parameter
+          name: (identifier))
+        right: (generic_parameter
+          value: (identifier)
+          parameters: (parameters
+            (integer))))
+      (return_statement
+        (identifier))))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (generator_type
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      body: (mlir_type
+        (mlir_type_prefix)
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
+        (mlir_type_punctuation)
+        (identifier)
+        (mlir_type_punctuation))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (call
+            function: (identifier)
+            arguments: (arguments
+              (identifier))))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (call
+            function: (identifier)
+            arguments: (arguments
+              (identifier))))
+        (infer_only_marker)
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generator_type
+            parameters: (parameters_declaration
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (call
+                  function: (identifier)
+                  arguments: (arguments
+                    (identifier))))
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (call
+                  function: (identifier)
+                  arguments: (arguments
+                    (identifier)))))
+            body: (call
+              function: (identifier)
+              arguments: (arguments
+                (generator_type
+                  parameters: (parameters_declaration
+                    (constrained_parameter_decl
+                      name: (identifier)
+                      constraint: (parameter
+                        (identifier))))
+                  body: (parameter
+                    (identifier)))))))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (parameter
+                (identifier))
+              (parameter
+                (identifier))))))
+      arguments: (callable_parameters))
+    body: (block
+      (pass_statement))))
+
+================================================================================
 Lambda
 ================================================================================
 

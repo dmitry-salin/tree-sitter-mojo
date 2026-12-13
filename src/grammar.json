@@ -3137,6 +3137,60 @@
         }
       ]
     },
+    "generator_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "__generator_type"
+        },
+        {
+          "type": "FIELD",
+          "name": "parameters",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "parameters_declaration"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_generator_type"
+          }
+        }
+      ]
+    },
+    "_generator_type": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "generator_type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_function_type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mlir_type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_standalone_parameter"
+        }
+      ]
+    },
     "callable_parameters": {
       "type": "SEQ",
       "members": [
@@ -4700,6 +4754,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "generator_type"
+        },
+        {
+          "type": "SYMBOL",
           "name": "mlir_attr"
         },
         {
@@ -4761,6 +4819,10 @@
     "_constraint_parameter": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "generator_type"
+        },
         {
           "type": "SYMBOL",
           "name": "parameter_tuple"
@@ -4882,6 +4944,10 @@
     "argument": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "generator_type"
+        },
         {
           "type": "SYMBOL",
           "name": "mlir_attr"
@@ -9139,6 +9205,26 @@
     [
       {
         "type": "SYMBOL",
+        "name": "parameter_decl"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_primary"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "variadic_parameter_decl"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_primary"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
         "name": "_mlir_parameter"
       },
       {
@@ -9537,6 +9623,10 @@
       {
         "type": "STRING",
         "value": "__extension"
+      },
+      {
+        "type": "STRING",
+        "value": "__generator_type"
       },
       {
         "type": "STRING",

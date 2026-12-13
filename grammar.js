@@ -14,6 +14,7 @@ const MOJO_GLOBAL_KEYWORDS = [
   '__async',
   '__await',
   '__extension',
+  '__generator_type',
   '__mlir_region',
   'comptime',
   'enum',
@@ -119,6 +120,8 @@ export default grammar({
     [$.with_item, $._flexible_expression],
     [$.aliased_exception, $.primary_expression],
     [$._parameterized_ref_conv, $._ref_conv],
+    [$.parameter_decl, $._primary],
+    [$.variadic_parameter_decl, $._primary],
     [$._mlir_parameter, $.dotted_any_identifier],
     [$.variadic_parameter, $.primary_expression],
     [$.parameter, $._primary],
@@ -677,6 +680,23 @@ export default grammar({
       ),
 
     // -----------------------------------------------------------------------
+    // Generator type
+
+    generator_type: $ =>
+      seq(
+        '__generator_type',
+        field('parameters', optional($.parameters_declaration)),
+        field('body', $._generator_type),
+      ),
+    _generator_type: $ =>
+      choice(
+        $.generator_type,
+        $._function_type,
+        $.mlir_type,
+        $._standalone_parameter,
+      ),
+
+    // -----------------------------------------------------------------------
     // Callable parameters
 
     callable_parameters: $ =>
@@ -929,6 +949,7 @@ export default grammar({
     _comptime_rhs: $ =>
       choice(
         $._function_type,
+        $.generator_type,
         $.mlir_attr,
         $.mlir_type,
         $.parameter_union,
@@ -942,6 +963,7 @@ export default grammar({
     _constraint: $ => seq(':', field('constraint', $._constraint_parameter)),
     _constraint_parameter: $ =>
       choice(
+        $.generator_type,
         $.parameter_tuple,
         $.parameter_composition,
         $.variadic_parameter,
@@ -971,6 +993,7 @@ export default grammar({
 
     argument: $ =>
       choice(
+        $.generator_type,
         $.mlir_attr,
         $.list_unpacking,
         $.dictionary_unpacking,
