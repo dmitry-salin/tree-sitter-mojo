@@ -432,16 +432,9 @@ export default grammar({
       seq($._with_statement_header, ':', field('body', $._suite)),
 
     _with_statement_header: $ => seq(optional($._async), 'with', $.with_clause),
-
-    with_clause: $ =>
-      choice(
-        trailingCommaSep(choice($.with_item, $.aliased_with_item)),
-        seq(
-          '(',
-          trailingCommaSep(choice($.with_item, $.aliased_with_item)),
-          ')',
-        ),
-      ),
+    with_clause: $ => choice($._with_items, seq('(', $._with_items, ')')),
+    _with_items: $ =>
+      trailingCommaSep(choice($.with_item, $.aliased_with_item)),
 
     with_item: $ => $._with_item,
     aliased_with_item: $ => seq($._with_item, $._with_item_alias),
