@@ -4936,7 +4936,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "_identifier"
+            "name": "identifier"
           }
         },
         {
@@ -6036,7 +6036,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_identifier"
+          "name": "identifier"
         },
         {
           "type": "SYMBOL",
@@ -8108,7 +8108,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_identifier"
+          "name": "identifier"
         },
         {
           "type": "SYMBOL",
@@ -8841,24 +8841,6 @@
       "named": true,
       "value": "dotted_mlir_identifier"
     },
-    "_identifier": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "match"
-          },
-          "named": true,
-          "value": "identifier"
-        }
-      ]
-    },
     "_any_identifier": {
       "type": "RESERVED",
       "content": {
@@ -8981,10 +8963,6 @@
     }
   ],
   "conflicts": [
-    [
-      "match_statement",
-      "_primary"
-    ],
     [
       "argument",
       "_flexible_expression"
@@ -9416,7 +9394,6 @@
     "_expressions",
     "_atom",
     "_dotted_mlir_identifier",
-    "_identifier",
     "_any_identifier"
   ],
   "supertypes": [
@@ -9460,6 +9437,10 @@
       },
       {
         "type": "STRING",
+        "value": "case"
+      },
+      {
+        "type": "STRING",
         "value": "comptime"
       },
       {
@@ -9469,6 +9450,10 @@
       {
         "type": "STRING",
         "value": "guard"
+      },
+      {
+        "type": "STRING",
+        "value": "match"
       },
       {
         "type": "STRING",

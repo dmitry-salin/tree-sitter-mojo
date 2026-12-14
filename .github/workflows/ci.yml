@@ -53,6 +53,8 @@ jobs:
         with:
           files: |
             examples/**/*.py
+          invalid-files: |
+            examples/python3.8_grammar.py
   query:
     name: Validate queries
     uses: neovim-treesitter/.github/.github/workflows/self-contained-validate.yml@main

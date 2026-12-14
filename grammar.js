@@ -16,9 +16,11 @@ const MOJO_GLOBAL_KEYWORDS = [
   '__extension',
   '__generator_type',
   '__mlir_region',
+  'case',
   'comptime',
   'enum',
   'guard',
+  'match',
   'ref',
   'struct',
   'trait',
@@ -107,7 +109,6 @@ export default grammar({
   ],
 
   conflicts: $ => [
-    [$.match_statement, $._primary],
     [$.argument, $._flexible_expression],
     [$.pattern, $.primary_expression],
     [$.pattern, $._primary],
@@ -205,7 +206,6 @@ export default grammar({
     $._expressions,
     $._atom,
     $._dotted_mlir_identifier,
-    $._identifier,
     $._any_identifier,
   ],
 
@@ -993,7 +993,7 @@ export default grammar({
 
     keyword_argument: $ =>
       seq(
-        field('name', $._identifier),
+        field('name', $.identifier),
         '=',
         field('value', choice($.mlir_attr, $.expression)),
       ),
@@ -1170,7 +1170,7 @@ export default grammar({
         $.member_access,
         $.subscript,
         $.escaped_identifier,
-        $._identifier,
+        $.identifier,
         $.underscore,
       ),
 
@@ -1500,7 +1500,7 @@ export default grammar({
         $.integer,
         $.float,
         $.escaped_identifier,
-        $._identifier,
+        $.identifier,
         $.true,
         $.false,
         $.none,
@@ -1623,7 +1623,6 @@ export default grammar({
     _dotted_mlir_identifier: $ =>
       alias($.dotted_any_identifier, $.dotted_mlir_identifier),
 
-    _identifier: $ => choice($.identifier, alias('match', $.identifier)),
     _any_identifier: $ => reserved('any_identifier', $.identifier),
 
     // -----------------------------------------------------------------------

@@ -735,9 +735,9 @@ Scope: `with` statement with walrus operator
 
 # Without parentheses, a conflict arises between `walrus` and the `as` pattern
 
-with (match := open("file.txt")) as f:
+with (file := open("file.txt")) as f:
     # content = f.read()
-    content = match.read()
+    content = file.read()
 
 --------------------------------------------------------------------------------
 
