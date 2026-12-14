@@ -231,7 +231,6 @@ export default grammar({
       choice(
         $.module_import_statement,
         $.selective_import_statement,
-        $.future_import_statement,
         $.assert_statement,
         $.return_statement,
         $.del_statement,
@@ -254,20 +253,17 @@ export default grammar({
         'from',
         field('module', choice($.import, $.relative_import)),
         'import',
-        choice($._future_import, $.wildcard_import),
+        choice($.import_list, $.wildcard_import),
       ),
 
-    future_import_statement: $ =>
-      seq('from', '__future__', 'import', $._future_import),
-
-    _future_import: $ => choice($._import_list, seq('(', $._import_list, ')')),
+    import_list: $ => choice($._import_list, seq('(', $._import_list, ')')),
     _import_list: $ => trailingCommaSep($._absolute_import),
+    _absolute_import: $ => choice($.import, $.aliased_import),
 
     wildcard_import: _ => '*',
     import: $ => $._import,
     aliased_import: $ => seq($._import, $._alias),
     relative_import: $ => seq($.import_prefix, optional($._import)),
-    _absolute_import: $ => choice($.import, $.aliased_import),
 
     import_prefix: _ => token(repeat1('.')),
     _import: $ => field('name', $.dotted_escaped_identifier),

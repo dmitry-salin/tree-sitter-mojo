@@ -727,8 +727,7 @@
         (identifier) @module))
   ])
 
-((selective_import_statement
-  "import"
+((import_list
   [
     (import
       name: (dotted_escaped_identifier
@@ -776,8 +775,7 @@
 ]
   (#any-of? @type.builtin "SIMD" "Reflected"))
 
-((selective_import_statement
-  "import"
+((import_list
   [
     (import
       name: (dotted_escaped_identifier

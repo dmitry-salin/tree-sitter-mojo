@@ -1110,10 +1110,6 @@
           "named": true
         },
         {
-          "type": "future_import_statement",
-          "named": true
-        },
-        {
           "type": "global_statement",
           "named": true
         },
@@ -3428,25 +3424,6 @@
     }
   },
   {
-    "type": "future_import_statement",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "aliased_import",
-          "named": true
-        },
-        {
-          "type": "import",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "generator_expression",
     "named": true,
     "fields": {
@@ -3779,6 +3756,25 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "import_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "aliased_import",
+          "named": true
+        },
+        {
+          "type": "import",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5273,10 +5269,6 @@
           "named": true
         },
         {
-          "type": "future_import_statement",
-          "named": true
-        },
-        {
           "type": "global_statement",
           "named": true
         },
@@ -6006,15 +5998,11 @@
       }
     },
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
         {
-          "type": "aliased_import",
-          "named": true
-        },
-        {
-          "type": "import",
+          "type": "import_list",
           "named": true
         },
         {
@@ -7175,10 +7163,6 @@
   },
   {
     "type": "__extension",
-    "named": false
-  },
-  {
-    "type": "__future__",
     "named": false
   },
   {

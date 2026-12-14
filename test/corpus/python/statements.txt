@@ -49,9 +49,10 @@ from ..a import b as d
     module: (import
       name: (dotted_escaped_identifier
         (identifier)))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
   (selective_import_statement
     module: (import
       name: (dotted_escaped_identifier
@@ -61,49 +62,55 @@ from ..a import b as d
     module: (import
       name: (dotted_escaped_identifier
         (identifier)))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier)))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
   (selective_import_statement
     module: (import
       name: (dotted_escaped_identifier
         (identifier)
         (identifier)))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
   (selective_import_statement
     module: (relative_import
       (import_prefix))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
   (selective_import_statement
     module: (relative_import
       (import_prefix))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
   (selective_import_statement
     module: (relative_import
       (import_prefix)
       name: (dotted_escaped_identifier
         (identifier)))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
   (selective_import_statement
     module: (relative_import
       (import_prefix)
       name: (dotted_escaped_identifier
         (identifier)))
-    (aliased_import
-      name: (dotted_escaped_identifier
-        (identifier))
-      alias: (identifier))))
+    (import_list
+      (aliased_import
+        name: (dotted_escaped_identifier
+          (identifier))
+        alias: (identifier)))))
 
 ================================================================================
 Import: future
@@ -117,27 +124,39 @@ from __future__ import (absolute_import, division, print_function,
 --------------------------------------------------------------------------------
 
 (module
-  (future_import_statement
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
-  (future_import_statement
-    (import
-      name: (dotted_escaped_identifier
-        (identifier))))
-  (future_import_statement
-    (import
+  (selective_import_statement
+    module: (import
       name: (dotted_escaped_identifier
         (identifier)))
-    (import
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
+  (selective_import_statement
+    module: (import
       name: (dotted_escaped_identifier
         (identifier)))
-    (import
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))))
+  (selective_import_statement
+    module: (import
       name: (dotted_escaped_identifier
         (identifier)))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier)))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier)))
+      (import
+        name: (dotted_escaped_identifier
+          (identifier))))))
 
 ================================================================================
 Assert statements

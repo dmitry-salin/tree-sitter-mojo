@@ -15,9 +15,10 @@ from `package.with.dots`.subpackage.`module.with.dots` import foo
         (identifier)
         (escaped_identifier
           (escaped_identifier_content))))
-    (import
-      name: (dotted_escaped_identifier
-        (identifier)))))
+    (import_list
+      (import
+        name: (dotted_escaped_identifier
+          (identifier))))))
 
 ================================================================================
 Import: decorators
@@ -37,18 +38,19 @@ from .src import INLINED_ALIAS, inlined_func, InlinedStruct, HiddenStruct
         (import_prefix)
         name: (dotted_escaped_identifier
           (identifier)))
-      (import
-        name: (dotted_escaped_identifier
-          (identifier)))
-      (import
-        name: (dotted_escaped_identifier
-          (identifier)))
-      (import
-        name: (dotted_escaped_identifier
-          (identifier)))
-      (import
-        name: (dotted_escaped_identifier
-          (identifier))))))
+      (import_list
+        (import
+          name: (dotted_escaped_identifier
+            (identifier)))
+        (import
+          name: (dotted_escaped_identifier
+            (identifier)))
+        (import
+          name: (dotted_escaped_identifier
+            (identifier)))
+        (import
+          name: (dotted_escaped_identifier
+            (identifier)))))))
 
 ================================================================================
 Comptime: where clause

@@ -82,10 +82,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "future_import_statement"
-        },
-        {
-          "type": "SYMBOL",
           "name": "assert_statement"
         },
         {
@@ -221,7 +217,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_future_import"
+              "name": "import_list"
             },
             {
               "type": "SYMBOL",
@@ -231,28 +227,7 @@
         }
       ]
     },
-    "future_import_statement": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "from"
-        },
-        {
-          "type": "STRING",
-          "value": "__future__"
-        },
-        {
-          "type": "STRING",
-          "value": "import"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_future_import"
-        }
-      ]
-    },
-    "_future_import": {
+    "import_list": {
       "type": "CHOICE",
       "members": [
         {
@@ -315,6 +290,19 @@
         }
       ]
     },
+    "_absolute_import": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "import"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "aliased_import"
+        }
+      ]
+    },
     "wildcard_import": {
       "type": "STRING",
       "value": "*"
@@ -354,19 +342,6 @@
               "type": "BLANK"
             }
           ]
-        }
-      ]
-    },
-    "_absolute_import": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "import"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "aliased_import"
         }
       ]
     },
