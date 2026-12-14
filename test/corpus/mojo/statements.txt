@@ -2393,6 +2393,60 @@ def main():
         arguments: (arguments)))))
 
 ================================================================================
+Function: hard keyword as a method name
+================================================================================
+
+struct Foo:
+    def del():
+        pass
+
+    def from():
+        pass
+
+    def guard():
+        pass
+
+trait Bar:
+    def try():
+        pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (struct_declaration
+    (struct_header
+      name: (identifier))
+    body: (block
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters))
+        body: (block
+          (pass_statement)))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters))
+        body: (block
+          (pass_statement)))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters))
+        body: (block
+          (pass_statement)))))
+  (trait_declaration
+    (trait_header
+      name: (identifier))
+    body: (block
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters))
+        body: (block
+          (pass_statement))))))
+
+================================================================================
 Closure: capture list
 ================================================================================
 

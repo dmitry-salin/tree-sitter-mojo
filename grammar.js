@@ -471,7 +471,8 @@ export default grammar({
       seq(
         optional($._async),
         'def',
-        $._comptime_parameter,
+        field('name', choice($._any_identifier, $.escaped_identifier)),
+        field('parameters', optional($.parameters_declaration)),
         field('arguments', $.callable_parameters),
         field('effects', optional($.function_effects)),
         field('captures', optional($.capture_parameters)),
