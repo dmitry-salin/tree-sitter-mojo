@@ -632,17 +632,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "comptime"
-            },
-            {
-              "type": "STRING",
-              "value": "type"
-            }
-          ]
+          "type": "STRING",
+          "value": "comptime"
         },
         {
           "type": "CHOICE",

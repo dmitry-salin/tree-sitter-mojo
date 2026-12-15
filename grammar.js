@@ -296,7 +296,7 @@ export default grammar({
 
     comptime_statement: $ =>
       seq(
-        choice('comptime', 'type'),
+        'comptime',
         choice(
           field('left', $.constrained_comptime_parameter),
           seq(
