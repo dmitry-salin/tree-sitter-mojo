@@ -584,8 +584,7 @@
 ((decorator
   (call
     function: (identifier) @attribute.builtin))
-  (#any-of? @attribute.builtin
-    "align" "always_inline" "deprecated" "explicit_destroy" "export" "inline"))
+  (#any-of? @attribute.builtin "align" "always_inline" "deprecated" "export" "inline"))
 
 ((decorator
   (member_access
