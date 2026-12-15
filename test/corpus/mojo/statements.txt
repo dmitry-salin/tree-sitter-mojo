@@ -9,7 +9,7 @@ from `package.with.dots`.subpackage.`module.with.dots` import foo
 (module
   (selective_import_statement
     module: (import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (escaped_identifier
           (escaped_identifier_content))
         (identifier)
@@ -17,7 +17,7 @@ from `package.with.dots`.subpackage.`module.with.dots` import foo
           (escaped_identifier_content))))
     (import_list
       (import
-        name: (dotted_escaped_identifier
+        name: (dotted_identifier
           (identifier))))))
 
 ================================================================================
@@ -36,20 +36,20 @@ from .src import INLINED_ALIAS, inlined_func, InlinedStruct, HiddenStruct
     declaration: (selective_import_statement
       module: (relative_import
         (import_prefix)
-        name: (dotted_escaped_identifier
+        name: (dotted_identifier
           (identifier)))
       (import_list
         (import
-          name: (dotted_escaped_identifier
+          name: (dotted_identifier
             (identifier)))
         (import
-          name: (dotted_escaped_identifier
+          name: (dotted_identifier
             (identifier)))
         (import
-          name: (dotted_escaped_identifier
+          name: (dotted_identifier
             (identifier)))
         (import
-          name: (dotted_escaped_identifier
+          name: (dotted_identifier
             (identifier)))))))
 
 ================================================================================
@@ -657,8 +657,7 @@ guard case .some(_) = optional;
     condition: (identifier)
     condition: (conditional_case_clause
       (struct_pattern
-        (dotted_identifier
-          (identifier))
+        (identifier)
         (keyword_pattern
           (identifier)
           (identifier)))
@@ -681,8 +680,7 @@ guard case .some(_) = optional;
       (identifier))
     condition: (conditional_case_clause
       (struct_pattern
-        (dotted_identifier
-          (identifier))
+        (identifier)
         (keyword_pattern
           (identifier)
           (identifier)))

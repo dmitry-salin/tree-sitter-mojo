@@ -751,8 +751,7 @@ match event.get():
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (tuple_pattern
@@ -767,8 +766,7 @@ match event.get():
       alternative: (case_clause
         (or_pattern
           (struct_pattern
-            (dotted_identifier
-              (identifier))
+            (identifier)
             (keyword_pattern
               (identifier)
               (string
@@ -776,8 +774,7 @@ match event.get():
                 (string_content)
                 (string_end))))
           (struct_pattern
-            (dotted_identifier
-              (identifier))))
+            (identifier)))
         consequence: (block
           (member_access
             value: (identifier)
@@ -786,8 +783,7 @@ match event.get():
               arguments: (arguments)))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (string
@@ -803,8 +799,7 @@ match event.get():
           (ellipsis)))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier)))
+          (identifier))
         consequence: (block
           (pass_statement)
           (comment)))
@@ -842,8 +837,7 @@ match event.get():
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (tuple_pattern
             (identifier)
             (identifier)))
@@ -876,8 +870,7 @@ match event.get():
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (tuple_pattern
             (identifier)
             (identifier))
@@ -896,8 +889,7 @@ match event.get():
               (identifier)))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier)))
+          (identifier))
         consequence: (block
           (pass_statement)
           (comment))))))
@@ -1064,8 +1056,7 @@ for action in actions:
                   (string_content)
                   (string_end))
                 value: (struct_pattern
-                  (dotted_identifier
-                    (identifier))
+                  (identifier)
                   (identifier)))
               (key_value_pair_pattern
                 key: (string
@@ -1073,8 +1064,7 @@ for action in actions:
                   (string_content)
                   (string_end))
                 value: (struct_pattern
-                  (dotted_identifier
-                    (identifier))
+                  (identifier)
                   (identifier))))
             consequence: (block
               (member_access
@@ -1097,8 +1087,7 @@ for action in actions:
                   (string_content)
                   (string_end))
                 value: (struct_pattern
-                  (dotted_identifier
-                    (identifier))
+                  (identifier)
                   (identifier))))
             consequence: (block
               (member_access
@@ -1115,8 +1104,7 @@ for action in actions:
                   (string_content)
                   (string_end))
                 value: (struct_pattern
-                  (dotted_identifier
-                    (identifier))
+                  (identifier)
                   (identifier)))
               (key_value_pair_pattern
                 key: (string
@@ -1187,7 +1175,16 @@ match x:
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
+          (identifier))
+        (comment)
+        consequence: (block
+          (call
+            function: (identifier)
+            arguments: (arguments))))
+      alternative: (case_clause
+        (struct_pattern
+          (identifier)
+          (dotted_any_identifier
             (identifier)))
         (comment)
         consequence: (block
@@ -1196,18 +1193,7 @@ match x:
             arguments: (arguments))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier)
-            (identifier)))
-        (comment)
-        consequence: (block
-          (call
-            function: (identifier)
-            arguments: (arguments))))
-      alternative: (case_clause
-        (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (signed_number
             (integer))
           (signed_number
@@ -1221,8 +1207,7 @@ match x:
             arguments: (arguments))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (signed_number
@@ -1242,8 +1227,7 @@ match x:
             arguments: (arguments))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (signed_number
             (integer))
           (keyword_pattern
@@ -1265,8 +1249,7 @@ match x:
             arguments: (arguments))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (signed_number
             (integer))
           (signed_number
@@ -1280,8 +1263,7 @@ match x:
             arguments: (arguments))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (signed_number
@@ -1301,8 +1283,7 @@ match x:
             arguments: (arguments))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (signed_number
             (integer))
           (keyword_pattern

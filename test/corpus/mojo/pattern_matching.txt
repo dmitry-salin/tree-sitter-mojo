@@ -448,8 +448,7 @@ match values:
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (identifier))
@@ -463,8 +462,7 @@ match values:
             right: (integer))))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (identifier))
@@ -503,8 +501,7 @@ match values:
         (enumlike_case_pattern
           (identifier)
           payload: (struct_pattern
-            (dotted_identifier
-              (identifier))
+            (identifier)
             (keyword_pattern
               (identifier)
               (signed_number
@@ -525,8 +522,7 @@ match values:
         (enumlike_case_pattern
           (identifier)
           payload: (struct_pattern
-            (dotted_identifier
-              (identifier))
+            (identifier)
             (keyword_pattern
               (identifier)
               (identifier))
@@ -1008,8 +1004,7 @@ match values:
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (signed_number
@@ -1029,8 +1024,7 @@ match values:
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (identifier))
@@ -1111,8 +1105,8 @@ match values:
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier)
+          (identifier)
+          (dotted_any_identifier
             (identifier))
           (identifier))
         consequence: (block
@@ -1250,8 +1244,8 @@ match values:
           (pass_statement)))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier)
+          (identifier)
+          (dotted_any_identifier
             (identifier))
           (identifier)
           (underscore))
@@ -1333,8 +1327,7 @@ match values:
     body: (block
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (signed_number
@@ -1347,8 +1340,7 @@ match values:
           (pass_statement)))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (identifier))
@@ -1360,8 +1352,7 @@ match values:
           (pass_statement)))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (signed_number
@@ -1373,8 +1364,7 @@ match values:
           (pass_statement)))
       alternative: (case_clause
         (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (identifier))
@@ -1498,16 +1488,14 @@ match values:
       alternative: (case_clause
         (list_pattern
           (struct_pattern
-            (dotted_identifier
-              (identifier))
+            (identifier)
             (keyword_pattern
               (identifier)
               (signed_number
                 (integer))))
           (splat_pattern
             (struct_pattern
-              (dotted_identifier
-                (identifier))
+              (identifier)
               (keyword_pattern
                 (identifier)
                 (identifier))
@@ -1515,8 +1503,7 @@ match values:
                 (identifier)
                 (underscore))))
           (struct_pattern
-            (dotted_identifier
-              (identifier))
+            (identifier)
             (keyword_pattern
               (identifier)
               (identifier))))
@@ -1806,8 +1793,7 @@ else:
       (enumlike_case_pattern
         (identifier)
         payload: (struct_pattern
-          (dotted_identifier
-            (identifier))
+          (identifier)
           (keyword_pattern
             (identifier)
             (signed_number
@@ -1823,8 +1809,7 @@ else:
         (enumlike_case_pattern
           (identifier)
           payload: (struct_pattern
-            (dotted_identifier
-              (identifier))
+            (identifier)
             (keyword_pattern
               (identifier)
               (identifier))

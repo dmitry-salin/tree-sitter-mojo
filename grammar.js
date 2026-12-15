@@ -123,7 +123,7 @@ export default grammar({
     [$._parameterized_ref_conv, $._ref_conv],
     [$.parameter_decl, $._primary],
     [$.variadic_parameter_decl, $._primary],
-    [$._mlir_parameter, $.dotted_any_identifier],
+    [$._mlir_parameter, $.dotted_mlir_identifier],
     [$.variadic_parameter, $.primary_expression],
     [$.parameter, $._primary],
     [$._non_composite_parameter, $._primary],
@@ -160,6 +160,8 @@ export default grammar({
       $.ternary_conditional,
       $.walrus_operator,
     ],
+
+    ['any_identifier', 'identifier'],
   ],
 
   supertypes: $ => [
@@ -199,14 +201,12 @@ export default grammar({
     $._constraint,
     $._constraint_parameter,
     $._declaration_convention,
-    $._enumlike_case_identifier,
     $._comprehension_clauses,
     $._collection_element,
     $._f_expression,
     $._expressions,
     $._atom,
-    $._dotted_mlir_identifier,
-    $._any_identifier,
+    $._mlir_identifier,
   ],
 
   reserved: {
@@ -266,8 +266,8 @@ export default grammar({
     relative_import: $ => seq($.import_prefix, optional($._import)),
 
     import_prefix: _ => token(repeat1('.')),
-    _import: $ => field('name', $.dotted_escaped_identifier),
-    _alias: $ => seq('as', field('alias', $.identifier)),
+    _import: $ => field('name', $.dotted_identifier),
+    _alias: $ => seq('as', field('alias', $._identifier)),
 
     assert_statement: $ =>
       seq(optional('comptime'), 'assert', commaSep($.expression)),
@@ -288,8 +288,8 @@ export default grammar({
     break_statement: _ => prec.left('break'),
     continue_statement: _ => prec.left('continue'),
 
-    global_statement: $ => seq('global', commaSep($.identifier)),
-    nonlocal_statement: $ => seq('nonlocal', commaSep($.identifier)),
+    global_statement: $ => seq('global', commaSep($._identifier)),
+    nonlocal_statement: $ => seq('nonlocal', commaSep($._identifier)),
 
     expression_statement: $ =>
       choice($.assignment, $.augmented_assignment, $.yield, $._expressions),
@@ -471,7 +471,7 @@ export default grammar({
       seq(
         optional($._async),
         'def',
-        field('name', choice($._any_identifier, $.escaped_identifier)),
+        field('name', $._any_identifier),
         field('parameters', optional($.parameters_declaration)),
         field('arguments', $.callable_parameters),
         field('effects', optional($.function_effects)),
@@ -498,7 +498,7 @@ export default grammar({
         ')',
       ),
 
-    _access: $ => seq($._access_conv, choice($.member_access, $.identifier)),
+    _access: $ => seq($._access_conv, choice($.member_access, $._identifier)),
     _access_conv: $ => choice('imm', 'mut', 'none'),
 
     _function_return_type: $ =>
@@ -531,7 +531,7 @@ export default grammar({
       seq($.extension_header, ':', field('body', $._suite)),
 
     extension_header: $ =>
-      seq(choice('__extension', 'extension'), field('name', $.identifier)),
+      seq(choice('__extension', 'extension'), field('name', $._identifier)),
 
     enumlike_declaration: $ =>
       seq($.enumlike_header, ':', field('body', $._suite)),
@@ -539,12 +539,10 @@ export default grammar({
     enumlike_header: $ =>
       seq(choice('__enum', '__union', 'enum', 'union'), $._any_struct_header),
 
-    enumlike_case: $ =>
-      seq('case', choice($._enumlike_case_identifier, $._union_case)),
-
+    enumlike_case: $ => seq('case', choice($._identifier, $._union_case)),
     _union_case: $ =>
       seq(
-        $._enumlike_case_identifier,
+        $._identifier,
         '(',
         optional(field('payload', trailingCommaSep($._standalone_parameter))),
         ')',
@@ -554,7 +552,7 @@ export default grammar({
     trait_header: $ =>
       seq(
         'trait',
-        field('name', $.identifier),
+        field('name', $._identifier),
         field('refinement', optional($.conformance)),
       ),
 
@@ -752,8 +750,7 @@ export default grammar({
       seq($._parameter_decl, '=', field('default', $.expression)),
 
     parameter_decl: $ => $._parameter_decl,
-    _parameter_decl: $ =>
-      field('name', choice($.identifier, $.escaped_identifier)),
+    _parameter_decl: $ => field('name', $._identifier),
 
     variadic_parameter_decl: $ => $._variadic_parameter_decl,
     _variadic_parameter_decl: $ => seq(choice('*', '**'), $._parameter_decl),
@@ -807,7 +804,7 @@ export default grammar({
     _mlir_op_parameters: $ =>
       seq(
         '.',
-        seq('`', $._dotted_mlir_identifier, '`'),
+        seq('`', $.dotted_mlir_identifier, '`'),
         field('parameters', optional($.mlir_op_parameters)),
       ),
 
@@ -831,7 +828,7 @@ export default grammar({
       seq(
         choice('__mlir_attr', '__mlir_deferred_attr'),
         choice(
-          seq('.', choice($._mlir_attr_escaped_parameters, $.identifier)),
+          seq('.', choice($._mlir_attr_escaped_parameters, $._mlir_identifier)),
           seq('[', trailingCommaSep($.mlir_attr_parameter), ']'),
         ),
       ),
@@ -854,7 +851,7 @@ export default grammar({
       seq(
         choice('__mlir_type', '__mlir_deferred_type'),
         choice(
-          seq('.', choice($._mlir_type_escaped_parameters, $.identifier)),
+          seq('.', choice($._mlir_type_escaped_parameters, $._mlir_identifier)),
           seq('[', trailingCommaSep($.mlir_type_parameter), ']'),
         ),
       ),
@@ -875,7 +872,7 @@ export default grammar({
       ),
 
     _mlir_parameter: $ =>
-      choice($.integer, $._dotted_mlir_identifier, $._any_identifier),
+      choice($.integer, $.dotted_mlir_identifier, $._mlir_identifier),
 
     // -----------------------------------------------------------------------
     // Parameters
@@ -923,7 +920,7 @@ export default grammar({
         choice($._non_composite_parameter, $._parameter_member),
       ),
 
-    parameter: $ => choice($.identifier, $.self),
+    parameter: $ => choice($._identifier, $.self),
     _non_composite_parameter: $ =>
       choice($.parameter, alias($.subscript, $.generic_parameter)),
 
@@ -993,7 +990,7 @@ export default grammar({
 
     keyword_argument: $ =>
       seq(
-        field('name', $.identifier),
+        field('name', $._identifier),
         '=',
         field('value', choice($.mlir_attr, $.expression)),
       ),
@@ -1099,7 +1096,7 @@ export default grammar({
     _initializer_arguments_pattern: $ =>
       trailingCommaSep(choice($._case_pattern, $.keyword_pattern)),
 
-    keyword_pattern: $ => seq($.identifier, '=', $._pattern),
+    keyword_pattern: $ => seq($._identifier, '=', $._pattern),
 
     dictionary_pattern: $ =>
       seq('{', optional($._dictionary_elements_pattern), '}'),
@@ -1112,37 +1109,31 @@ export default grammar({
 
     struct_pattern: $ =>
       seq(
-        $.dotted_identifier,
+        $._identifier,
+        optional(seq('.', $.dotted_any_identifier)),
         '(',
         optional($._initializer_arguments_pattern),
         ')',
       ),
 
     enumlike_case_pattern: $ =>
-      seq('.', choice($._enumlike_case_identifier, $._union_case_pattern)),
-
-    _enumlike_case_identifier: $ =>
-      choice($.escaped_identifier, $._any_identifier),
+      seq('.', choice($._any_identifier, $._union_case_pattern)),
 
     _union_case_pattern: $ =>
-      seq(
-        $._enumlike_case_identifier,
-        '(',
-        optional($._union_payloads_pattern),
-        ')',
-      ),
+      seq($._any_identifier, '(', optional($._union_payloads_pattern), ')'),
     _union_payloads_pattern: $ =>
       field('payload', trailingCommaSep($._case_pattern)),
 
-    member_access_pattern: $ => seq($.identifier, '.', $.dotted_any_identifier),
+    member_access_pattern: $ =>
+      seq($._identifier, '.', $.dotted_any_identifier),
 
     _identifier_pattern: $ =>
-      seq(optional($._declaration_convention), $.identifier),
+      seq(optional($._declaration_convention), $._identifier),
 
     splat_pattern: $ =>
       seq(
         choice('*', '**'),
-        choice($.struct_pattern, $.identifier, $.underscore),
+        choice($.struct_pattern, $._identifier, $.underscore),
       ),
 
     complex_literal_pattern: $ =>
@@ -1169,8 +1160,7 @@ export default grammar({
         $.list_splat_pattern,
         $.member_access,
         $.subscript,
-        $.escaped_identifier,
-        $.identifier,
+        $._identifier,
         $.underscore,
       ),
 
@@ -1436,14 +1426,7 @@ export default grammar({
       ),
 
     _inferred_member_access: $ => repeat1(seq('.', field('member', $._member))),
-
-    _member: $ =>
-      choice(
-        $.member_call,
-        $.member_subscript,
-        $.escaped_identifier,
-        $._any_identifier,
-      ),
+    _member: $ => choice($.member_call, $.member_subscript, $._any_identifier),
 
     call: $ =>
       prec(
@@ -1499,8 +1482,7 @@ export default grammar({
         $.string,
         $.integer,
         $.float,
-        $.escaped_identifier,
-        $.identifier,
+        $._identifier,
         $.true,
         $.false,
         $.none,
@@ -1616,14 +1598,15 @@ export default grammar({
 
     identifier: _ => /[_\p{XID_Start}][_\p{XID_Continue}]*/,
     escaped_identifier: $ => seq('`', $.escaped_identifier_content, '`'),
-    dotted_identifier: $ => sep(prec.right($.identifier), '.'),
-    dotted_escaped_identifier: $ =>
-      sep(choice($.identifier, $.escaped_identifier), '.'),
+    dotted_identifier: $ => sep($._identifier, '.'),
+    dotted_mlir_identifier: $ => sep($._mlir_identifier, '.'),
     dotted_any_identifier: $ => sep($._any_identifier, '.'),
-    _dotted_mlir_identifier: $ =>
-      alias($.dotted_any_identifier, $.dotted_mlir_identifier),
 
-    _any_identifier: $ => reserved('any_identifier', $.identifier),
+    _identifier: $ =>
+      prec('identifier', choice($.identifier, $.escaped_identifier)),
+    _mlir_identifier: $ => reserved('any_identifier', $.identifier),
+    _any_identifier: $ =>
+      prec('any_identifier', choice($._mlir_identifier, $.escaped_identifier)),
 
     // -----------------------------------------------------------------------
     // Literals

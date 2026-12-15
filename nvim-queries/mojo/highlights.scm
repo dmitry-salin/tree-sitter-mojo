@@ -720,20 +720,20 @@
 (selective_import_statement
   module: [
     (import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @module))
     (relative_import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @module))
   ])
 
 ((import_list
   [
     (import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @type))
     (aliased_import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @type))
     (aliased_import
       alias: (identifier) @type)
@@ -743,10 +743,10 @@
 (module_import_statement
   module: [
     (import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @module))
     (aliased_import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @module)
       alias: (identifier) @module)
   ])
@@ -778,10 +778,10 @@
 ((import_list
   [
     (import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @type.builtin))
     (aliased_import
-      name: (dotted_escaped_identifier
+      name: (dotted_identifier
         (identifier) @type.builtin))
   ])
   (#any-of? @type.builtin "SIMD" "Reflected"))
