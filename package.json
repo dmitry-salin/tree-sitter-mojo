@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-mojo",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Mojo grammar for tree-sitter",
   "type": "module",
   "repository": "https://github.com/dmitry-salin/tree-sitter-mojo",
