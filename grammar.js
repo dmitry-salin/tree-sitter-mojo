@@ -889,9 +889,6 @@ export default grammar({
         $.underscore,
       ),
 
-    parameter_tuple: $ =>
-      seq('(', trailingCommaSep($._non_composite_parameter), ')'),
-
     parameter_union: $ =>
       seq(
         $._non_composite_parameter,
@@ -948,7 +945,6 @@ export default grammar({
     _constraint_parameter: $ =>
       choice(
         $.generator_type,
-        $.parameter_tuple,
         $.parameter_composition,
         $.variadic_parameter,
         $._return_parameter,
@@ -1274,7 +1270,6 @@ export default grammar({
       ),
 
     lambda: $ => seq($.lambda_signature, ':', field('body', $.expression)),
-
     lambda_signature: $ =>
       seq(
         'lambda',

@@ -312,10 +312,6 @@
         "named": true
       },
       {
-        "type": "parameter_tuple",
-        "named": true
-      },
-      {
         "type": "parameter_union",
         "named": true
       },
@@ -1910,10 +1906,6 @@
             "named": true
           },
           {
-            "type": "parameter_tuple",
-            "named": true
-          },
-          {
             "type": "parameter_union",
             "named": true
           },
@@ -2005,10 +1997,6 @@
           },
           {
             "type": "parameter_member",
-            "named": true
-          },
-          {
-            "type": "parameter_tuple",
             "named": true
           },
           {
@@ -2120,10 +2108,6 @@
             "named": true
           },
           {
-            "type": "parameter_tuple",
-            "named": true
-          },
-          {
             "type": "parameter_union",
             "named": true
           },
@@ -2195,10 +2179,6 @@
           },
           {
             "type": "parameter_member",
-            "named": true
-          },
-          {
-            "type": "parameter_tuple",
             "named": true
           },
           {
@@ -5803,25 +5783,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "parameter_tuple",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "generic_parameter",
-          "named": true
-        },
-        {
-          "type": "parameter",
-          "named": true
-        }
-      ]
     }
   },
   {
