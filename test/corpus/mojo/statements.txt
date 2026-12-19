@@ -940,6 +940,9 @@ with (file := open("file.txt")) as f:
 Function: generic declarations
 ================================================================================
 
+def no_parameters[]():
+    pass
+
 def generic[n: I = 5, *M: Z]():
     pass
 
@@ -988,6 +991,13 @@ def return_generic_with_attribute() -> I[v.r]:
 --------------------------------------------------------------------------------
 
 (module
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration)
+      arguments: (callable_parameters))
+    body: (block
+      (pass_statement)))
   (function_declaration
     (function_signature
       name: (identifier)

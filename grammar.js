@@ -120,6 +120,7 @@ export default grammar({
     [$.exception, $.primary_expression],
     [$.with_item, $._flexible_expression],
     [$.aliased_exception, $.primary_expression],
+    [$.parameters_declaration, $.list],
     [$._parameterized_ref_conv, $._ref_conv],
     [$.parameter_decl, $._primary],
     [$.variadic_parameter_decl, $._primary],
@@ -603,7 +604,7 @@ export default grammar({
       seq($._comptime_parameter, $._constraint),
 
     parameters_declaration: $ =>
-      seq('[', trailingCommaSep($.parameter_declaration), ']'),
+      seq('[', optional(trailingCommaSep($.parameter_declaration)), ']'),
 
     parameter_declaration: $ =>
       choice($._any_parameter_decl, $.infer_only_marker),
