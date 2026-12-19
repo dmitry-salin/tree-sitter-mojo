@@ -728,6 +728,144 @@ comptime guard enabled;
       (return_statement))))
 
 ================================================================================
+Try statement
+================================================================================
+
+try:
+    result = risky()
+except e:
+    handle(e)
+
+try:
+    operation()
+except e:
+    handle_error(e)
+else:
+    on_success()
+finally:
+    cleanup()
+
+try:
+    risky()
+except:
+    print("something went wrong")
+
+--------------------------------------------------------------------------------
+
+(module
+  (try_statement
+    body: (block
+      (assignment
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments))))
+    (except_clause
+      (exception
+        type: (parameter
+          (identifier)))
+      (block
+        (call
+          function: (identifier)
+          arguments: (arguments
+            (identifier))))))
+  (try_statement
+    body: (block
+      (call
+        function: (identifier)
+        arguments: (arguments)))
+    (except_clause
+      (exception
+        type: (parameter
+          (identifier)))
+      (block
+        (call
+          function: (identifier)
+          arguments: (arguments
+            (identifier)))))
+    (else_clause
+      body: (block
+        (call
+          function: (identifier)
+          arguments: (arguments))))
+    (finally_clause
+      (block
+        (call
+          function: (identifier)
+          arguments: (arguments)))))
+  (try_statement
+    body: (block
+      (call
+        function: (identifier)
+        arguments: (arguments)))
+    (except_clause
+      (block
+        (call
+          function: (identifier)
+          arguments: (arguments
+            (string
+              (string_start)
+              (string_content)
+              (string_end))))))))
+
+================================================================================
+Try statement: typed handlers
+================================================================================
+
+try:
+    var page = fetch()
+    save(page)
+except NetworkError as error:
+    print(t"network error {error.code}")
+except as error:
+    print(t"other error: {error}")
+
+--------------------------------------------------------------------------------
+
+(module
+  (try_statement
+    body: (block
+      (assignment
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments)))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier))))
+    (except_clause
+      (aliased_exception
+        type: (parameter
+          (identifier))
+        alias: (identifier))
+      (block
+        (call
+          function: (identifier)
+          arguments: (arguments
+            (string
+              (string_start)
+              (string_content)
+              (interpolation
+                expression: (member_access
+                  value: (identifier)
+                  member: (identifier)))
+              (string_end))))))
+    (except_clause
+      (aliased_exception
+        alias: (identifier))
+      (block
+        (call
+          function: (identifier)
+          arguments: (arguments
+            (string
+              (string_start)
+              (string_content)
+              (interpolation
+                expression: (identifier))
+              (string_end))))))))
+
+================================================================================
 Scope: `with` statement with walrus operator
 ================================================================================
 
