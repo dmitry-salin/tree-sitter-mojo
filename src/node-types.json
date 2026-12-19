@@ -4787,6 +4787,10 @@
             "named": true
           },
           {
+            "type": "concatenated_string",
+            "named": true
+          },
+          {
             "type": "dictionary",
             "named": true
           },
@@ -5809,6 +5813,10 @@
         "types": [
           {
             "type": "call",
+            "named": true
+          },
+          {
+            "type": "concatenated_string",
             "named": true
           },
           {

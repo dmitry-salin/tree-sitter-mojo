@@ -1407,7 +1407,10 @@ export default grammar({
       prec(
         'call',
         seq(
-          field('value', choice($.transfer_operator, $._primary)),
+          field(
+            'value',
+            choice($.transfer_operator, $._primary, $.concatenated_string),
+          ),
           $._inferred_member_access,
         ),
       ),

@@ -153,6 +153,150 @@ var n = SIMD[.int32, w]
           (identifier))))))
 
 ================================================================================
+Member access: format call on concatenated string
+================================================================================
+
+print(
+    "Hash difference check failed!\n"
+    "  Expected: > {} differing bits\n"
+    "  Got: {} differing bits at indices {}:{}\n"
+    "  Hash[{}] = {} ({})\n"
+    "  Hash[{}] = {} ({})\n"
+    "  XOR = {}\n"
+    "  Statistics over {} comparisons:\n"
+    "    Min diff: {} bits\n"
+    "    Max diff: {} bits\n"
+    "    Avg diff: {} bits".format(
+        upper_bound,
+        diff,
+        i,
+        j,
+        i,
+        hashes[i],
+        hex(hashes[i]),
+        j,
+        hashes[j],
+        hex(hashes[j]),
+        hex(hashes[i] * hashes[j]),
+        comparisons,
+        min_diff,
+        max_diff,
+        avg_diff,
+    )
+)
+
+--------------------------------------------------------------------------------
+
+(module
+  (call
+    function: (identifier)
+    arguments: (arguments
+      (member_access
+        value: (concatenated_string
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content
+              (escape_sequence))
+            (string_end))
+          (string
+            (string_start)
+            (string_content)
+            (string_end)))
+        member: (member_call
+          function: (identifier)
+          arguments: (arguments
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)
+            (subscript
+              value: (identifier)
+              parameters: (parameters
+                (parameter
+                  (identifier))))
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (subscript
+                  value: (identifier)
+                  parameters: (parameters
+                    (parameter
+                      (identifier))))))
+            (identifier)
+            (subscript
+              value: (identifier)
+              parameters: (parameters
+                (parameter
+                  (identifier))))
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (subscript
+                  value: (identifier)
+                  parameters: (parameters
+                    (parameter
+                      (identifier))))))
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (binary_operator
+                  left: (subscript
+                    value: (identifier)
+                    parameters: (parameters
+                      (parameter
+                        (identifier))))
+                  right: (subscript
+                    value: (identifier)
+                    parameters: (parameters
+                      (parameter
+                        (identifier)))))))
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)))))))
+
+================================================================================
 Operator: walrus
 ================================================================================
 
