@@ -3737,6 +3737,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "_function_type"
+        },
+        {
+          "type": "SYMBOL",
           "name": "named_parameter"
         },
         {

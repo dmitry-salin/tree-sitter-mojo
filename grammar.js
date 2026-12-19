@@ -788,7 +788,12 @@ export default grammar({
       ),
 
     conformance_parameter: $ =>
-      choice($.named_parameter, $.variadic_parameter, $._standalone_parameter),
+      choice(
+        $._function_type,
+        $.named_parameter,
+        $.variadic_parameter,
+        $._standalone_parameter,
+      ),
 
     // -----------------------------------------------------------------------
     // Where clause

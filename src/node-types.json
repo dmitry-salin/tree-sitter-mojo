@@ -68,6 +68,10 @@
         "named": true
       },
       {
+        "type": "function_type",
+        "named": true
+      },
+      {
         "type": "generic_parameter",
         "named": true
       },
@@ -85,6 +89,10 @@
       },
       {
         "type": "parameter_member",
+        "named": true
+      },
+      {
+        "type": "parenthesized_function_type",
         "named": true
       },
       {

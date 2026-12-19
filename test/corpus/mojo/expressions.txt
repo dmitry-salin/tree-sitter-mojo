@@ -671,6 +671,9 @@ comptime _fn_trait[dtype: DType] = ImplicitlyCopyable & Deinitable & (
     def[w: Int]() -> SIMD[dtype, w]
 )
 
+struct _ErrorEquals[E: Equatable, origin: ImmOrigin](def(E) -> Bool, Movable):
+    var _expected: Pointer[Self.E, Self.origin]
+
 --------------------------------------------------------------------------------
 
 (module
@@ -1197,7 +1200,41 @@ comptime _fn_trait[dtype: DType] = ImplicitlyCopyable & Deinitable & (
               (parameter
                 (identifier))
               (parameter
-                (identifier)))))))))
+                (identifier))))))))
+  (struct_declaration
+    (struct_header
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      conformance: (conformance
+        (function_type
+          arguments: (function_type_parameters
+            (parameter
+              (identifier)))
+          return_type: (parameter
+            (identifier)))
+        (parameter
+          (identifier))))
+    body: (block
+      (assignment
+        left: (constrained_lhs
+          (identifier)
+          constraint: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (parameter_member
+                value: (self)
+                member: (identifier))
+              (parameter_member
+                value: (self)
+                member: (identifier)))))))))
 
 ================================================================================
 Function: type expressions with trailing where clauses
