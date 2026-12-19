@@ -880,7 +880,7 @@ export default grammar({
       seq($._composable_parameter, repeat1(seq('&', $._composable_parameter))),
 
     _composable_parameter: $ =>
-      choice($._function_type, $._non_composite_parameter),
+      choice($._function_type, $._standalone_parameter),
 
     named_parameter: $ =>
       seq(

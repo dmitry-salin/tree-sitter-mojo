@@ -53,6 +53,26 @@ from .src import INLINED_ALIAS, inlined_func, InlinedStruct, HiddenStruct
             (identifier)))))))
 
 ================================================================================
+Comptime: parameter composition
+================================================================================
+
+comptime CUDA_OR_HIP = ACCELERATOR & (CUDA | HIP)
+
+--------------------------------------------------------------------------------
+
+(module
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (parameter_composition
+      (parameter
+        (identifier))
+      (parenthesized_expression
+        (binary_operator
+          left: (identifier)
+          right: (identifier))))))
+
+================================================================================
 Comptime: where clause
 ================================================================================
 

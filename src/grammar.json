@@ -4443,7 +4443,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_non_composite_parameter"
+          "name": "_standalone_parameter"
         }
       ]
     },

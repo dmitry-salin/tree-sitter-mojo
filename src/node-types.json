@@ -5569,6 +5569,10 @@
       "required": true,
       "types": [
         {
+          "type": "expression",
+          "named": true
+        },
+        {
           "type": "function_type",
           "named": true
         },
@@ -5577,7 +5581,15 @@
           "named": true
         },
         {
+          "type": "list_unpacking",
+          "named": true
+        },
+        {
           "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parameter_member",
           "named": true
         },
         {
