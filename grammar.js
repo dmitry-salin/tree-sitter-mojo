@@ -484,7 +484,7 @@ export default grammar({
     _function_effect: $ => choice($.raises, $.abi, $.accesses, $.thin),
 
     raises: $ =>
-      prec.right(
+      prec.left(
         seq('raises', field('error_type', optional($._standalone_parameter))),
       ),
 

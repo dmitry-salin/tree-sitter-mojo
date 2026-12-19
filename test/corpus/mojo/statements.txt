@@ -1480,6 +1480,9 @@ def run_action[
 def m(arg: ArgType) raises abi("C")-> ReturnType:
     pass
 
+def shifted(x: PythonObject) raises {var offset} -> PythonObject:
+    return Int(py=x) + offset
+
 def n() abi("C")-> ReturnType:
     pass
 
@@ -1631,6 +1634,31 @@ def test_refined_access_function_conversions():
         (identifier)))
     body: (block
       (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      effects: (function_effects
+        (raises))
+      captures: (capture_parameters
+        (capture_parameter
+          name: (identifier)))
+      return_type: (parameter
+        (identifier)))
+    body: (block
+      (return_statement
+        (binary_operator
+          left: (call
+            function: (identifier)
+            arguments: (arguments
+              (keyword_argument
+                name: (identifier)
+                value: (identifier))))
+          right: (identifier)))))
   (function_declaration
     (function_signature
       name: (identifier)
