@@ -272,8 +272,7 @@ export default grammar({
     assert_statement: $ =>
       seq(optional('comptime'), 'assert', commaSep($.expression)),
 
-    return_statement: $ =>
-      seq('return', optional(choice($.mlir_attr, $._expressions))),
+    return_statement: $ => seq('return', optional($._expressions)),
 
     del_statement: $ => seq('del', $._expressions),
 
@@ -775,13 +774,7 @@ export default grammar({
 
     _where_clauses: $ => repeat1($.where_clause),
     where_clause: $ =>
-      prec.right(
-        seq(
-          'where',
-          choice($.mlir_attr, $.expression),
-          optional($.where_else_clause),
-        ),
-      ),
+      prec.right(seq('where', $.expression, optional($.where_else_clause))),
 
     where_else_clause: $ =>
       seq(
@@ -881,13 +874,7 @@ export default grammar({
       seq('[', optional(trailingCommaSep($.parameter_expression)), ']'),
 
     parameter_expression: $ =>
-      choice(
-        $.mlir_attr,
-        $.named_parameter,
-        $._constraint_parameter,
-        $.slice,
-        $.underscore,
-      ),
+      choice($.named_parameter, $._constraint_parameter, $.slice, $.underscore),
 
     parameter_union: $ =>
       seq(
@@ -931,15 +918,13 @@ export default grammar({
       choice(
         $._function_type,
         $.generator_type,
-        $.mlir_attr,
         $.mlir_type,
         $.parameter_union,
         $.parameter_composition,
         $._standalone_parameter,
       ),
 
-    _parameter_rhs: $ =>
-      choice($.mlir_attr, $.mlir_type, $._standalone_parameter, $.slice),
+    _parameter_rhs: $ => choice($.mlir_type, $._standalone_parameter, $.slice),
 
     _constraint: $ => seq(':', field('constraint', $._constraint_parameter)),
     _constraint_parameter: $ =>
@@ -974,7 +959,6 @@ export default grammar({
     argument: $ =>
       choice(
         $.generator_type,
-        $.mlir_attr,
         $.list_unpacking,
         $.dictionary_unpacking,
         $.keyword_argument,
@@ -985,11 +969,7 @@ export default grammar({
     dictionary_unpacking: $ => seq('**', $.expression),
 
     keyword_argument: $ =>
-      seq(
-        field('name', $._identifier),
-        '=',
-        field('value', choice($.mlir_attr, $.expression)),
-      ),
+      seq(field('name', $._identifier), '=', field('value', $.expression)),
 
     // -----------------------------------------------------------------------
     // Assignment
@@ -1010,13 +990,7 @@ export default grammar({
 
     _declaration_convention: $ => choice('var', 'ref'),
     _lhs: $ => choice($._pattern_list, $.call),
-    _rhs: $ =>
-      choice(
-        $.mlir_attr,
-        $.assignment,
-        $.augmented_assignment,
-        $._f_expression,
-      ),
+    _rhs: $ => choice($.assignment, $.augmented_assignment, $._f_expression),
 
     augmented_assignment: $ =>
       seq(
@@ -1462,7 +1436,7 @@ export default grammar({
         seq(field('value', $._member), field('parameters', $.parameters)),
       ),
 
-    _primary: $ => choice($.call, $.mlir_op, $.subscript, $._atom),
+    _primary: $ => choice($.mlir_attr, $.call, $.mlir_op, $.subscript, $._atom),
     _atom: $ =>
       choice(
         $.list_comprehension,

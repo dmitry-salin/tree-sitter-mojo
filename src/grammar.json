@@ -437,17 +437,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "mlir_attr"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_expressions"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_expressions"
             },
             {
               "type": "BLANK"
@@ -3666,17 +3657,8 @@
             "value": "where"
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "mlir_attr"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "expression"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "expression"
           },
           {
             "type": "CHOICE",
@@ -4403,10 +4385,6 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "mlir_attr"
-        },
-        {
-          "type": "SYMBOL",
           "name": "named_parameter"
         },
         {
@@ -4613,10 +4591,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_attr"
-        },
-        {
-          "type": "SYMBOL",
           "name": "mlir_type"
         },
         {
@@ -4636,10 +4610,6 @@
     "_parameter_rhs": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "mlir_attr"
-        },
         {
           "type": "SYMBOL",
           "name": "mlir_type"
@@ -4801,10 +4771,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_attr"
-        },
-        {
-          "type": "SYMBOL",
           "name": "list_unpacking"
         },
         {
@@ -4866,17 +4832,8 @@
           "type": "FIELD",
           "name": "value",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "mlir_attr"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "expression"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "expression"
           }
         }
       ]
@@ -4987,10 +4944,6 @@
     "_rhs": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "mlir_attr"
-        },
         {
           "type": "SYMBOL",
           "name": "assignment"
@@ -7952,6 +7905,10 @@
     "_primary": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "mlir_attr"
+        },
         {
           "type": "SYMBOL",
           "name": "call"

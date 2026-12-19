@@ -659,6 +659,13 @@ comptime reduce_idx[
     +FromAndTo,
 ]
 
+comptime _LeafCountStep[T: Tree, kids: _MLIR.KGENParamListType[Int]]: Int = (
+    1 if ParameterList[kids].length
+    == 0 else __mlir_attr[
+        `#kgen.param_list.reduce<`, Int(0), `, `, kids, `, `, _Sum[...], `> : `, +Int
+    ]
+)
+
 def _cross_compilation() -> Bool:
     return __mlir_attr.`#kgen.param.expr<cross_compilation> : i1`
 
@@ -1097,6 +1104,68 @@ def _get_860m_target() -> _TargetType:
       (mlir_attr_parameter
         (unary_operator
           argument: (identifier)))))
+  (comptime_statement
+    left: (constrained_comptime_parameter
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter_member
+            value: (identifier)
+            member: (member_subscript
+              value: (identifier)
+              parameters: (parameters
+                (parameter
+                  (identifier)))))))
+      constraint: (parameter
+        (identifier)))
+    right: (parenthesized_expression
+      (ternary_conditional
+        (integer)
+        (comparison_operator
+          (member_access
+            value: (subscript
+              value: (identifier)
+              parameters: (parameters
+                (parameter
+                  (identifier))))
+            member: (identifier))
+          (integer))
+        (mlir_attr
+          (mlir_attr_parameter
+            (mlir_attr_prefix)
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)
+              (identifier))
+            (mlir_type_punctuation))
+          (mlir_attr_parameter
+            (call
+              function: (identifier)
+              arguments: (arguments
+                (integer))))
+          (mlir_attr_parameter
+            (mlir_type_punctuation))
+          (mlir_attr_parameter
+            (parameter
+              (identifier)))
+          (mlir_attr_parameter
+            (mlir_type_punctuation))
+          (mlir_attr_parameter
+            (generic_parameter
+              value: (identifier)
+              parameters: (parameters
+                (ellipsis))))
+          (mlir_attr_parameter
+            (mlir_type_punctuation)
+            (mlir_type_punctuation))
+          (mlir_attr_parameter
+            (unary_operator
+              argument: (identifier)))))))
   (function_declaration
     (function_signature
       name: (identifier)

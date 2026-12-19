@@ -22,10 +22,6 @@
       {
         "type": "list_unpacking",
         "named": true
-      },
-      {
-        "type": "mlir_attr",
-        "named": true
       }
     ]
   },
@@ -288,10 +284,6 @@
         "named": true
       },
       {
-        "type": "mlir_attr",
-        "named": true
-      },
-      {
         "type": "mlir_type",
         "named": true
       },
@@ -441,6 +433,10 @@
       },
       {
         "type": "member_access",
+        "named": true
+      },
+      {
+        "type": "mlir_attr",
         "named": true
       },
       {
@@ -832,10 +828,6 @@
             "named": true
           },
           {
-            "type": "mlir_attr",
-            "named": true
-          },
-          {
             "type": "yield",
             "named": true
           }
@@ -945,10 +937,6 @@
           },
           {
             "type": "list_unpacking",
-            "named": true
-          },
-          {
-            "type": "mlir_attr",
             "named": true
           },
           {
@@ -1305,6 +1293,10 @@
           },
           {
             "type": "list_comprehension",
+            "named": true
+          },
+          {
+            "type": "mlir_attr",
             "named": true
           },
           {
@@ -1690,10 +1682,6 @@
           },
           {
             "type": "list_unpacking",
-            "named": true
-          },
-          {
-            "type": "mlir_attr",
             "named": true
           },
           {
@@ -2338,10 +2326,6 @@
           },
           {
             "type": "list_unpacking",
-            "named": true
-          },
-          {
-            "type": "mlir_attr",
             "named": true
           },
           {
@@ -3583,6 +3567,10 @@
             "named": true
           },
           {
+            "type": "mlir_attr",
+            "named": true
+          },
+          {
             "type": "mlir_op",
             "named": true
           },
@@ -4195,10 +4183,6 @@
           {
             "type": "expression",
             "named": true
-          },
-          {
-            "type": "mlir_attr",
-            "named": true
           }
         ]
       }
@@ -4722,6 +4706,10 @@
           },
           {
             "type": "list_comprehension",
+            "named": true
+          },
+          {
+            "type": "mlir_attr",
             "named": true
           },
           {
@@ -5427,10 +5415,6 @@
             "named": true
           },
           {
-            "type": "mlir_attr",
-            "named": true
-          },
-          {
             "type": "mlir_type",
             "named": true
           },
@@ -5738,6 +5722,10 @@
             "named": true
           },
           {
+            "type": "mlir_attr",
+            "named": true
+          },
+          {
             "type": "mlir_op",
             "named": true
           },
@@ -5995,10 +5983,6 @@
         },
         {
           "type": "list_unpacking",
-          "named": true
-        },
-        {
-          "type": "mlir_attr",
           "named": true
         }
       ]
@@ -6440,6 +6424,10 @@
             "named": true
           },
           {
+            "type": "mlir_attr",
+            "named": true
+          },
+          {
             "type": "mlir_op",
             "named": true
           },
@@ -6854,10 +6842,6 @@
       "types": [
         {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "mlir_attr",
           "named": true
         },
         {
