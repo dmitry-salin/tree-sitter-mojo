@@ -4401,31 +4401,6 @@
         }
       ]
     },
-    "parameter_union": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_non_composite_parameter"
-        },
-        {
-          "type": "REPEAT1",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "|"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_non_composite_parameter"
-              }
-            ]
-          }
-        }
-      ]
-    },
     "parameter_composition": {
       "type": "SEQ",
       "members": [
@@ -4595,10 +4570,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "parameter_union"
-        },
-        {
-          "type": "SYMBOL",
           "name": "parameter_composition"
         },
         {
@@ -4672,10 +4643,6 @@
         {
           "type": "SYMBOL",
           "name": "mlir_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "parameter_union"
         },
         {
           "type": "SYMBOL",

@@ -876,12 +876,6 @@ export default grammar({
     parameter_expression: $ =>
       choice($.named_parameter, $._constraint_parameter, $.slice, $.underscore),
 
-    parameter_union: $ =>
-      seq(
-        $._non_composite_parameter,
-        repeat1(seq('|', $._non_composite_parameter)),
-      ),
-
     parameter_composition: $ =>
       seq($._composable_parameter, repeat1(seq('&', $._composable_parameter))),
 
@@ -919,7 +913,6 @@ export default grammar({
         $._function_type,
         $.generator_type,
         $.mlir_type,
-        $.parameter_union,
         $.parameter_composition,
         $._standalone_parameter,
       ),
@@ -936,12 +929,7 @@ export default grammar({
       ),
 
     _return_parameter: $ =>
-      choice(
-        $._function_type,
-        $.mlir_type,
-        $.parameter_union,
-        $._standalone_parameter,
-      ),
+      choice($._function_type, $.mlir_type, $._standalone_parameter),
 
     _standalone_parameter: $ =>
       choice(
