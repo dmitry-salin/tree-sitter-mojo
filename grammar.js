@@ -1520,32 +1520,24 @@ export default grammar({
     integer: _ =>
       token(
         choice(
-          seq(choice('0x', '0X'), repeat1(/_?[A-Fa-f0-9]+/), optional(/[Ll]/)),
-          seq(choice('0o', '0O'), repeat1(/_?[0-7]+/), optional(/[Ll]/)),
-          seq(choice('0b', '0B'), repeat1(/_?[0-1]+/), optional(/[Ll]/)),
-          seq(
-            repeat1(/[0-9]+_?/),
-            choice(
-              optional(/[Ll]/), // long numbers
-              optional(/[jJ]/), // complex numbers
-            ),
-          ),
+          /[1-9][0-9_]*/,
+          /0+[0_]*/,
+          /0[bB][01_]+/,
+          /0[oO][0-7_]+/,
+          /0[xX][0-9a-fA-F_]+/,
         ),
       ),
 
     float: _ => {
-      const digits = repeat1(/[0-9]+_?/);
-      const exponent = seq(/[eE][\+-]?/, digits);
+      const digitpart = /[0-9][0-9_]*/;
+      const exponent = seq(/[eE]/, optional(/[+-]/), digitpart);
+      const pointfloat = choice(
+        seq(optional(digitpart), '.', digitpart),
+        seq(digitpart, '.'),
+      );
 
       return token(
-        seq(
-          choice(
-            seq(digits, '.', optional(digits), optional(exponent)),
-            seq(optional(digits), '.', digits, optional(exponent)),
-            seq(digits, exponent),
-          ),
-          optional(/[jJ]/),
-        ),
+        choice(pointfloat, seq(choice(digitpart, pointfloat), exponent)),
       );
     },
 

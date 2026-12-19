@@ -1,0 +1,55 @@
+================================================================================
+Integers
+================================================================================
+
+42        # Decimal
+0xFF      # Hexadecimal (0x or 0X prefix)
+0o52      # Octal (0o or 0O prefix)
+0b101010  # Binary (0b or 0B prefix)
+
+1_000_000  # Readable grouping
+1__000_    # Also valid (consecutive and trailing underscores OK)
+
+--------------------------------------------------------------------------------
+
+(module
+  (integer)
+  (comment)
+  (integer)
+  (comment)
+  (integer)
+  (comment)
+  (integer)
+  (comment)
+  (integer)
+  (comment)
+  (integer)
+  (comment))
+
+================================================================================
+Floatss
+================================================================================
+
+1.0
+3.14159
+.5       # Fraction only (no integer part)
+2.       # Integer part with decimal point
+2.5e-3   # With exponent
+1E10     # Capital E works too
+
+1_000.000_5
+
+--------------------------------------------------------------------------------
+
+(module
+  (float)
+  (float)
+  (float)
+  (comment)
+  (float)
+  (comment)
+  (float)
+  (comment)
+  (float)
+  (comment)
+  (float))
