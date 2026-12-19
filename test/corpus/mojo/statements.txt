@@ -3457,6 +3457,9 @@ __extension SIMD:
     ) -> _SIMDStrategy[dtype, size]:
         return _SIMDStrategy[dtype, size](min=min, max=max)
 
+__extension SIMD(_SIMDMarker):
+    pass
+
 --------------------------------------------------------------------------------
 
 (module
@@ -3525,7 +3528,15 @@ __extension SIMD:
                     value: (identifier))
                   (keyword_argument
                     name: (identifier)
-                    value: (identifier)))))))))))
+                    value: (identifier))))))))))
+  (extension_declaration
+    (extension_header
+      name: (identifier)
+      conformance: (conformance
+        (parameter
+          (identifier))))
+    body: (block
+      (pass_statement))))
 
 ================================================================================
 EnumLike: declarations

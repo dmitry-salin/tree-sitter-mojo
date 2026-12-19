@@ -2200,6 +2200,34 @@
             "type": "SYMBOL",
             "name": "_identifier"
           }
+        },
+        {
+          "type": "FIELD",
+          "name": "conformance",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "conformance"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_where_clauses"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },

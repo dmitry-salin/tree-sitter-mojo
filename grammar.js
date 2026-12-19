@@ -543,7 +543,13 @@ export default grammar({
     extension_declaration: $ =>
       seq($.extension_header, ':', field('body', $._suite)),
 
-    extension_header: $ => seq('__extension', field('name', $._identifier)),
+    extension_header: $ =>
+      seq(
+        '__extension',
+        field('name', $._identifier),
+        field('conformance', optional($.conformance)),
+        optional($._where_clauses),
+      ),
 
     enumlike_declaration: $ =>
       seq($.enumlike_header, ':', field('body', $._suite)),
