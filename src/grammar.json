@@ -1035,18 +1035,6 @@
           "value": "for"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_declaration_convention"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "FIELD",
           "name": "left",
           "content": {
@@ -4805,64 +4793,47 @@
       ]
     },
     "assignment": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_declaration_convention"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "FIELD",
+          "name": "left",
+          "content": {
+            "type": "SYMBOL",
+            "name": "constrained_lhs"
+          }
         },
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
               "type": "FIELD",
               "name": "left",
               "content": {
-                "type": "SYMBOL",
-                "name": "constrained_lhs"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "constrained_lhs"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_lhs"
+                  }
+                ]
               }
             },
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "left",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "constrained_lhs"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "_lhs"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "STRING",
-                  "value": "="
-                },
-                {
-                  "type": "FIELD",
-                  "name": "right",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_rhs"
-                  }
-                }
-              ]
+              "type": "STRING",
+              "value": "="
+            },
+            {
+              "type": "FIELD",
+              "name": "right",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_rhs"
+              }
             }
           ]
         }
@@ -4878,19 +4849,6 @@
         {
           "type": "SYMBOL",
           "name": "_constraint"
-        }
-      ]
-    },
-    "_declaration_convention": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "var"
-        },
-        {
-          "type": "STRING",
-          "value": "ref"
         }
       ]
     },
@@ -5798,7 +5756,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "pattern"
+          "name": "_binding_pattern"
         }
       ]
     },
@@ -5807,7 +5765,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "pattern"
+          "name": "_binding_pattern"
         },
         {
           "type": "CHOICE",
@@ -5830,7 +5788,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "pattern"
+                        "name": "_binding_pattern"
                       }
                     ]
                   }
@@ -5850,6 +5808,40 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "_binding_pattern": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_declaration_convention"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pattern"
+        }
+      ]
+    },
+    "_declaration_convention": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "var"
+        },
+        {
+          "type": "STRING",
+          "value": "ref"
         }
       ]
     },
@@ -5940,25 +5932,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_declaration_convention"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "SYMBOL",
-              "name": "pattern"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_binding_pattern"
         },
         {
           "type": "REPEAT",
@@ -5970,25 +5945,8 @@
                 "value": ","
               },
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_declaration_convention"
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "pattern"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_binding_pattern"
               }
             ]
           }
@@ -6016,7 +5974,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "pattern"
+          "name": "_binding_pattern"
         }
       ]
     },

@@ -231,7 +231,7 @@ comptime is_value = not Self.is_tuple
         member: (identifier)))))
 
 ================================================================================
-Convention: variable declaration
+Convention: variable bindings
 ================================================================================
 
 var data = [1, 2, 3]
@@ -239,6 +239,8 @@ ref view = data
 
 for ref element in self:
     element = value.copy()
+
+_, var r = udivmod_unchecked(val, ShapeType.static_value)
 
 --------------------------------------------------------------------------------
 
@@ -262,7 +264,18 @@ for ref element in self:
           value: (identifier)
           member: (member_call
             function: (identifier)
-            arguments: (arguments)))))))
+            arguments: (arguments))))))
+  (assignment
+    left: (pattern_list
+      (underscore)
+      (identifier))
+    right: (call
+      function: (identifier)
+      arguments: (arguments
+        (identifier)
+        (member_access
+          value: (identifier)
+          member: (identifier))))))
 
 ================================================================================
 Assignment: function call on the left-hand side

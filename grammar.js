@@ -374,7 +374,6 @@ export default grammar({
       seq(
         optional(choice($._async, 'comptime')),
         'for',
-        optional($._declaration_convention),
         field('left', $._pattern_list),
         'in',
         field('right', $._expressions),
@@ -962,20 +961,16 @@ export default grammar({
     // Assignment
 
     assignment: $ =>
-      seq(
-        optional($._declaration_convention),
-        choice(
-          field('left', $.constrained_lhs),
-          seq(
-            field('left', choice($.constrained_lhs, $._lhs)),
-            '=',
-            field('right', $._rhs),
-          ),
+      choice(
+        field('left', $.constrained_lhs),
+        seq(
+          field('left', choice($.constrained_lhs, $._lhs)),
+          '=',
+          field('right', $._rhs),
         ),
       ),
     constrained_lhs: $ => seq($._lhs, $._constraint),
 
-    _declaration_convention: $ => choice('var', 'ref'),
     _lhs: $ => choice($._pattern_list, $.call),
     _rhs: $ => choice($.assignment, $.augmented_assignment, $._f_expression),
 
@@ -1107,8 +1102,11 @@ export default grammar({
     // -----------------------------------------------------------------------
     // Patterns
 
-    _pattern_list: $ => choice($.pattern_list, $.pattern),
-    pattern_list: $ => sep1($.pattern, ','),
+    _pattern_list: $ => choice($.pattern_list, $._binding_pattern),
+    pattern_list: $ => sep1($._binding_pattern, ','),
+
+    _binding_pattern: $ => seq(optional($._declaration_convention), $.pattern),
+    _declaration_convention: $ => choice('var', 'ref'),
 
     pattern: $ =>
       choice(
@@ -1123,10 +1121,9 @@ export default grammar({
 
     list_pattern: $ => seq('[', optional($._patterns), ']'),
     tuple_pattern: $ => seq('(', optional($._patterns), ')'),
-    _patterns: $ =>
-      trailingCommaSep(seq(optional($._declaration_convention), $.pattern)),
+    _patterns: $ => trailingCommaSep($._binding_pattern),
 
-    list_splat_pattern: $ => seq('*', $.pattern),
+    list_splat_pattern: $ => seq('*', $._binding_pattern),
 
     // -----------------------------------------------------------------------
     // Comprehensions
