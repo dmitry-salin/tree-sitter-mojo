@@ -1619,12 +1619,63 @@
     }
   },
   {
+    "type": "comptime_expression_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generator_type",
+          "named": true
+        },
+        {
+          "type": "generic_parameter",
+          "named": true
+        },
+        {
+          "type": "list_unpacking",
+          "named": true
+        },
+        {
+          "type": "mlir_type",
+          "named": true
+        },
+        {
+          "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parameter_composition",
+          "named": true
+        },
+        {
+          "type": "parameter_member",
+          "named": true
+        },
+        {
+          "type": "parenthesized_function_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "comptime_parameter",
     "named": true,
     "fields": {
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "escaped_identifier",
@@ -1652,7 +1703,54 @@
       "required": false,
       "types": [
         {
+          "type": "escaped_identifier",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "list_pattern",
+          "named": true
+        },
+        {
+          "type": "list_splat_pattern",
+          "named": true
+        },
+        {
+          "type": "member_access",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "tuple_pattern",
+          "named": true
+        },
+        {
+          "type": "underscore",
+          "named": true
+        },
+        {
           "type": "where_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "comptime_parameter_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comptime_parameter",
           "named": true
         }
       ]
@@ -1671,6 +1769,10 @@
             "named": true
           },
           {
+            "type": "comptime_parameter_list",
+            "named": true
+          },
+          {
             "type": "constrained_comptime_parameter",
             "named": true
           }
@@ -1680,6 +1782,10 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "comptime_expression_list",
+            "named": true
+          },
           {
             "type": "expression",
             "named": true

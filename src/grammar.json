@@ -648,6 +648,10 @@
                     "members": [
                       {
                         "type": "SYMBOL",
+                        "name": "_comptime_parameter_list"
+                      },
+                      {
+                        "type": "SYMBOL",
                         "name": "comptime_parameter"
                       },
                       {
@@ -666,7 +670,7 @@
                   "name": "right",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_comptime_rhs"
+                    "name": "_comptime_expression_list"
                   }
                 }
               ]
@@ -2531,6 +2535,88 @@
           "name": "_dedent"
         }
       ]
+    },
+    "_comptime_parameter_list": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comptime_parameter_list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_comptime_pattern"
+        }
+      ]
+    },
+    "comptime_parameter_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_comptime_pattern"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "REPEAT1",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_comptime_pattern"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "_comptime_pattern": {
+      "type": "ALIAS",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_comptime_parameter"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "pattern"
+          }
+        ]
+      },
+      "named": true,
+      "value": "comptime_parameter"
     },
     "comptime_parameter": {
       "type": "SEQ",
@@ -6563,6 +6649,70 @@
         ]
       }
     },
+    "_comptime_expression_list": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comptime_expression_list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_comptime_rhs"
+        }
+      ]
+    },
+    "comptime_expression_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_comptime_rhs"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "REPEAT1",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_comptime_rhs"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "_f_expression": {
       "type": "CHOICE",
       "members": [
@@ -8664,6 +8814,9 @@
     [
       "tuple_pattern",
       "tuple"
+    ],
+    [
+      "parenthesized_expression"
     ]
   ],
   "precedences": [
@@ -8695,6 +8848,36 @@
       {
         "type": "SYMBOL",
         "name": "primary_expression"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "_comptime_parameter"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "pattern"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "_comptime_parameter"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_primary"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "comptime_parameter"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_comptime_pattern"
       }
     ],
     [

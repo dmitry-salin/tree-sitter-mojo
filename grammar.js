@@ -114,12 +114,16 @@ export default grammar({
     [$.pattern, $._primary],
     [$.list_pattern, $.list],
     [$.tuple_pattern, $.tuple],
+    [$.parenthesized_expression],
   ],
 
   precedences: $ => [
     [$.exception, $.primary_expression],
     [$.with_item, $._flexible_expression],
     [$.aliased_exception, $.primary_expression],
+    [$._comptime_parameter, $.pattern],
+    [$._comptime_parameter, $._primary],
+    [$.comptime_parameter, $._comptime_pattern],
     [$.parameters_declaration, $.list],
     [$._parameterized_ref_conv, $._ref_conv],
     [$.parameter_decl, $._primary],
@@ -302,10 +306,14 @@ export default grammar({
           seq(
             field(
               'left',
-              choice($.comptime_parameter, $.constrained_comptime_parameter),
+              choice(
+                $._comptime_parameter_list,
+                $.comptime_parameter,
+                $.constrained_comptime_parameter,
+              ),
             ),
             '=',
-            field('right', $._comptime_rhs),
+            field('right', $._comptime_expression_list),
           ),
         ),
       ),
@@ -593,6 +601,13 @@ export default grammar({
 
     // -----------------------------------------------------------------------
     // Parameters declaration
+
+    _comptime_parameter_list: $ =>
+      choice($.comptime_parameter_list, $._comptime_pattern),
+
+    comptime_parameter_list: $ => sep1($._comptime_pattern, ','),
+    _comptime_pattern: $ =>
+      alias(choice($._comptime_parameter, $.pattern), $.comptime_parameter),
 
     comptime_parameter: $ =>
       seq($._comptime_parameter, optional($._where_clauses)),
@@ -1217,6 +1232,11 @@ export default grammar({
           choice(seq('from', $.expression), optional($._expressions)),
         ),
       ),
+
+    _comptime_expression_list: $ =>
+      choice($.comptime_expression_list, $._comptime_rhs),
+
+    comptime_expression_list: $ => sep1($._comptime_rhs, ','),
 
     _f_expression: $ => choice($.yield, $._expressions),
     _expressions: $ => choice($.expression_list, $._flexible_expression),

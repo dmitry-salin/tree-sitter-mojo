@@ -53,6 +53,26 @@ from .src import INLINED_ALIAS, inlined_func, InlinedStruct, HiddenStruct
             (identifier)))))))
 
 ================================================================================
+Comptime: underscore parameter
+================================================================================
+
+comptime _ = diags_package.constraint_fn[0, 1]
+
+--------------------------------------------------------------------------------
+
+(module
+  (comptime_statement
+    left: (comptime_parameter
+      (underscore))
+    right: (parameter_member
+      value: (identifier)
+      member: (member_subscript
+        value: (identifier)
+        parameters: (parameters
+          (integer)
+          (integer))))))
+
+================================================================================
 Comptime: parameter composition
 ================================================================================
 
@@ -71,6 +91,49 @@ comptime CUDA_OR_HIP = ACCELERATOR & (CUDA | HIP)
         (binary_operator
           left: (identifier)
           right: (identifier))))))
+
+================================================================================
+Comptime: multiple parameters
+================================================================================
+
+comptime char, num_bytes = Codepoint.unsafe_decode_utf8_codepoint(
+    sl.as_bytes()
+)
+
+comptime a, (b, c) = 1, (2, 3)
+
+--------------------------------------------------------------------------------
+
+(module
+  (comptime_statement
+    left: (comptime_parameter_list
+      (comptime_parameter
+        name: (identifier))
+      (comptime_parameter
+        name: (identifier)))
+    right: (parameter_member
+      value: (identifier)
+      member: (member_call
+        function: (identifier)
+        arguments: (arguments
+          (member_access
+            value: (identifier)
+            member: (member_call
+              function: (identifier)
+              arguments: (arguments)))))))
+  (comptime_statement
+    left: (comptime_parameter_list
+      (comptime_parameter
+        name: (identifier))
+      (comptime_parameter
+        (tuple_pattern
+          (identifier)
+          (identifier))))
+    right: (comptime_expression_list
+      (integer)
+      (tuple
+        (integer)
+        (integer)))))
 
 ================================================================================
 Comptime: where clause
