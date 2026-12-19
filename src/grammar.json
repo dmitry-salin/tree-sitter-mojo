@@ -2181,17 +2181,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "__extension"
-            },
-            {
-              "type": "STRING",
-              "value": "extension"
-            }
-          ]
+          "type": "STRING",
+          "value": "__extension"
         },
         {
           "type": "FIELD",

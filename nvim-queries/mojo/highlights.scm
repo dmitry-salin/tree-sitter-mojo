@@ -231,7 +231,6 @@
   "__union"
   "class"
   "enum"
-  "extension"
   "struct"
   "trait"
   "union"
