@@ -535,6 +535,10 @@
         {
           "type": "member_access",
           "named": true
+        },
+        {
+          "type": "string",
+          "named": true
         }
       ]
     }
@@ -3179,10 +3183,6 @@
           "named": true
         },
         {
-          "type": "accesses",
-          "named": true
-        },
-        {
           "type": "raises",
           "named": true
         },
@@ -3295,6 +3295,10 @@
       "required": false,
       "types": [
         {
+          "type": "accesses",
+          "named": true
+        },
+        {
           "type": "convention_parameters",
           "named": true
         },
@@ -3382,6 +3386,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "accesses",
+          "named": true
+        },
         {
           "type": "convention_parameters",
           "named": true
@@ -4420,9 +4428,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "accesses",
+          "named": true
+        },
         {
           "type": "convention_parameters",
           "named": true

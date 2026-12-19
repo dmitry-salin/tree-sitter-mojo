@@ -1577,6 +1577,16 @@ def test_refined_access_function_conversions():
         mut point.x, mut point.y
     ) = refined_mut_x_read_y
 
+def explicit_nested_origins_read_only(x: Int)
+    __accesses("__unsafe_nested_origins_read_only"):
+    pass
+
+comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
+    Int
+) thin -> None where N > 0 __accesses(
+    "__unsafe_nested_origins_read_only"
+)
+
 --------------------------------------------------------------------------------
 
 (module
@@ -1805,10 +1815,9 @@ def test_refined_access_function_conversions():
           name: (identifier)
           constraint: (parameter
             (identifier))))
-      effects: (function_effects
-        (accesses
-          (identifier)
-          (identifier))))
+      (accesses
+        (identifier)
+        (identifier)))
     body: (block
       (pass_statement)))
   (function_declaration
@@ -1829,9 +1838,8 @@ def test_refined_access_function_conversions():
                 (identifier))
               (parameter
                 (identifier))))))
-      effects: (function_effects
-        (accesses
-          (identifier))))
+      (accesses
+        (identifier)))
     body: (block
       (pass_statement)))
   (function_declaration
@@ -1842,14 +1850,13 @@ def test_refined_access_function_conversions():
           name: (identifier)
           constraint: (parameter
             (identifier))))
-      effects: (function_effects
-        (accesses
-          (member_access
-            value: (identifier)
-            member: (identifier))
-          (member_access
-            value: (identifier)
-            member: (identifier)))))
+      (accesses
+        (member_access
+          value: (identifier)
+          member: (identifier))
+        (member_access
+          value: (identifier)
+          member: (identifier))))
     body: (block
       (pass_statement)))
   (function_declaration
@@ -1860,14 +1867,13 @@ def test_refined_access_function_conversions():
           name: (identifier)
           constraint: (parameter
             (identifier))))
-      effects: (function_effects
-        (accesses
-          (member_access
-            value: (parenthesized_expression
-              (member_access
-                value: (identifier)
-                member: (identifier)))
-            member: (identifier)))))
+      (accesses
+        (member_access
+          value: (parenthesized_expression
+            (member_access
+              value: (identifier)
+              member: (identifier)))
+          member: (identifier))))
     body: (block
       (pass_statement)))
   (function_declaration
@@ -1878,9 +1884,8 @@ def test_refined_access_function_conversions():
           name: (identifier)
           constraint: (parameter
             (identifier))))
-      effects: (function_effects
-        (accesses
-          (identifier))))
+      (accesses
+        (identifier)))
     body: (block
       (pass_statement)))
   (comptime_statement
@@ -1897,10 +1902,10 @@ def test_refined_access_function_conversions():
           constraint: (parameter
             (identifier))))
       effects: (function_effects
-        (thin)
-        (accesses
-          (identifier)
-          (identifier)))))
+        (thin))
+      (accesses
+        (identifier)
+        (identifier))))
   (function_declaration
     (function_signature
       name: (identifier)
@@ -1929,9 +1934,9 @@ def test_refined_access_function_conversions():
                 constraint: (parameter
                   (identifier))))
             effects: (function_effects
-              (thin)
-              (accesses
-                (identifier)))))
+              (thin))
+            (accesses
+              (identifier))))
         right: (parameter
           (identifier)))
       (comptime_statement
@@ -1944,9 +1949,9 @@ def test_refined_access_function_conversions():
                 constraint: (parameter
                   (identifier))))
             effects: (function_effects
-              (thin)
-              (accesses
-                (identifier)))))
+              (thin))
+            (accesses
+              (identifier))))
         right: (parameter
           (identifier)))
       (comptime_statement
@@ -1972,16 +1977,55 @@ def test_refined_access_function_conversions():
                 constraint: (parameter
                   (identifier))))
             effects: (function_effects
-              (thin)
-              (accesses
-                (member_access
-                  value: (identifier)
-                  member: (identifier))
-                (member_access
-                  value: (identifier)
-                  member: (identifier))))))
+              (thin))
+            (accesses
+              (member_access
+                value: (identifier)
+                member: (identifier))
+              (member_access
+                value: (identifier)
+                member: (identifier)))))
         right: (parameter
-          (identifier))))))
+          (identifier)))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      (accesses
+        (string
+          (string_start)
+          (string_content)
+          (string_end))))
+    body: (block
+      (pass_statement)))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (function_type
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (function_type_parameters
+        (parameter
+          (identifier)))
+      effects: (function_effects
+        (thin))
+      return_type: (none)
+      (where_clause
+        (comparison_operator
+          (identifier)
+          (integer)))
+      (accesses
+        (string
+          (string_start)
+          (string_content)
+          (string_end))))))
 
 ================================================================================
 Function: where clause

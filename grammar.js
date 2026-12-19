@@ -477,11 +477,12 @@ export default grammar({
         field('captures', optional($.capture_parameters)),
         optional($._function_return_type),
         optional($._where_clauses),
+        optional($.accesses),
       ),
     _async: $ => choice('__async', 'async'),
 
     function_effects: $ => repeat1($._function_effect),
-    _function_effect: $ => choice($.raises, $.abi, $.accesses, $.thin),
+    _function_effect: $ => choice($.raises, $.abi, $.thin),
 
     raises: $ =>
       prec.left(
@@ -489,6 +490,14 @@ export default grammar({
       ),
 
     abi: $ => seq('abi', '(', $._standalone_parameter, ')'),
+
+    _function_return_type: $ =>
+      seq(
+        '->',
+        optional($._parameterized_ref_conv),
+        field('return_type', $._return_parameter),
+      ),
+
     accesses: $ =>
       seq(
         choice('__accesses', 'accesses'),
@@ -497,15 +506,12 @@ export default grammar({
         ')',
       ),
 
-    _access: $ => seq($._access_conv, choice($.member_access, $._identifier)),
-    _access_conv: $ => choice('imm', 'mut', 'none'),
-
-    _function_return_type: $ =>
-      seq(
-        '->',
-        optional($._parameterized_ref_conv),
-        field('return_type', $._return_parameter),
+    _access: $ =>
+      choice(
+        seq($._access_conv, choice($.member_access, $._identifier)),
+        $.string,
       ),
+    _access_conv: $ => choice('imm', 'mut', 'none'),
 
     mlir_region_declaration: $ =>
       seq($.mlir_region_signature, ':', field('body', $._suite)),
@@ -638,6 +644,7 @@ export default grammar({
           field('effects', optional($.function_effects)),
           optional($._function_return_type),
           optional($._where_clauses),
+          optional($.accesses),
         ),
       ),
 
@@ -1245,6 +1252,7 @@ export default grammar({
         field('effects', optional($.function_effects)),
         field('captures', optional($.capture_parameters)),
         optional($._function_return_type),
+        optional($.accesses),
       ),
 
     ternary_conditional: $ =>
