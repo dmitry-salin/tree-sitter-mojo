@@ -2578,6 +2578,13 @@ def param_literal_attr[N: Int](x: __mlir_type.index) -> __mlir_type.index:
         `index.constant 0 {tag = %{N} : i64}`, _type=__mlir_type.index
     ]
 
+def test_string_attr_with_percent(
+    x: __mlir_type.index, y: __mlir_type.index
+) -> __mlir_type.index:
+    return __mlir_op[
+        `index.add %{x}, %{y} {note = "%{x} stays as is"}`
+    ]
+
 --------------------------------------------------------------------------------
 
 (module
@@ -2777,7 +2784,42 @@ def param_literal_attr[N: Int](x: __mlir_type.index) -> __mlir_type.index:
             (named_parameter
               name: (identifier)
               value: (mlir_type
-                (identifier)))))))))
+                (identifier))))))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (mlir_type
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (mlir_type
+            (identifier))))
+      return_type: (mlir_type
+        (identifier)))
+    body: (block
+      (return_statement
+        (mlir_op
+          parameters: (mlir_op_template_parameters
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
+            (mlir_op_punctuation)
+            (mlir_op_punctuation)
+            (identifier)
+            (mlir_op_punctuation)
+            (mlir_type_punctuation)
+            (mlir_op_punctuation)
+            (mlir_op_punctuation)
+            (identifier)
+            (mlir_op_punctuation)
+            (mlir_op_punctuation)
+            (identifier)
+            (mlir_operator)
+            (mlir_string)
+            (mlir_op_punctuation)))))))
 
 ================================================================================
 MLIR: region

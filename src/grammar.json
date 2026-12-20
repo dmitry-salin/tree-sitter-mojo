@@ -4215,23 +4215,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_operator"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "mlir_type_prefix"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "mlir_type_punctuation"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_mlir_parameter"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_mlir_whitespaces"
+          "name": "_mlir_type_escaped_part"
         }
       ]
     },

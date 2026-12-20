@@ -5238,6 +5238,10 @@
           "named": true
         },
         {
+          "type": "mlir_string",
+          "named": true
+        },
+        {
           "type": "mlir_type_prefix",
           "named": true
         },

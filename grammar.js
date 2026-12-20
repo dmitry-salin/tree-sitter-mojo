@@ -854,14 +854,7 @@ export default grammar({
       seq('`', repeat1($._mlir_op_template_escaped_part), '`'),
 
     _mlir_op_template_escaped_part: $ =>
-      choice(
-        $.mlir_op_punctuation,
-        $.mlir_operator,
-        $.mlir_type_prefix,
-        $.mlir_type_punctuation,
-        $._mlir_parameter,
-        $._mlir_whitespaces,
-      ),
+      choice($.mlir_op_punctuation, $._mlir_type_escaped_part),
 
     mlir_attr: $ =>
       seq(
