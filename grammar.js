@@ -712,12 +712,7 @@ export default grammar({
         field('body', $._generator_type),
       ),
     _generator_type: $ =>
-      choice(
-        $.generator_type,
-        $._function_type,
-        $.mlir_type,
-        $._standalone_parameter,
-      ),
+      choice($.generator_type, $._function_type, $._standalone_parameter),
 
     // -----------------------------------------------------------------------
     // Callable parameters
@@ -968,12 +963,11 @@ export default grammar({
       choice(
         $._function_type,
         $.generator_type,
-        $.mlir_type,
         $.parameter_composition,
         $._standalone_parameter,
       ),
 
-    _parameter_rhs: $ => choice($.mlir_type, $._standalone_parameter, $.slice),
+    _parameter_rhs: $ => choice($._standalone_parameter, $.slice),
 
     _constraint: $ => seq(':', field('constraint', $._constraint_parameter)),
     _constraint_parameter: $ =>
@@ -984,8 +978,7 @@ export default grammar({
         $._return_parameter,
       ),
 
-    _return_parameter: $ =>
-      choice($._function_type, $.mlir_type, $._standalone_parameter),
+    _return_parameter: $ => choice($._function_type, $._standalone_parameter),
 
     _standalone_parameter: $ =>
       choice(
@@ -1281,6 +1274,7 @@ export default grammar({
 
     expression: $ =>
       choice(
+        $.mlir_type,
         $.lambda,
         $.ternary_conditional,
         $.walrus_operator,

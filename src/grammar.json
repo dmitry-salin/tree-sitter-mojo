@@ -3308,10 +3308,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_type"
-        },
-        {
-          "type": "SYMBOL",
           "name": "_standalone_parameter"
         }
       ]
@@ -4814,10 +4810,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_type"
-        },
-        {
-          "type": "SYMBOL",
           "name": "parameter_composition"
         },
         {
@@ -4829,10 +4821,6 @@
     "_parameter_rhs": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "mlir_type"
-        },
         {
           "type": "SYMBOL",
           "name": "_standalone_parameter"
@@ -4887,10 +4875,6 @@
         {
           "type": "SYMBOL",
           "name": "_function_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "mlir_type"
         },
         {
           "type": "SYMBOL",
@@ -6948,6 +6932,10 @@
     "expression": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "mlir_type"
+        },
         {
           "type": "SYMBOL",
           "name": "lambda"

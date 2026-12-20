@@ -95,6 +95,10 @@ comptime _ReduceVariadicIdxGeneratorTypeGenerator[
     `>`,
 ]
 
+comptime _selected_type[
+    wide: Bool
+] = __mlir_type.i64 if wide else __mlir_type.i32
+
 struct IntLiteral[value: __mlir_type.`!pop.int_literal`](
     Boolable,
     Ceilable,
@@ -536,6 +540,20 @@ def fn_with_parameter_references[
           argument: (identifier)))
       (mlir_type_parameter
         (mlir_type_punctuation))))
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    right: (ternary_conditional
+      (mlir_type
+        (identifier))
+      (identifier)
+      (mlir_type
+        (identifier))))
   (struct_declaration
     (struct_header
       name: (identifier)
