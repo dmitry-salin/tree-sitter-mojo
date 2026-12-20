@@ -1129,7 +1129,7 @@ export default grammar({
       field('payload', trailingCommaSep($._case_pattern)),
 
     member_access_pattern: $ =>
-      seq($._identifier, '.', $.dotted_any_identifier),
+      seq(choice($._identifier, $.self), '.', $.dotted_any_identifier),
 
     _identifier_pattern: $ =>
       seq(optional($._declaration_convention), $._identifier),

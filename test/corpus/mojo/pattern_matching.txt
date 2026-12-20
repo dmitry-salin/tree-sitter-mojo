@@ -1567,6 +1567,63 @@ match values:
           (pass_statement))))))
 
 ================================================================================
+Match statement: `Self` in member access pattern
+================================================================================
+
+def write_to(self, mut writer: Some[Writer]):
+    match self:
+        case Self.CUFFT_SUCCESS:
+            writer.write_string("CUFFT_SUCCESS")
+        case _:
+            abort("invalid cufftResult_t entry")
+
+--------------------------------------------------------------------------------
+
+(module
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (parameter_decl
+          name: (identifier))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (parameter
+                (identifier)))))))
+    body: (block
+      (match_statement
+        subject: (identifier)
+        body: (block
+          alternative: (case_clause
+            (member_access_pattern
+              (self)
+              (dotted_any_identifier
+                (identifier)))
+            consequence: (block
+              (member_access
+                value: (identifier)
+                member: (member_call
+                  function: (identifier)
+                  arguments: (arguments
+                    (string
+                      (string_start)
+                      (string_content)
+                      (string_end)))))))
+          alternative: (case_clause
+            (underscore)
+            consequence: (block
+              (call
+                function: (identifier)
+                arguments: (arguments
+                  (string
+                    (string_start)
+                    (string_content)
+                    (string_end)))))))))))
+
+================================================================================
 Comptime match statement
 ================================================================================
 
