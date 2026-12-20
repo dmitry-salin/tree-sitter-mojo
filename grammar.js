@@ -212,6 +212,7 @@ export default grammar({
     $._expressions,
     $._atom,
     $._mlir_identifier,
+    $._mlir_op_template_parameters,
   ],
 
   reserved: {
@@ -844,11 +845,18 @@ export default grammar({
     mlir_op_template_parameters: $ =>
       seq(
         '[',
-        commaSep($._mlir_op_template_escaped_parameters),
-        optional(seq(',', $.named_parameter)),
+        choice(
+          seq(
+            $._mlir_op_template_parameters,
+            optional(seq(',', $.named_parameter)),
+          ),
+          seq($.named_parameter, ',', $._mlir_op_template_parameters),
+        ),
         optional(','),
         ']',
       ),
+    _mlir_op_template_parameters: $ =>
+      commaSep($._mlir_op_template_escaped_parameters),
 
     _mlir_op_template_escaped_parameters: $ =>
       seq('`', repeat1($._mlir_op_template_escaped_part), '`'),

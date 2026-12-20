@@ -4123,48 +4123,54 @@
           "value": "["
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_mlir_op_template_escaped_parameters"
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_mlir_op_template_escaped_parameters"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
               "type": "SEQ",
               "members": [
                 {
+                  "type": "SYMBOL",
+                  "name": "_mlir_op_template_parameters"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": ","
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "named_parameter"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "named_parameter"
+                },
+                {
                   "type": "STRING",
                   "value": ","
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "named_parameter"
+                  "name": "_mlir_op_template_parameters"
                 }
               ]
-            },
-            {
-              "type": "BLANK"
             }
           ]
         },
@@ -4183,6 +4189,31 @@
         {
           "type": "STRING",
           "value": "]"
+        }
+      ]
+    },
+    "_mlir_op_template_parameters": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_mlir_op_template_escaped_parameters"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_mlir_op_template_escaped_parameters"
+              }
+            ]
+          }
         }
       ]
     },
@@ -9391,7 +9422,8 @@
     "_f_expression",
     "_expressions",
     "_atom",
-    "_mlir_identifier"
+    "_mlir_identifier",
+    "_mlir_op_template_parameters"
   ],
   "supertypes": [
     "expression_statement",

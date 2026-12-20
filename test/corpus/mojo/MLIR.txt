@@ -2585,6 +2585,11 @@ def test_string_attr_with_percent(
         `index.add %{x}, %{y} {note = "%{x} stays as is"}`
     ]
 
+def test_type_first(
+    x: __mlir_type.index, y: __mlir_type.index
+) -> __mlir_type.index:
+    return __mlir_op[_type=__mlir_type.index, `index.add %{x}, %{y}`]
+
 --------------------------------------------------------------------------------
 
 (module
@@ -2819,6 +2824,40 @@ def test_string_attr_with_percent(
             (identifier)
             (mlir_operator)
             (mlir_string)
+            (mlir_op_punctuation))))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (mlir_type
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (mlir_type
+            (identifier))))
+      return_type: (mlir_type
+        (identifier)))
+    body: (block
+      (return_statement
+        (mlir_op
+          parameters: (mlir_op_template_parameters
+            (named_parameter
+              name: (identifier)
+              value: (mlir_type
+                (identifier)))
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
+            (mlir_op_punctuation)
+            (mlir_op_punctuation)
+            (identifier)
+            (mlir_op_punctuation)
+            (mlir_type_punctuation)
+            (mlir_op_punctuation)
+            (mlir_op_punctuation)
+            (identifier)
             (mlir_op_punctuation)))))))
 
 ================================================================================
