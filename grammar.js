@@ -683,6 +683,7 @@ export default grammar({
 
     function_type_parameter: $ =>
       choice(
+        $.default_parameter_decl,
         $.constrained_parameter_decl,
         $.constrained_variadic_parameter_decl,
         $._non_composite_parameter,

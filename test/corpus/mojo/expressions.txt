@@ -809,6 +809,10 @@ def drop_while[
 ](var iterable: IterableType):
     pass
 
+def test_kw_arg_passing_indirect[callee: def(a: Int, b: Int=1, c: Int=2) thin -> None](x: Int, y: Int, z: Int):
+    callee(x, c=z)
+    callee(c=z, b=y, a=x)
+
 comptime Dynamic1DTileUnitFunc = def(Int, Int) -> None
 
 comptime _fn_trait[dtype: DType] = ImplicitlyCopyable & Deinitable & (
@@ -1307,6 +1311,66 @@ struct _ErrorEquals[E: Equatable, origin: ImmOrigin](def(E) -> Bool, Movable):
             (identifier)))))
     body: (block
       (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier)))
+              (default_parameter_decl
+                (constrained_parameter_decl
+                  name: (identifier)
+                  constraint: (parameter
+                    (identifier)))
+                default: (integer))
+              (default_parameter_decl
+                (constrained_parameter_decl
+                  name: (identifier)
+                  constraint: (parameter
+                    (identifier)))
+                default: (integer)))
+            effects: (function_type_effects
+              (thin))
+            return_type: (none))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (block
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (identifier)
+          (keyword_argument
+            name: (identifier)
+            value: (identifier))))
+      (call
+        function: (identifier)
+        arguments: (arguments
+          (keyword_argument
+            name: (identifier)
+            value: (identifier))
+          (keyword_argument
+            name: (identifier)
+            value: (identifier))
+          (keyword_argument
+            name: (identifier)
+            value: (identifier))))))
   (comptime_statement
     left: (comptime_parameter
       name: (identifier))

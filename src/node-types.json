@@ -182,6 +182,10 @@
         "named": true
       },
       {
+        "type": "default_parameter_decl",
+        "named": true
+      },
+      {
         "type": "generic_parameter",
         "named": true
       },

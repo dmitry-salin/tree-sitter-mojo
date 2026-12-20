@@ -3181,6 +3181,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "default_parameter_decl"
+        },
+        {
+          "type": "SYMBOL",
           "name": "constrained_parameter_decl"
         },
         {
