@@ -660,6 +660,7 @@ export default grammar({
     function_type: $ =>
       prec.right(
         seq(
+          optional($._async),
           'def',
           field('parameters', optional($.parameters_declaration)),
           field('arguments', $.function_type_parameters),

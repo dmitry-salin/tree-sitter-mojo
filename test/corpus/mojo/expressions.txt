@@ -1381,6 +1381,30 @@ struct _ErrorEquals[E: Equatable, origin: ImmOrigin](def(E) -> Bool, Movable):
                 member: (identifier)))))))))
 
 ================================================================================
+Function: async type expressions
+================================================================================
+
+def testUnprefixedAsyncFnType(f: async def() thin -> Int): pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters)
+            effects: (function_type_effects
+              (thin))
+            return_type: (parameter
+              (identifier))))))
+    body: (block
+      (pass_statement))))
+
+================================================================================
 Function: type expressions with constraint as callable parameter
 ================================================================================
 
