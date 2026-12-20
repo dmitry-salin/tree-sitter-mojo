@@ -884,7 +884,6 @@ export default grammar({
       choice(
         $.mlir_attr_prefix,
         $.mlir_attr_punctuation,
-        $.mlir_operator,
         $._mlir_type_escaped_part,
       ),
 
@@ -910,6 +909,7 @@ export default grammar({
 
     _mlir_type_escaped_part: $ =>
       choice(
+        $.mlir_operator,
         $.mlir_type_prefix,
         $.mlir_type_punctuation,
         $._mlir_parameter,

@@ -5365,6 +5365,10 @@
           "named": true
         },
         {
+          "type": "mlir_operator",
+          "named": true
+        },
+        {
           "type": "mlir_string",
           "named": true
         },
@@ -5417,6 +5421,10 @@
         },
         {
           "type": "list_unpacking",
+          "named": true
+        },
+        {
+          "type": "mlir_operator",
           "named": true
         },
         {

@@ -4368,10 +4368,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_operator"
-        },
-        {
-          "type": "SYMBOL",
           "name": "_mlir_type_escaped_part"
         }
       ]
@@ -4515,6 +4511,10 @@
     "_mlir_type_escaped_part": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "mlir_operator"
+        },
         {
           "type": "SYMBOL",
           "name": "mlir_type_prefix"

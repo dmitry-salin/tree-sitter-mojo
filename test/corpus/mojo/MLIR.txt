@@ -111,6 +111,16 @@ struct IntLiteral[value: __mlir_type.`!pop.int_literal`](
 def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
     pass
 
+def fn_with_parameter_references[
+    arg1_type: TrivialRegisterPassable,
+    arg2_type: TrivialRegisterPassable,
+](
+    func: __mlir_type[`(`, +arg1_type, `,`, +arg2_type, `) -> ()`],
+    arg1: arg1_type,
+    arg2: arg2_type,
+):
+    pass
+
 --------------------------------------------------------------------------------
 
 (module
@@ -572,6 +582,47 @@ def _to_nvvm_layout[s: StaticString]() -> __mlir_type.`!kgen.deferred`:
         (dotted_mlir_identifier
           (identifier)
           (identifier))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (mlir_type
+            (mlir_type_parameter
+              (mlir_type_punctuation))
+            (mlir_type_parameter
+              (unary_operator
+                argument: (identifier)))
+            (mlir_type_parameter
+              (mlir_type_punctuation))
+            (mlir_type_parameter
+              (unary_operator
+                argument: (identifier)))
+            (mlir_type_parameter
+              (mlir_type_punctuation)
+              (mlir_operator)
+              (mlir_type_punctuation)
+              (mlir_type_punctuation))))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
     body: (block
       (pass_statement))))
 
