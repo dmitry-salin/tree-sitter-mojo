@@ -1272,7 +1272,7 @@ struct _ErrorEquals[E: Equatable, origin: ImmOrigin](def(E) -> Bool, Movable):
                         function: (identifier)
                         arguments: (arguments
                           (identifier))))
-                    effects: (function_effects
+                    effects: (function_type_effects
                       (thin))
                     return_type: (parameter
                       (identifier)))))
@@ -1296,7 +1296,7 @@ struct _ErrorEquals[E: Equatable, origin: ImmOrigin](def(E) -> Bool, Movable):
                 value: (identifier)
                 member: (identifier)
                 member: (identifier)))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin))
             return_type: (parameter
               (identifier)))))
@@ -1408,7 +1408,7 @@ comptime Kernel = def[w: Int](Int) thin -> None where (
       arguments: (callable_parameters)
       return_type: (function_type
         arguments: (function_type_parameters)
-        effects: (function_effects
+        effects: (function_type_effects
           (thin))
         return_type: (none)
         (where_clause
@@ -1429,7 +1429,7 @@ comptime Kernel = def[w: Int](Int) thin -> None where (
       return_type: (parenthesized_function_type
         (function_type
           arguments: (function_type_parameters)
-          effects: (function_effects
+          effects: (function_type_effects
             (thin))
           return_type: (none)))
       (where_clause
@@ -1450,7 +1450,7 @@ comptime Kernel = def[w: Int](Int) thin -> None where (
       arguments: (function_type_parameters
         (parameter
           (identifier)))
-      effects: (function_effects
+      effects: (function_type_effects
         (thin))
       return_type: (none)
       (where_clause
@@ -1462,6 +1462,119 @@ comptime Kernel = def[w: Int](Int) thin -> None where (
             (string_start)
             (string_content)
             (string_end)))))))
+
+================================================================================
+Function: type expression closure convention
+================================================================================
+
+def takes_imm[F: def(x: Int) imm -> Int](arg: F):
+    pass
+
+
+def takes_mut[F: def(x: Int) mut -> Int](arg: F):
+    pass
+
+
+def takes_default[F: def(x: Int) -> Int](arg: F):
+    pass
+
+
+def takes_deinit[F: def(x: Int) deinit -> Int](arg: F):
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_type_effects
+              (closure_convention))
+            return_type: (parameter
+              (identifier)))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_type_effects
+              (closure_convention))
+            return_type: (parameter
+              (identifier)))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            return_type: (parameter
+              (identifier)))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (block
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (function_type
+            arguments: (function_type_parameters
+              (constrained_parameter_decl
+                name: (identifier)
+                constraint: (parameter
+                  (identifier))))
+            effects: (function_type_effects
+              (closure_convention))
+            return_type: (parameter
+              (identifier)))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier)))))
+    body: (block
+      (pass_statement))))
 
 ================================================================================
 Function: generator type expressions
@@ -1605,7 +1718,7 @@ def takeGenerator[
                   constraint: (variadic_parameter
                     (parameter
                       (identifier)))))
-              effects: (function_effects
+              effects: (function_type_effects
                 (thin))
               return_type: (none)))))
       arguments: (callable_parameters

@@ -218,7 +218,7 @@ comptime AliasMsg[T: AnyType] where conforms_to(T, Extra) else "T must be extra"
           constraint: (parameter
             (identifier))))
       arguments: (function_type_parameters)
-      effects: (function_effects
+      effects: (function_type_effects
         (thin))
       return_type: (none)
       (where_clause
@@ -1696,7 +1696,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
           name: (identifier)
           constraint: (function_type
             arguments: (function_type_parameters)
-            effects: (function_effects
+            effects: (function_type_effects
               (thin)
               (raises
                 error_type: (parameter
@@ -1779,7 +1779,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
             arguments: (function_type_parameters
               (parameter
                 (identifier)))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin)
               (abi
                 (parameter_member
@@ -1964,7 +1964,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
           name: (identifier)
           constraint: (parameter
             (identifier))))
-      effects: (function_effects
+      effects: (function_type_effects
         (thin))
       (accesses
         (identifier)
@@ -1983,7 +1983,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
                 name: (identifier)
                 constraint: (parameter
                   (identifier))))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin))))
         right: (parameter
           (identifier)))
@@ -1996,7 +1996,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
                 name: (identifier)
                 constraint: (parameter
                   (identifier))))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin))
             (accesses
               (identifier))))
@@ -2011,7 +2011,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
                 name: (identifier)
                 constraint: (parameter
                   (identifier))))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin))
             (accesses
               (identifier))))
@@ -2026,7 +2026,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
                 name: (identifier)
                 constraint: (parameter
                   (identifier))))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin))))
         right: (parameter
           (identifier)))
@@ -2039,7 +2039,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
                 name: (identifier)
                 constraint: (parameter
                   (identifier))))
-            effects: (function_effects
+            effects: (function_type_effects
               (thin))
             (accesses
               (member_access
@@ -2077,7 +2077,7 @@ comptime ConstrainedNestedOriginsReadOnly = def[N: Int](
       arguments: (function_type_parameters
         (parameter
           (identifier)))
-      effects: (function_effects
+      effects: (function_type_effects
         (thin))
       return_type: (none)
       (where_clause

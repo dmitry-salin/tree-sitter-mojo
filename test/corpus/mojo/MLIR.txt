@@ -1892,7 +1892,7 @@ def _snprintf[
         arguments: (function_type_parameters
           (parameter
             (identifier)))
-        effects: (function_effects
+        effects: (function_type_effects
           (thin))
         return_type: (none)))
     body: (block
@@ -1908,7 +1908,7 @@ def _snprintf[
                 arguments: (function_type_parameters
                   (parameter
                     (identifier)))
-                effects: (function_effects
+                effects: (function_type_effects
                   (thin))
                 return_type: (none))))
           arguments: (arguments

@@ -663,7 +663,7 @@ export default grammar({
           'def',
           field('parameters', optional($.parameters_declaration)),
           field('arguments', $.function_type_parameters),
-          field('effects', optional($.function_effects)),
+          field('effects', optional($.function_type_effects)),
           optional($._function_return_type),
           optional($._where_clauses),
           optional($.accesses),
@@ -690,6 +690,12 @@ export default grammar({
         $.positional_only_marker,
         $.keyword_only_marker,
       ),
+
+    function_type_effects: $ => repeat1($._function_type_effect),
+    _function_type_effect: $ =>
+      choice($._function_effect, $.closure_convention),
+
+    closure_convention: $ => choice('deinit', 'imm', 'mut'),
 
     // -----------------------------------------------------------------------
     // Generator type

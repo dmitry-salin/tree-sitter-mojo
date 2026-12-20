@@ -1542,6 +1542,11 @@
     }
   },
   {
+    "type": "closure_convention",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "comparison_operator",
     "named": true,
     "fields": {
@@ -3462,7 +3467,7 @@
         "required": false,
         "types": [
           {
-            "type": "function_effects",
+            "type": "function_type_effects",
             "named": true
           }
         ]
@@ -3530,6 +3535,33 @@
         },
         {
           "type": "where_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "function_type_effects",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "abi",
+          "named": true
+        },
+        {
+          "type": "closure_convention",
+          "named": true
+        },
+        {
+          "type": "raises",
+          "named": true
+        },
+        {
+          "type": "thin",
           "named": true
         }
       ]

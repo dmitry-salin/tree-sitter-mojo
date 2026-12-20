@@ -3008,7 +3008,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "function_effects"
+                  "name": "function_type_effects"
                 },
                 {
                   "type": "BLANK"
@@ -3194,6 +3194,43 @@
         {
           "type": "SYMBOL",
           "name": "keyword_only_marker"
+        }
+      ]
+    },
+    "function_type_effects": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_function_type_effect"
+      }
+    },
+    "_function_type_effect": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_function_effect"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "closure_convention"
+        }
+      ]
+    },
+    "closure_convention": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "deinit"
+        },
+        {
+          "type": "STRING",
+          "value": "imm"
+        },
+        {
+          "type": "STRING",
+          "value": "mut"
         }
       ]
     },

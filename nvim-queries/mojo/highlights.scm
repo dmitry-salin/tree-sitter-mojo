@@ -210,6 +210,13 @@
     "var"
   ] @keyword.modifier)
 
+(closure_convention
+  [
+    "deinit"
+    "imm"
+    "mut"
+  ] @keyword.modifier)
+
 (capture_parameter
   [
     "imm"
