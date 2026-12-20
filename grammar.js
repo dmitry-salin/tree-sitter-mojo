@@ -686,6 +686,7 @@ export default grammar({
         $.default_parameter_decl,
         $.constrained_parameter_decl,
         $.constrained_variadic_parameter_decl,
+        $.variadic_parameter,
         $._non_composite_parameter,
         $._parameter_member,
         $.parameter_constraint,

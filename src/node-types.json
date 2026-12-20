@@ -208,6 +208,10 @@
       {
         "type": "positional_only_marker",
         "named": true
+      },
+      {
+        "type": "variadic_parameter",
+        "named": true
       }
     ]
   },

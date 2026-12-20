@@ -3193,6 +3193,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "variadic_parameter"
+        },
+        {
+          "type": "SYMBOL",
           "name": "_non_composite_parameter"
         },
         {
