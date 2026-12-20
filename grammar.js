@@ -861,6 +861,7 @@ export default grammar({
     _mlir_op_template_escaped_part: $ =>
       choice(
         $.mlir_op_punctuation,
+        $.mlir_operator,
         $.mlir_type_prefix,
         $.mlir_type_punctuation,
         $._mlir_parameter,

@@ -2555,6 +2555,11 @@ def store_void():
         _type=__mlir_deferred_type,
     ]
 
+def param_literal_attr[N: Int](x: __mlir_type.index) -> __mlir_type.index:
+    return __mlir_op[
+        `index.constant 0 {tag = %{N} : i64}`, _type=__mlir_type.index
+    ]
+
 --------------------------------------------------------------------------------
 
 (module
@@ -2717,7 +2722,44 @@ def store_void():
             (identifier))
           (named_parameter
             name: (identifier)
-            value: (mlir_type)))))))
+            value: (mlir_type))))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (parameter
+            (identifier))))
+      arguments: (callable_parameters
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (mlir_type
+            (identifier))))
+      return_type: (mlir_type
+        (identifier)))
+    body: (block
+      (return_statement
+        (mlir_op
+          parameters: (mlir_op_template_parameters
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
+            (integer)
+            (mlir_op_punctuation)
+            (identifier)
+            (mlir_operator)
+            (mlir_op_punctuation)
+            (mlir_op_punctuation)
+            (identifier)
+            (mlir_op_punctuation)
+            (mlir_type_punctuation)
+            (identifier)
+            (mlir_op_punctuation)
+            (named_parameter
+              name: (identifier)
+              value: (mlir_type
+                (identifier)))))))))
 
 ================================================================================
 MLIR: region
