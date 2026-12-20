@@ -194,6 +194,10 @@
         "named": true
       },
       {
+        "type": "parameter_constraint",
+        "named": true
+      },
+      {
         "type": "parameter_member",
         "named": true
       },
@@ -5839,6 +5843,62 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "parameter_constraint",
+    "named": true,
+    "fields": {
+      "constraint": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generator_type",
+            "named": true
+          },
+          {
+            "type": "generic_parameter",
+            "named": true
+          },
+          {
+            "type": "list_unpacking",
+            "named": true
+          },
+          {
+            "type": "mlir_type",
+            "named": true
+          },
+          {
+            "type": "parameter",
+            "named": true
+          },
+          {
+            "type": "parameter_composition",
+            "named": true
+          },
+          {
+            "type": "parameter_member",
+            "named": true
+          },
+          {
+            "type": "parenthesized_function_type",
+            "named": true
+          },
+          {
+            "type": "variadic_parameter",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {

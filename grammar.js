@@ -686,10 +686,12 @@ export default grammar({
         $.constrained_variadic_parameter_decl,
         $._non_composite_parameter,
         $._parameter_member,
+        $.parameter_constraint,
         $.call,
         $.positional_only_marker,
         $.keyword_only_marker,
       ),
+    parameter_constraint: $ => $._constraint,
 
     function_type_effects: $ => repeat1($._function_type_effect),
     _function_type_effect: $ =>

@@ -1381,6 +1381,45 @@ struct _ErrorEquals[E: Equatable, origin: ImmOrigin](def(E) -> Bool, Movable):
                 member: (identifier)))))))))
 
 ================================================================================
+Function: type expressions with constraint as callable parameter
+================================================================================
+
+comptime IntToFloat32Type = def (:Int) thin -> FloatDyn
+
+var def_ptr1: def (:Int) thin -> MyInt = MyInt.__init__
+
+--------------------------------------------------------------------------------
+
+(module
+  (comptime_statement
+    left: (comptime_parameter
+      name: (identifier))
+    right: (function_type
+      arguments: (function_type_parameters
+        (parameter_constraint
+          constraint: (parameter
+            (identifier))))
+      effects: (function_type_effects
+        (thin))
+      return_type: (parameter
+        (identifier))))
+  (assignment
+    left: (constrained_lhs
+      (identifier)
+      constraint: (function_type
+        arguments: (function_type_parameters
+          (parameter_constraint
+            constraint: (parameter
+              (identifier))))
+        effects: (function_type_effects
+          (thin))
+        return_type: (parameter
+          (identifier))))
+    right: (member_access
+      value: (identifier)
+      member: (identifier))))
+
+================================================================================
 Function: type expressions with trailing where clauses
 ================================================================================
 

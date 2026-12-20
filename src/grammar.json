@@ -3185,6 +3185,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "parameter_constraint"
+        },
+        {
+          "type": "SYMBOL",
           "name": "call"
         },
         {
@@ -3196,6 +3200,10 @@
           "name": "keyword_only_marker"
         }
       ]
+    },
+    "parameter_constraint": {
+      "type": "SYMBOL",
+      "name": "_constraint"
     },
     "function_type_effects": {
       "type": "REPEAT1",
