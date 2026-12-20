@@ -847,7 +847,13 @@ export default grammar({
       seq('`', repeat1($._mlir_op_template_escaped_part), '`'),
 
     _mlir_op_template_escaped_part: $ =>
-      choice($.mlir_op_punctuation, $._mlir_parameter, $._mlir_whitespaces),
+      choice(
+        $.mlir_op_punctuation,
+        $.mlir_type_prefix,
+        $.mlir_type_punctuation,
+        $._mlir_parameter,
+        $._mlir_whitespaces,
+      ),
 
     mlir_attr: $ =>
       seq(
@@ -875,9 +881,14 @@ export default grammar({
     mlir_type: $ =>
       seq(
         choice('__mlir_type', '__mlir_deferred_type'),
-        choice(
-          seq('.', choice($._mlir_type_escaped_parameters, $._mlir_identifier)),
-          seq('[', trailingCommaSep($.mlir_type_parameter), ']'),
+        optional(
+          choice(
+            seq(
+              '.',
+              choice($._mlir_type_escaped_parameters, $._mlir_identifier),
+            ),
+            seq('[', trailingCommaSep($.mlir_type_parameter), ']'),
+          ),
         ),
       ),
 
@@ -897,7 +908,7 @@ export default grammar({
       ),
 
     _mlir_parameter: $ =>
-      choice($.integer, $.dotted_mlir_identifier, $._mlir_identifier),
+      choice($.integer, $.float, $.dotted_mlir_identifier, $._mlir_identifier),
 
     // -----------------------------------------------------------------------
     // Parameters

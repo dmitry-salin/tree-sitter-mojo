@@ -2491,6 +2491,19 @@ var low_bit = __mlir_op[
     `index.castu %{x} : %{type_of(x)} to i1`, _type=__mlir_type.i1
 ]
 
+def store_void():
+    var v = __mlir_op[
+        `llvm.mlir.constant(dense<0.0> : vector<4xf32>) : vector<4xf32>`,
+        _type=__mlir_type.`vector<4xf32>`,
+    ]
+    var p = __mlir_op[
+        `llvm.mlir.zero : !llvm.ptr`, _type=__mlir_type.`!llvm.ptr`
+    ]
+    __mlir_op[
+        `llvm.store %{v}, %{p} : %{type_of(v)}, !llvm.ptr`,
+        _type=__mlir_deferred_type,
+    ]
+
 --------------------------------------------------------------------------------
 
 (module
@@ -2525,7 +2538,7 @@ var low_bit = __mlir_op[
         (mlir_op_punctuation)
         (identifier)
         (mlir_op_punctuation)
-        (mlir_op_punctuation)
+        (mlir_type_punctuation)
         (mlir_op_punctuation)
         (mlir_op_punctuation)
         (identifier)
@@ -2551,20 +2564,109 @@ var low_bit = __mlir_op[
         (mlir_op_punctuation)
         (identifier)
         (mlir_op_punctuation)
-        (mlir_op_punctuation)
+        (mlir_type_punctuation)
         (mlir_op_punctuation)
         (mlir_op_punctuation)
         (identifier)
-        (mlir_op_punctuation)
+        (mlir_type_punctuation)
         (identifier)
-        (mlir_op_punctuation)
+        (mlir_type_punctuation)
         (mlir_op_punctuation)
         (identifier)
         (identifier)
         (named_parameter
           name: (identifier)
           value: (mlir_type
-            (identifier)))))))
+            (identifier))))))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters))
+    body: (block
+      (assignment
+        left: (identifier)
+        right: (mlir_op
+          parameters: (mlir_op_template_parameters
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)
+              (identifier))
+            (mlir_type_punctuation)
+            (identifier)
+            (mlir_type_punctuation)
+            (float)
+            (mlir_type_punctuation)
+            (mlir_type_punctuation)
+            (identifier)
+            (mlir_type_punctuation)
+            (integer)
+            (identifier)
+            (mlir_type_punctuation)
+            (mlir_type_punctuation)
+            (mlir_type_punctuation)
+            (identifier)
+            (mlir_type_punctuation)
+            (integer)
+            (identifier)
+            (mlir_type_punctuation)
+            (named_parameter
+              name: (identifier)
+              value: (mlir_type
+                (identifier)
+                (mlir_type_punctuation)
+                (integer)
+                (identifier)
+                (mlir_type_punctuation))))))
+      (assignment
+        left: (identifier)
+        right: (mlir_op
+          parameters: (mlir_op_template_parameters
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier)
+              (identifier))
+            (mlir_type_punctuation)
+            (mlir_type_prefix)
+            (dotted_mlir_identifier
+              (identifier)
+              (identifier))
+            (named_parameter
+              name: (identifier)
+              value: (mlir_type
+                (mlir_type_prefix)
+                (dotted_mlir_identifier
+                  (identifier)
+                  (identifier)))))))
+      (mlir_op
+        parameters: (mlir_op_template_parameters
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier))
+          (mlir_op_punctuation)
+          (mlir_op_punctuation)
+          (identifier)
+          (mlir_op_punctuation)
+          (mlir_type_punctuation)
+          (mlir_op_punctuation)
+          (mlir_op_punctuation)
+          (identifier)
+          (mlir_op_punctuation)
+          (mlir_type_punctuation)
+          (mlir_op_punctuation)
+          (mlir_op_punctuation)
+          (identifier)
+          (mlir_type_punctuation)
+          (identifier)
+          (mlir_type_punctuation)
+          (mlir_op_punctuation)
+          (mlir_type_punctuation)
+          (mlir_type_prefix)
+          (dotted_mlir_identifier
+            (identifier)
+            (identifier))
+          (named_parameter
+            name: (identifier)
+            value: (mlir_type)))))))
 
 ================================================================================
 MLIR: region

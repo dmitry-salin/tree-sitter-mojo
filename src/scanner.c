@@ -130,10 +130,6 @@ bool tree_sitter_mojo_external_scanner_scan(void *payload, TSLexer *lexer,
             case '%':
             case '{':
             case '}':
-            case ',':
-            case ':':
-            case '(':
-            case ')':
                 advance(lexer);
                 lexer->mark_end(lexer);
                 lexer->result_symbol = MLIR_OP_PUNCTUATION;
