@@ -2788,6 +2788,12 @@ def f() {var^}:
 def f() {var name^}:
     pass
 
+def move_unresolved():
+    var f = make_op()
+
+    def seq() {var^ f}:
+        f()
+
 --------------------------------------------------------------------------------
 
 (module
@@ -2882,7 +2888,28 @@ def f() {var name^}:
         (capture_parameter
           name: (identifier))))
     body: (block
-      (pass_statement))))
+      (pass_statement)))
+  (function_declaration
+    (function_signature
+      name: (identifier)
+      arguments: (callable_parameters))
+    body: (block
+      (assignment
+        left: (identifier)
+        right: (call
+          function: (identifier)
+          arguments: (arguments)))
+      (function_declaration
+        (function_signature
+          name: (identifier)
+          arguments: (callable_parameters)
+          captures: (capture_parameters
+            (capture_parameter
+              name: (identifier))))
+        body: (block
+          (call
+            function: (identifier)
+            arguments: (arguments)))))))
 
 ================================================================================
 Struct: generic declarations

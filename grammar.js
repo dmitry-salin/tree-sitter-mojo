@@ -651,6 +651,7 @@ export default grammar({
       choice(
         seq($._parameter_decl, '^'),
         seq('var', optional($._parameter_decl), optional('^')),
+        seq('var', '^', $._parameter_decl),
       ),
 
     // -----------------------------------------------------------------------
