@@ -4548,11 +4548,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_mlir_parameter"
+          "name": "mlir_string"
         },
         {
           "type": "SYMBOL",
-          "name": "mlir_string"
+          "name": "_mlir_parameter"
         },
         {
           "type": "SYMBOL",
@@ -4580,6 +4580,10 @@
           "name": "_mlir_identifier"
         }
       ]
+    },
+    "_mlir_whitespaces": {
+      "type": "PATTERN",
+      "value": "[ \\t]+"
     },
     "parameters": {
       "type": "SEQ",
@@ -8512,30 +8516,6 @@
         "value": "\\"
       }
     },
-    "mlir_string": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "\""
-          },
-          {
-            "type": "PATTERN",
-            "value": "[^`\"\\n\\v\\\\]*"
-          },
-          {
-            "type": "STRING",
-            "value": "\""
-          }
-        ]
-      }
-    },
-    "_mlir_whitespaces": {
-      "type": "PATTERN",
-      "value": "[ \\t]+"
-    },
     "integer": {
       "type": "TOKEN",
       "content": {
@@ -9357,6 +9337,10 @@
     {
       "type": "SYMBOL",
       "name": "mlir_type_punctuation"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "mlir_string"
     },
     {
       "type": "SYMBOL",

@@ -86,6 +86,7 @@ export default grammar({
     $.mlir_operator,
     $.mlir_type_prefix,
     $.mlir_type_punctuation,
+    $.mlir_string,
     $.string_start,
     $._string_content,
     $.escape_interpolation,
@@ -911,13 +912,15 @@ export default grammar({
         $.mlir_operator,
         $.mlir_type_prefix,
         $.mlir_type_punctuation,
-        $._mlir_parameter,
         $.mlir_string,
+        $._mlir_parameter,
         $._mlir_whitespaces,
       ),
 
     _mlir_parameter: $ =>
       choice($.integer, $.float, $.dotted_mlir_identifier, $._mlir_identifier),
+
+    _mlir_whitespaces: _ => /[ \t]+/,
 
     // -----------------------------------------------------------------------
     // Parameters
@@ -1569,9 +1572,6 @@ export default grammar({
       ),
 
     _not_escape_sequence: _ => token.immediate('\\'),
-
-    mlir_string: $ => token(seq('"', /[^`"\n\v\\]*/, '"')),
-    _mlir_whitespaces: _ => /[ \t]+/,
 
     // -----------------------------------------------------------------------
     // Numeric literals

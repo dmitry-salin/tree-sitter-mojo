@@ -16,6 +16,7 @@ enum TokenType {
     MLIR_OPERATOR,
     MLIR_TYPE_PREFIX,
     MLIR_TYPE_PUNCTUATION,
+    MLIR_STRING,
     STRING_START,
     STRING_CONTENT,
     ESCAPE_INTERPOLATION,
@@ -101,11 +102,37 @@ typedef struct {
     Array(uint16_t) indents;
     Array(Delimiter) delimiters;
     bool inside_interpolated_string;
+    bool inside_mlir_string;
 } Scanner;
 
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
+
+static bool scan_mlir_string(Scanner *scanner, TSLexer *lexer) {
+    bool done = false;
+    while (lexer->lookahead != '`' && !done && !lexer->eof(lexer)) {
+        switch (lexer->lookahead) {
+        case '"':
+            scanner->inside_mlir_string = false;
+            done = true;
+            break;
+        case '\r':
+        case '\n':
+        case '\v':
+        case '\\':
+            scanner->inside_mlir_string = false;
+            lexer->mark_end(lexer);
+            lexer->result_symbol = ERROR_SENTINEL;
+            return true;
+        }
+        advance(lexer);
+    }
+
+    lexer->mark_end(lexer);
+    lexer->result_symbol = MLIR_STRING;
+    return true;
+}
 
 bool tree_sitter_mojo_external_scanner_scan(void *payload, TSLexer *lexer,
                                             const bool *valid_symbols) {
@@ -118,11 +145,22 @@ bool tree_sitter_mojo_external_scanner_scan(void *payload, TSLexer *lexer,
     bool mlir_context =
         valid_symbols[MLIR_OP_PUNCTUATION] || valid_symbols[MLIR_ATTR_PREFIX] ||
         valid_symbols[MLIR_ATTR_PUNCTUATION] || valid_symbols[MLIR_OPERATOR] ||
-        valid_symbols[MLIR_TYPE_PREFIX] || valid_symbols[MLIR_TYPE_PUNCTUATION];
+        valid_symbols[MLIR_TYPE_PREFIX] ||
+        valid_symbols[MLIR_TYPE_PUNCTUATION] || valid_symbols[MLIR_STRING];
 
     if (mlir_context && !error_recovery_mode) {
         if (lexer->lookahead == '`') {
             return false;
+        }
+
+        if (valid_symbols[MLIR_STRING]) {
+            if (scanner->inside_mlir_string) {
+                return scan_mlir_string(scanner, lexer);
+            } else if (lexer->lookahead == '"') {
+                advance(lexer);
+                scanner->inside_mlir_string = true;
+                return scan_mlir_string(scanner, lexer);
+            }
         }
 
         if (valid_symbols[MLIR_OP_PUNCTUATION]) {
@@ -493,6 +531,7 @@ unsigned tree_sitter_mojo_external_scanner_serialize(void *payload,
 
     size_t size = 0;
 
+    buffer[size++] = (char)scanner->inside_mlir_string;
     buffer[size++] = (char)scanner->inside_interpolated_string;
 
     size_t delimiter_count = scanner->delimiters.size;
@@ -530,6 +569,7 @@ void tree_sitter_mojo_external_scanner_deserialize(void *payload,
     if (length > 0) {
         size_t size = 0;
 
+        scanner->inside_mlir_string = (bool)buffer[size++];
         scanner->inside_interpolated_string = (bool)buffer[size++];
 
         size_t delimiter_count = (uint8_t)buffer[size++];

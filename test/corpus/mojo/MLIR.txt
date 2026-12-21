@@ -735,6 +735,21 @@ comptime _LeafCountStep[T: Tree, kids: _MLIR.KGENParamListType[Int]]: Int = (
     ]
 )
 
+comptime ParametricTargetWithTypeListPlugin[
+    Ts: TypeList[Trait=AnyType, ...]
+]: _TargetType = __mlir_attr[
+    `#kgen.target<triple = "aarch64-unknown-linux-gnu", `,
+    `arch = "generic", `,
+    `features = "+ete,+fp-armv8,+neon", `,
+    `data_layout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i8:8:32-i16:16:32-`,
+    `i64:64-i128:128-n32:64-S128-Fn32", `,
+    `index_bit_width = 64, `,
+    `simd_bit_width = 128, `,
+    `opaque_plugin = `,
+    Ts.values,
+    `> : !kgen.target`,
+]
+
 def _cross_compilation() -> Bool:
     return __mlir_attr.`#kgen.param.expr<cross_compilation> : i1`
 
@@ -1235,6 +1250,74 @@ def _get_860m_target() -> _TargetType:
           (mlir_attr_parameter
             (unary_operator
               argument: (identifier)))))))
+  (comptime_statement
+    left: (constrained_comptime_parameter
+      name: (identifier)
+      parameters: (parameters_declaration
+        (constrained_parameter_decl
+          name: (identifier)
+          constraint: (generic_parameter
+            value: (identifier)
+            parameters: (parameters
+              (named_parameter
+                name: (identifier)
+                value: (parameter
+                  (identifier)))
+              (ellipsis)))))
+      constraint: (parameter
+        (identifier)))
+    right: (mlir_attr
+      (mlir_attr_parameter
+        (mlir_attr_prefix)
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier))
+        (mlir_type_punctuation)
+        (identifier)
+        (mlir_operator)
+        (mlir_string)
+        (mlir_type_punctuation))
+      (mlir_attr_parameter
+        (identifier)
+        (mlir_operator)
+        (mlir_string)
+        (mlir_type_punctuation))
+      (mlir_attr_parameter
+        (identifier)
+        (mlir_operator)
+        (mlir_string)
+        (mlir_type_punctuation))
+      (mlir_attr_parameter
+        (identifier)
+        (mlir_operator)
+        (mlir_string))
+      (mlir_attr_parameter
+        (mlir_string)
+        (mlir_type_punctuation))
+      (mlir_attr_parameter
+        (identifier)
+        (mlir_operator)
+        (integer)
+        (mlir_type_punctuation))
+      (mlir_attr_parameter
+        (identifier)
+        (mlir_operator)
+        (integer)
+        (mlir_type_punctuation))
+      (mlir_attr_parameter
+        (identifier)
+        (mlir_operator))
+      (mlir_attr_parameter
+        (parameter_member
+          value: (identifier)
+          member: (identifier)))
+      (mlir_attr_parameter
+        (mlir_type_punctuation)
+        (mlir_type_punctuation)
+        (mlir_type_prefix)
+        (dotted_mlir_identifier
+          (identifier)
+          (identifier)))))
   (function_declaration
     (function_signature
       name: (identifier)
