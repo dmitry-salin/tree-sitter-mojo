@@ -1,6 +1,6 @@
 /**
  * @file Mojo grammar for tree-sitter
- * @author Max Brunsfeld <maxbrunsfeld@gmail.com>
+ * @author Dmitry Salin <dmitry.salin@gmail.com>
  * @license MIT
  * @see {@link https://mojolang.org/nightly/docs/reference|Mojo reference}
  * @see {@link https://docs.python.org/3/reference/grammar.html|Python 3 grammar}

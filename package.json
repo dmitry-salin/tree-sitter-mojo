@@ -1,22 +1,22 @@
 {
   "name": "tree-sitter-mojo",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Mojo grammar for tree-sitter",
   "type": "module",
   "repository": "https://github.com/dmitry-salin/tree-sitter-mojo",
   "license": "MIT",
   "author": {
-    "name": "Max Brunsfeld",
-    "email": "maxbrunsfeld@gmail.com"
+    "name": "Dmitry Salin",
+    "email": "dmitry.salin@gmail.com"
   },
   "contributors": [
     {
-      "name": "Amaan Qureshi",
-      "email": "amaanq12@gmail.com"
+      "name": "Max Brunsfeld",
+      "email": "maxbrunsfeld@gmail.com"
     },
     {
-      "name": "Dmitry Salin",
-      "email": "dmitry.salin@gmail.com"
+      "name": "Amaan Qureshi",
+      "email": "amaanq12@gmail.com"
     }
   ],
   "main": "bindings/node",
